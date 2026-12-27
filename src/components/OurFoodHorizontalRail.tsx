@@ -136,6 +136,7 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
         const sc = (0.86 + 0.14 * h).toFixed(3);
         const lowY = RAIL_CARDS[idx]?.isLow ? '6vh' : '0px';
         cardEl.style.transform = `translateY(${lowY}) rotate(${rot}deg) scale(${sc})`;
+        cardEl.classList.toggle('is-on', cardLeft < 0.7 * vw);
 
         const photoEl = photoRefs.current[idx];
         if (photoEl) {
@@ -245,7 +246,7 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
                 }}
                 type="button"
                 onClick={() => handleCardClick(card.categoryId)}
-                className="group relative flex-none text-left cursor-pointer focus:outline-none will-change-transform"
+                className="afros-rail-card group relative flex-none text-left cursor-pointer focus:outline-none will-change-transform"
                 style={{
                   width: 'clamp(280px, min(25vw, 72vh - 180px), 420px)',
                 }}
@@ -269,11 +270,9 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
                   />
                 </div>
 
-                {/* Borderless Tilted Yellow Label Ribbon (Right side lifts/tilts up on hover!) */}
+                {/* Borderless Tilted Yellow Label Ribbon (Animates up when card crosses 70% viewport, lifts right side on hover!) */}
                 <div className="relative z-20 -mt-12 -ml-3 inline-block">
-                  <span
-                    className={`inline-block bg-[#FFFF00] text-black px-5 py-2.5 font-black-grotesque text-[32px] lg:text-[40px] leading-none uppercase tracking-tight origin-left transition-transform duration-300 ease-out ${card.tagTilt} group-hover:-rotate-[6.5deg] group-hover:-translate-y-1`}
-                  >
+                  <span className="afros-rail-ribbon inline-block bg-[#FFFF00] text-black px-5 py-2.5 font-black-grotesque text-[32px] lg:text-[40px] leading-none uppercase tracking-tight origin-left">
                     {card.label}
                   </span>
                 </div>

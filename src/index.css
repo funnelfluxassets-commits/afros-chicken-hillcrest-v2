@@ -152,6 +152,22 @@
   animation: afrosCurtainSlideLeftFade 0.6s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
+/* Exact afroschicken.co.za .mcard.is-on yellow ribbon reveal as cards enter < 70% viewport */
+.afros-rail-ribbon {
+  opacity: 0;
+  transform: translateY(24px) rotate(-2deg) scale(0.92);
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.afros-rail-card.is-on .afros-rail-ribbon {
+  opacity: 1;
+  transform: translateY(0) rotate(-3deg) scale(1);
+}
+
+.afros-rail-card.is-on:hover .afros-rail-ribbon {
+  transform: translateY(-4px) rotate(-6.5deg) scale(1);
+}
+
 /* Safe area padding for fixed mobile bottom tab bar */
 .pb-mobile-bar {
   padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
