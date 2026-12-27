@@ -185,7 +185,7 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
       {/* ── DESKTOP SCROLL-DRIVEN STICKY HORIZONTAL RAIL (>= md, exact afroschicken.co.za physics) ── */}
       <section
         ref={sectionRef}
-        className="hidden md:block relative bg-[#F3F4F4] border-b-2 border-black"
+        className="hidden md:block relative bg-[#F3F4F4]"
       >
         <div
           ref={pinRef}

@@ -188,117 +188,124 @@ export const MainView: React.FC<MainViewProps> = ({ onNavigate }) => {
       {/* ── 2. OUR FOOD SCROLL-DRIVEN HORIZONTAL RAIL (Exact afroschicken.co.za 01–09 scroll rail) ── */}
       <OurFoodHorizontalRail onNavigate={onNavigate} />
 
-      {/* ── 3. OUR STORY, OUR VIBE + FEATURED HILLCREST DEALS (Pure White Section) ── */}
-      <section className="bg-white border-b-2 border-black py-16 sm:py-24">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-14">
+      {/* ── 3. OUR STORY, OUR VIBE + 2 LARGE PHOTO DEAL CARDS (Exact afroschicken.co.za layout) ── */}
+      <section className="bg-white py-16 sm:py-24">
+        <div className="w-full px-6 lg:px-10 xl:px-14 space-y-12 sm:space-y-16">
           {/* 2-Column Intro */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-7 space-y-3">
-              <div className="text-xs font-black uppercase tracking-[0.25em] text-black">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-3">
+              <div className="text-[11px] font-bold uppercase tracking-[0.25em] text-black/75">
                 OUR STORY, OUR VIBE
               </div>
-              <svg width="78" height="14" viewBox="0 0 78 14" fill="none" aria-hidden="true">
+              <svg width="68" height="13" viewBox="0 0 78 14" fill="none" aria-hidden="true">
                 <path
                   d="M2 11L11 3L20 11L29 3L38 11L47 3L56 11L65 3L76 11"
                   stroke="#000000"
-                  strokeWidth="3.2"
+                  strokeWidth="3.4"
                   strokeLinecap="square"
                 />
               </svg>
-              <h2 className="font-black-grotesque text-4xl sm:text-6xl uppercase leading-[0.9] tracking-tight text-black">
-                REAL CHICKEN, MADE BY REAL PEOPLE.
-                <span className="block text-[#000000] bg-[#FFFF00] inline-block px-2 mt-1">
-                  LEKKER IN HILLCREST.
-                </span>
+              <h2 className="font-black-grotesque text-4xl sm:text-5xl lg:text-[54px] uppercase leading-[0.94] tracking-tight text-black pt-1">
+                WE ARE YOUR
+                <br />
+                NEIGHBOUR,
+                <br />
+                YOUR LOCAL
+                <br />
+                CHICKEN SHOP.
               </h2>
             </div>
 
-            <div className="lg:col-span-5 space-y-5">
-              <p className="font-medium-grotesque text-sm sm:text-base text-[#4D4D4D] leading-relaxed">
-                Born as a yellow food truck on Durban&apos;s beachfront in 2012, Afro&apos;s is all about honest,
-                fresh never-frozen chicken and real hand-cut potato tjips — now flame-grilled daily at{' '}
-                <strong className="text-black">{store.mall}, Hillcrest</strong> with our own direct local delivery riders.
+            <div className="lg:col-span-6 lg:pl-6">
+              <p className="font-bold-grotesque text-xs sm:text-[14px] uppercase tracking-[0.05em] text-black/85 leading-[1.7] max-w-xl">
+                AFRO&apos;S CHICKEN SHOP WAS FOUNDED IN 2012 AS A FOOD TRUCK IN{' '}
+                <strong className="italic font-black text-black">DURBAN</strong>. WE&apos;RE A PROUDLY LOCAL CHICKEN SHOP THAT
+                BELIEVES IN SERVING FRESH, UNCOMPLICATED FOOD MADE WELL WITH THE BEST INGREDIENTS. VISIT US AT{' '}
+                <strong className="italic font-black text-black">THE JUNCTION, HILLCREST</strong> — OR ORDER DIRECT FOR
+                COLLECTION &amp; LOCAL DELIVERY.
               </p>
-              <button
-                type="button"
-                onClick={() => onNavigate('about')}
-                className="afros-btn afros-btn-black h-12 px-6 text-xs sm:text-sm"
-              >
-                <span>About Us</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
             </div>
           </div>
 
-          {/* 2 Featured Deal Cards (Matching afroschicken.co.za Deal Cards) */}
+          {/* 2 Full-Photo Deal Cards with Solid Black Bottom Bar & Yellow Square Arrow (Exact original) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-[6px] border-2 border-black bg-[#F3F4F4] overflow-hidden flex flex-col sm:flex-row">
-              <div className="sm:w-1/2 aspect-square sm:aspect-auto bg-[#E3E3E3] overflow-hidden">
+            {/* Left Card: MONSTER DEAL */}
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate('menu', 'burgers');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="group rounded-[6px] overflow-hidden bg-black text-left flex flex-col cursor-pointer focus:outline-none"
+            >
+              <div className="relative w-full aspect-[4/3] bg-[#E3E3E3] overflow-hidden">
                 <img
-                  src="/assets/afros/official/images/products/burger-and-chips.jpg"
-                  alt="Classic Chicken Burger"
-                  className="w-full h-full object-cover"
+                  src="/assets/afros/official/images/products/monster-burger-meal.jpg"
+                  alt="Monster Burger Meal"
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                 />
+                <span className="absolute top-5 left-5 px-3.5 py-2 rounded-[4px] bg-black text-zinc-200 font-black-grotesque text-[10px] uppercase tracking-[0.22em]">
+                  MONSTER DEAL
+                </span>
               </div>
-              <div className="sm:w-1/2 p-6 flex flex-col justify-between space-y-4">
-                <div>
-                  <span className="inline-block px-2.5 py-1 bg-[#FFFF00] border-2 border-black font-black-grotesque text-[11px] uppercase tracking-widest mb-3">
-                    #1 BEST SELLER
-                  </span>
-                  <h3 className="font-black-grotesque text-2xl sm:text-3xl uppercase leading-tight text-black">
-                    CLASSIC CHICKEN BURGER
-                  </h3>
-                  <p className="font-medium-grotesque text-xs sm:text-sm text-[#4D4D4D] mt-2">
-                    Whole flame-grilled fillet, basted your way, served with hand-cut tjips or coleslaw.
-                  </p>
-                </div>
-                <div className="space-y-3">
-                  <div className="font-black-grotesque text-3xl text-black">R79</div>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('menu', 'burgers')}
-                    className="w-full afros-btn afros-btn-black h-11 text-xs"
-                  >
-                    <span>Order Direct</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
 
-            <div className="rounded-[6px] border-2 border-black bg-[#F3F4F4] overflow-hidden flex flex-col sm:flex-row">
-              <div className="sm:w-1/2 aspect-square sm:aspect-auto bg-[#E3E3E3] overflow-hidden">
-                <img
-                  src="/assets/afros/official/images/products/full-chicken-meal.jpg"
-                  alt="Whole Chicken Meal"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="sm:w-1/2 p-6 flex flex-col justify-between space-y-4">
-                <div>
-                  <span className="inline-block px-2.5 py-1 bg-[#FFFF00] border-2 border-black font-black-grotesque text-[11px] uppercase tracking-widest mb-3">
-                    FAMILY FEAST
-                  </span>
-                  <h3 className="font-black-grotesque text-2xl sm:text-3xl uppercase leading-tight text-black">
-                    WHOLE CHICKEN &amp; TJIPS + 4 ROLLS
+              <div className="bg-black text-white px-6 sm:px-8 py-6 sm:py-7 flex items-end justify-between gap-4 flex-1">
+                <div className="space-y-2 max-w-md">
+                  <h3 className="font-black-grotesque text-2xl sm:text-[32px] uppercase leading-[0.98] tracking-tight text-white">
+                    MONSTER HUNGER?
+                    <br />
+                    WE GOT YOU.
                   </h3>
-                  <p className="font-medium-grotesque text-xs sm:text-sm text-[#4D4D4D] mt-2">
-                    Whole flame-grilled chicken carved &amp; basted, large hand-cut tjips, and 4 warm rolls.
+                  <p className="font-bold-grotesque text-[11px] uppercase tracking-[0.06em] text-zinc-400 leading-relaxed">
+                    MONSTER BURGER MEAL WITH 2 TENDER FILLETS, CHEESE, BACON PLUS CHIPS &amp; A 300ML BUDDY!
                   </p>
                 </div>
-                <div className="space-y-3">
-                  <div className="font-black-grotesque text-3xl text-black">R189</div>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('menu', 'flamed')}
-                    className="w-full afros-btn afros-btn-black h-11 text-xs"
-                  >
-                    <span>Order Direct</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
+
+                <span className="w-11 h-11 rounded-[4px] bg-[#FFFF00] group-hover:bg-white text-black flex items-center justify-center shrink-0 transition-colors">
+                  <ArrowRight className="w-5 h-5 stroke-[2.5]" />
+                </span>
               </div>
-            </div>
+            </button>
+
+            {/* Right Card: MEAL DEALS */}
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate('menu', 'flamed');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="group rounded-[6px] overflow-hidden bg-black text-left flex flex-col cursor-pointer focus:outline-none"
+            >
+              <div className="relative w-full aspect-[4/3] bg-[#E3E3E3] overflow-hidden">
+                <img
+                  src="/assets/afros/official/images/feature/full-chicken-meal.jpg"
+                  alt="Afro's Chicken Meal Deals"
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+                <span className="absolute top-5 left-5 px-3.5 py-2 rounded-[4px] bg-black text-zinc-200 font-black-grotesque text-[10px] uppercase tracking-[0.22em]">
+                  MEAL DEALS
+                </span>
+              </div>
+
+              <div className="bg-black text-white px-6 sm:px-8 py-6 sm:py-7 flex items-end justify-between gap-4 flex-1">
+                <div className="space-y-2 max-w-md">
+                  <h3 className="font-black-grotesque text-2xl sm:text-[32px] uppercase leading-[0.98] tracking-tight text-white">
+                    A MEAL FOR ONE
+                    <br />
+                    OR TEN.
+                  </h3>
+                  <p className="font-bold-grotesque text-[11px] uppercase tracking-[0.06em] text-zinc-400 leading-relaxed">
+                    GREAT FOOD, GREAT VALUE — WHATEVER THE SIZE OF THE CREW.
+                  </p>
+                </div>
+
+                <span className="w-11 h-11 rounded-[4px] bg-[#FFFF00] group-hover:bg-white text-black flex items-center justify-center shrink-0 transition-colors">
+                  <ArrowRight className="w-5 h-5 stroke-[2.5]" />
+                </span>
+              </div>
+            </button>
           </div>
         </div>
       </section>
