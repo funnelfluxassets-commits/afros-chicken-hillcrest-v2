@@ -114,6 +114,7 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const [translateX, setTranslateX] = useState(0);
   const [watermarkX, setWatermarkX] = useState(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     let rafId: number | null = null;
@@ -124,6 +125,7 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
       if (window.innerWidth < 768) {
         setTranslateX(0);
         setWatermarkX(0);
+        setScrollProgress(0);
         return;
       }
 
@@ -136,7 +138,8 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
 
       const maxTranslate = Math.max(trackRef.current.scrollWidth - viewportRef.current.clientWidth + 64, 0);
       setTranslateX(progress * maxTranslate);
-      setWatermarkX(progress * 320);
+      setWatermarkX(progress * 380);
+      setScrollProgress(progress);
     };
 
     const onScroll = () => {
@@ -173,9 +176,9 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
           ref={viewportRef}
           className="sticky top-[80px] h-[calc(100vh-80px)] min-h-[660px] w-full overflow-hidden flex flex-col justify-between py-6 lg:py-8"
         >
-          {/* Giant Faint Drifting Watermark ("LEKKER CHICKEN") — top of L sits right under OUR MENU. */}
+          {/* Giant Faint Drifting Watermark ("LEKKER CHICKEN") — left-aligned with OUR FOOD above */}
           <div
-            className="pointer-events-none select-none absolute top-[180px] lg:top-[194px] left-5 lg:left-8 font-black-grotesque text-[410px] lg:text-[530px] leading-[0.8] uppercase text-black/[0.065] whitespace-nowrap will-change-transform tracking-tight"
+            className="pointer-events-none select-none absolute top-[178px] lg:top-[190px] left-6 lg:left-10 xl:left-12 font-black-grotesque text-[470px] lg:text-[610px] leading-[0.78] uppercase text-black/[0.065] whitespace-nowrap will-change-transform tracking-tight"
             style={{ transform: `translate3d(-${watermarkX}px, 0, 0)` }}
             aria-hidden="true"
           >
@@ -217,32 +220,38 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
               className="flex items-center gap-12 lg:gap-14 pl-[33vw] pr-24 will-change-transform"
               style={{ transform: `translate3d(-${translateX}px, 0, 0)` }}
             >
-              {RAIL_CARDS.map((card) => (
+              {RAIL_CARDS.map((card, idx) => {
+                const baseAngle = idx % 2 === 0 ? 0.4 : 1.4;
+                const dynamicAngle = baseAngle - scrollProgress * 2.4;
+                return (
                 <button
                   key={card.num}
                   type="button"
                   onClick={() => handleCardClick(card.categoryId)}
-                  className={`group relative shrink-0 w-[340px] lg:w-[395px] xl:w-[425px] text-left cursor-pointer focus:outline-none transition-transform duration-300 hover:scale-[1.02] ${card.staggerY}`}
+                  className={`group relative shrink-0 w-[340px] lg:w-[395px] xl:w-[425px] text-left cursor-pointer focus:outline-none ${card.staggerY}`}
                 >
                   {/* Oversized Bold Black Number Overhanging Top-Right */}
                   <span className="pointer-events-none select-none absolute -top-11 -right-3 z-20 font-black-grotesque text-[82px] lg:text-[98px] leading-none text-black tracking-tight">
                     {card.num}
                   </span>
 
-                  {/* Slightly Tilted 4:5 Food Photo Card */}
-                  <div className={`relative w-full aspect-[4/5] bg-[#E3E3E3] overflow-hidden ${card.tilt}`}>
+                  {/* 4:5 Food Photo Card (Subtle left-rotation on scroll, NO hover zoom) */}
+                  <div
+                    className="relative w-full aspect-[4/5] bg-[#E3E3E3] overflow-hidden will-change-transform"
+                    style={{ transform: `rotate(${dynamicAngle.toFixed(2)}deg)` }}
+                  >
                     <img
                       src={card.image}
                       alt={card.label}
                       loading="lazy"
-                      className="w-full h-full object-cover object-[center_62%] scale-[1.22] group-hover:scale-[1.28] transition-transform duration-500"
+                      className="w-full h-full object-cover object-[center_62%] scale-[1.22]"
                     />
                   </div>
 
-                  {/* Borderless Tilted Yellow Label Ribbon Overhanging Bottom-Left */}
+                  {/* Borderless Tilted Yellow Label Ribbon (Right side lifts/tilts up on hover!) */}
                   <div className="relative z-20 -mt-12 -ml-3 inline-block">
                     <span
-                      className={`inline-block bg-[#FFFF00] text-black px-5 py-2.5 font-black-grotesque text-[34px] lg:text-[42px] leading-none uppercase tracking-tight ${card.tagTilt}`}
+                      className={`inline-block bg-[#FFFF00] text-black px-5 py-2.5 font-black-grotesque text-[34px] lg:text-[42px] leading-none uppercase tracking-tight origin-left transition-transform duration-300 ease-out ${card.tagTilt} group-hover:-rotate-[6.5deg] group-hover:-translate-y-1`}
                     >
                       {card.label}
                     </span>
@@ -253,7 +262,8 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
                     {card.caption}
                   </div>
                 </button>
-              ))}
+              );
+              })}
 
               {/* End Cap: Pure Bright Yellow Circular CTA ("SEE THE WHOLE MENU ->") */}
               <div className="shrink-0 pl-8 pr-14 flex items-center justify-center">
@@ -263,11 +273,11 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
                     onNavigate('menu');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="w-[270px] h-[270px] lg:w-[310px] lg:h-[310px] rounded-full bg-[#FFFF00] hover:bg-black hover:text-[#FFFF00] text-black flex flex-col items-center justify-center text-center p-6 font-black-grotesque text-2xl lg:text-[28px] uppercase leading-tight tracking-tight transition-colors duration-200 cursor-pointer"
+                  className="w-[300px] h-[300px] lg:w-[350px] lg:h-[350px] rounded-full bg-[#FFFF00] hover:bg-black hover:text-[#FFFF00] text-black flex flex-col items-center justify-center text-center p-8 font-black-grotesque text-[28px] lg:text-[35px] uppercase leading-[1.05] tracking-tight transition-colors duration-200 cursor-pointer"
                 >
                   <span>SEE THE</span>
                   <span>WHOLE MENU</span>
-                  <ArrowRight className="w-8 h-8 mt-3 stroke-[2.5]" />
+                  <ArrowRight className="w-9 h-9 mt-3.5 stroke-[2.6]" />
                 </button>
               </div>
             </div>
