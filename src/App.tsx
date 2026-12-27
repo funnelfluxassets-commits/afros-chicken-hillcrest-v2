@@ -725,10 +725,25 @@ const MainContent: React.FC = () => {
                         </svg>
 
                         {/* Clean Uppercase Note (Exact .cat-sec__note) */}
-                        {(category.subtitle || category.tagBox) && (
+                        {category.subtitle && (
                           <p className="mt-[24px] text-[13px] sm:text-[15px] font-bold uppercase tracking-[0.12em] text-[#4D4D4D] max-w-[640px] leading-[1.5]">
-                            {category.subtitle || category.tagBox}
+                            {category.subtitle}
                           </p>
+                        )}
+
+                        {/* Official Black Choice Chip for Grilled or Crispy Panko categories (Exact .choice-chip) */}
+                        {category.tagBox === 'CHOOSE GRILLED OR CRISPY PANKO' ? (
+                          <div className="mt-[20px] inline-block bg-black text-white py-[10px] px-[24px] text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em]">
+                            <b className="text-[#FFFF00] font-black">GRILLED</b> OR{' '}
+                            <b className="text-[#FFFF00] font-black">CRISPY PANKO</b> — YOUR CALL
+                          </div>
+                        ) : (
+                          !category.subtitle &&
+                          category.tagBox && (
+                            <p className="mt-[24px] text-[13px] sm:text-[15px] font-bold uppercase tracking-[0.12em] text-[#4D4D4D] max-w-[640px] leading-[1.5]">
+                              {category.tagBox}
+                            </p>
+                          )
                         )}
                       </div>
 
