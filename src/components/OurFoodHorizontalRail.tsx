@@ -175,7 +175,7 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
         >
           {/* Giant Faint Drifting Watermark ("LEKKER CHICKEN") */}
           <div
-            className="pointer-events-none select-none absolute top-[54%] -translate-y-1/2 left-4 font-black-grotesque text-[320px] lg:text-[430px] leading-none uppercase text-black/[0.045] whitespace-nowrap will-change-transform tracking-tight"
+            className="pointer-events-none select-none absolute top-[60%] -translate-y-1/2 left-0 font-black-grotesque text-[420px] lg:text-[540px] leading-none uppercase text-black/[0.06] whitespace-nowrap will-change-transform tracking-tight"
             style={{ transform: `translate3d(-${watermarkX}px, -50%, 0)` }}
             aria-hidden="true"
           >
@@ -196,7 +196,7 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
                   strokeLinecap="square"
                 />
               </svg>
-              <h2 className="font-black-grotesque text-4xl lg:text-[50px] xl:text-[56px] uppercase leading-[0.92] tracking-tight text-black">
+              <h2 className="font-black-grotesque text-3xl lg:text-[40px] xl:text-[44px] uppercase leading-[0.94] tracking-tight text-black">
                 KEEP IT SIMPLE.
                 <br />
                 JUST LOOK AT
@@ -225,7 +225,7 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
                   className={`group relative shrink-0 w-[340px] lg:w-[395px] xl:w-[425px] text-left cursor-pointer focus:outline-none transition-transform duration-300 hover:scale-[1.02] ${card.staggerY}`}
                 >
                   {/* Oversized Bold Black Number Overhanging Top-Right */}
-                  <span className="pointer-events-none select-none absolute -top-10 -right-3 z-20 font-black-grotesque text-7xl lg:text-[86px] leading-none text-black tracking-tight">
+                  <span className="pointer-events-none select-none absolute -top-11 -right-3 z-20 font-black-grotesque text-[82px] lg:text-[98px] leading-none text-black tracking-tight">
                     {card.num}
                   </span>
 
@@ -240,9 +240,9 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
                   </div>
 
                   {/* Borderless Tilted Yellow Label Ribbon Overhanging Bottom-Left */}
-                  <div className="relative z-20 -mt-11 -ml-3 inline-block">
+                  <div className="relative z-20 -mt-12 -ml-3 inline-block">
                     <span
-                      className={`inline-block bg-[#FFFF00] text-black px-5 py-2.5 font-black-grotesque text-3xl lg:text-[36px] leading-none uppercase tracking-tight ${card.tagTilt}`}
+                      className={`inline-block bg-[#FFFF00] text-black px-5 py-2.5 font-black-grotesque text-[34px] lg:text-[42px] leading-none uppercase tracking-tight ${card.tagTilt}`}
                     >
                       {card.label}
                     </span>
