@@ -190,10 +190,10 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
           ref={pinRef}
           className="sticky top-[80px] h-[calc(100vh-80px)] min-h-[680px] w-full overflow-hidden relative"
         >
-          {/* Exact afroschicken.co.za .menu__giant watermark (31vw, left: 0, top: 52% so top of L kisses bottom of OUR MENU & top of Card 01) */}
+          {/* Exact afroschicken.co.za .menu__giant watermark (31vw, left: 0, top: 48% inside calc(100vh-80px) == 56% inside 100vh) */}
           <p
             ref={giantRef}
-            className="pointer-events-none select-none absolute top-[52%] left-0 font-black-grotesque uppercase text-black/[0.06] whitespace-nowrap will-change-transform m-0"
+            className="pointer-events-none select-none absolute top-[48%] left-0 font-black-grotesque uppercase text-black/[0.06] whitespace-nowrap will-change-transform m-0"
             style={{
               fontSize: '31vw',
               lineHeight: 0.8,
@@ -205,8 +205,8 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
             LEKKER CHICKEN
           </p>
 
-          {/* Top-Left Headline Block (aligned flush with the left stroke of L below) */}
-          <div className="absolute z-20 top-7 lg:top-9 left-[2.6vw] space-y-2 pointer-events-none">
+          {/* Top-Left Headline Block (dropped to exact 64px below 80px header == 144px from viewport top, flush with L) */}
+          <div className="absolute z-20 top-[54px] lg:top-[64px] left-[2.6vw] space-y-2 pointer-events-none">
             <div className="text-[11px] font-bold uppercase tracking-[0.25em] text-black/75">
               OUR FOOD
             </div>
@@ -227,15 +227,15 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
             </h2>
           </div>
 
-          {/* Top-Right Intro Copy */}
-          <p className="absolute z-20 top-12 lg:top-16 right-6 lg:right-12 font-bold-grotesque text-xs lg:text-[14px] uppercase tracking-[0.05em] text-[#4D4D4D] max-w-[320px] leading-relaxed pointer-events-none">
+          {/* Top-Right Intro Copy (dropped to exact 98px below 80px header == 178px from viewport top) */}
+          <p className="absolute z-20 top-[86px] lg:top-[98px] right-6 lg:right-12 font-bold-grotesque text-xs lg:text-[14px] uppercase tracking-[0.05em] text-[#4D4D4D] max-w-[320px] leading-relaxed pointer-events-none">
             PROPER CHICKEN, PROPER CHIPS, PROPER PRICES. SIMPLE MENU, BIG FLAVOUR — MADE FRESH EVERY DAY IN OUR HILLCREST SHOP.
           </p>
 
-          {/* Horizontal Translating Card Track (exact 36vw starting indent + 48px gap) */}
+          {/* Horizontal Translating Card Track (dropped down with pt-[215px] so Card 01 top sits just below LEKKER top edge) */}
           <div
             ref={trackRef}
-            className="relative z-10 w-max h-full flex items-center gap-12 pl-[35vw] pr-20 pt-[140px] pb-12 will-change-transform"
+            className="relative z-10 w-max h-full flex items-center gap-12 pl-[35vw] pr-20 pt-[195px] lg:pt-[220px] pb-12 will-change-transform"
           >
             {RAIL_CARDS.map((card, idx) => (
               <button
