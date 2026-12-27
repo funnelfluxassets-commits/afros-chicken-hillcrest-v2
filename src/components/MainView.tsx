@@ -7,6 +7,7 @@ import { useCart } from '../context/CartContext';
 import { DeliveryMotorbikeIcon } from './icons/DeliveryMotorbikeIcon';
 import { Capacitor } from '@capacitor/core';
 import { triggerPWAInstallPrompt, isRunningAsInstalledPWA } from './PWAInstallBanner';
+import { OurFoodHorizontalRail } from './OurFoodHorizontalRail';
 
 interface MainViewProps {
   onNavigate: (view: PageView, categoryId?: CategoryId) => void;
@@ -184,86 +185,8 @@ export const MainView: React.FC<MainViewProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* ── 2. OUR FOOD SHOWCASE (#F3F4F4 Panel, Watermark, Zigzag, Tilted Tags, Circular CTA) ── */}
-      <section className="relative bg-[#F3F4F4] border-b-2 border-black py-16 sm:py-24 overflow-hidden">
-        {/* Giant Faint Watermark */}
-        <div
-          className="pointer-events-none select-none absolute top-6 left-1/2 -translate-x-1/2 font-black-grotesque text-[120px] sm:text-[220px] lg:text-[300px] leading-none uppercase text-black/[0.04] whitespace-nowrap"
-          aria-hidden="true"
-        >
-          OUR FOOD
-        </div>
-
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
-            <div className="space-y-3">
-              <div className="text-xs font-black uppercase tracking-[0.25em] text-black">
-                OUR FOOD
-              </div>
-              <svg width="78" height="14" viewBox="0 0 78 14" fill="none" aria-hidden="true">
-                <path
-                  d="M2 11L11 3L20 11L29 3L38 11L47 3L56 11L65 3L76 11"
-                  stroke="#000000"
-                  strokeWidth="3.2"
-                  strokeLinecap="square"
-                />
-              </svg>
-              <h2 className="font-black-grotesque text-4xl sm:text-6xl lg:text-7xl uppercase leading-[0.9] tracking-tight text-black max-w-2xl">
-                KEEP IT SIMPLE.
-                <br />
-                <span className="afros-stroke-text">LOOK AT OUR MENU.</span>
-              </h2>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onNavigate('menu')}
-              className="self-start md:self-end w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-[#FFFF00] hover:bg-black hover:text-[#FFFF00] text-black border-2 border-black flex flex-col items-center justify-center text-center p-4 font-black-grotesque text-xs uppercase tracking-[0.14em] leading-tight transition-colors cursor-pointer shrink-0"
-            >
-              <span>SEE THE</span>
-              <span>WHOLE MENU</span>
-              <ArrowRight className="w-5 h-5 mt-1.5" />
-            </button>
-          </div>
-
-          {/* Responsive Category Cards with Tilted Yellow Tags */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 pb-4 md:pb-8">
-            {SHOWCASE_CATEGORIES.map((cat) => (
-              <button
-                key={cat.categoryId}
-                type="button"
-                onClick={() => {
-                  onNavigate('menu', cat.categoryId);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className={`group relative rounded-[6px] border-2 border-black bg-[#E3E3E3] overflow-hidden text-left cursor-pointer transition-transform hover:-translate-y-1 ${cat.offsetClass || ''}`}
-              >
-                <div className="aspect-[4/5] w-full overflow-hidden bg-[#E3E3E3]">
-                  <img
-                    src={getCdnUrl(cat.image)}
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = cat.image;
-                    }}
-                    alt={cat.label}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                {/* Number badge top-left */}
-                <span className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-black text-[#FFFF00] font-black-grotesque text-[11px] tracking-widest">
-                  {cat.num}
-                </span>
-                {/* Tilted Yellow Food Tag */}
-                <div className="absolute bottom-3 left-3 right-3 flex justify-start">
-                  <span className="afros-tilted-tag px-3 py-1 font-black-grotesque text-xs sm:text-sm uppercase tracking-wider inline-block">
-                    {cat.label}
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ── 2. OUR FOOD SCROLL-DRIVEN HORIZONTAL RAIL (Exact afroschicken.co.za 01–09 scroll rail) ── */}
+      <OurFoodHorizontalRail onNavigate={onNavigate} />
 
       {/* ── 3. OUR STORY, OUR VIBE + FEATURED HILLCREST DEALS (Pure White Section) ── */}
       <section className="bg-white border-b-2 border-black py-16 sm:py-24">
