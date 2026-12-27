@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowRight, ShoppingBag, Star, Download } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { ArrowRight, ShoppingBag, Star, Download, Pause, Play } from 'lucide-react';
 import { STORES } from '../data/stores';
 import { CategoryId, MenuItem, PageView } from '../types';
 import { getCdnUrl } from '../utils/cdn';
@@ -24,53 +24,59 @@ const SHOWCASE_CATEGORIES: {
     num: '01',
     label: 'Breakfast',
     categoryId: 'breakfast',
-    image: '/assets/afros/images/bacon-and-egg-roll.webp',
+    image: '/assets/afros/official/images/menu/babalas-wrap.jpg',
   },
   {
     num: '02',
     label: 'Flame Grilled',
     categoryId: 'flamed',
-    image: '/assets/afros/images/meal-whole-chicken-chips-4-rolls.webp',
+    image: '/assets/afros/official/images/menu/half-chicken-meal.jpg',
     offsetClass: 'md:translate-y-6',
   },
   {
     num: '03',
     label: 'Strips',
     categoryId: 'strips',
-    image: '/assets/afros/images/strips-regular-with-chips-coleslaw.webp',
+    image: '/assets/afros/official/images/menu/strips-and-side-large.jpg',
   },
   {
     num: '04',
     label: 'Burgers',
     categoryId: 'burgers',
-    image: '/assets/afros/images/classic-chicken-burger.webp',
+    image: '/assets/afros/official/images/menu/burger-and-chips.jpg',
     offsetClass: 'md:translate-y-6',
   },
   {
     num: '05',
     label: 'Wraps',
     categoryId: 'wraps',
-    image: '/assets/afros/images/bacon-and-avo-wrap.webp',
+    image: '/assets/afros/official/images/menu/hunga-wrap.jpg',
   },
   {
     num: '06',
     label: 'Schnitzel',
     categoryId: 'schnitzel',
-    image: '/assets/afros/images/crispy-chicken-schnitzel-side.webp',
+    image: '/assets/afros/official/images/menu/double-schnitzel-and-side.jpg',
     offsetClass: 'md:translate-y-6',
   },
   {
     num: '07',
     label: "Afro's Pops",
     categoryId: 'pops',
-    image: '/assets/afros/images/afros-pops.webp',
+    image: '/assets/afros/official/images/menu/pops-large.jpg',
   },
   {
     num: '08',
     label: 'Salads',
     categoryId: 'salads',
-    image: '/assets/afros/images/classic-chicken-salad.webp',
+    image: '/assets/afros/official/images/menu/chicken-salad.jpg',
     offsetClass: 'md:translate-y-6',
+  },
+  {
+    num: '09',
+    label: 'Quick Bites',
+    categoryId: 'tjips_drinks',
+    image: '/assets/afros/official/images/menu/loaded-chips.jpg',
   },
 ];
 
@@ -78,6 +84,22 @@ export const MainView: React.FC<MainViewProps> = ({ onNavigate }) => {
   const store = STORES[0];
   const { setOrderMode } = useCart();
   const isInstalledApp = Capacitor.isNativePlatform() || isRunningAsInstalledPWA();
+  const desktopVideoRef = useRef<HTMLVideoElement | null>(null);
+  const mobileVideoRef = useRef<HTMLVideoElement | null>(null);
+  const [isVideoPaused, setIsVideoPaused] = useState(false);
+
+  const toggleHeroVideo = () => {
+    const nextPaused = !isVideoPaused;
+    setIsVideoPaused(nextPaused);
+    [desktopVideoRef.current, mobileVideoRef.current].forEach((vid) => {
+      if (!vid) return;
+      if (nextPaused) {
+        vid.pause();
+      } else {
+        vid.play().catch(() => {});
+      }
+    });
+  };
 
   const handleOrderDirect = (mode: 'delivery' | 'collection') => {
     setOrderMode(mode);
@@ -87,41 +109,65 @@ export const MainView: React.FC<MainViewProps> = ({ onNavigate }) => {
 
   return (
     <div className="min-h-screen bg-white text-black font-sans selection:bg-[#FFFF00] selection:text-black w-full max-w-full overflow-x-clip">
-      {/* ── 1. FULL-BLEED HERO (Matching afroschicken.co.za Bold Flame-Grilled Hero) ── */}
-      <section className="relative w-full min-h-[460px] sm:min-h-[560px] lg:min-h-[640px] flex items-center bg-black overflow-hidden border-b-2 border-black">
-        <div
-          className="absolute inset-0 bg-cover bg-center scale-[1.02]"
-          style={{
-            backgroundImage: `url('${getCdnUrl('/assets/afros/pages/afros-home-page-banner.webp')}')`,
-          }}
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/35"
-          aria-hidden="true"
-        />
+      {/* ── 1. OFFICIAL AFRO'S ANIMATED HERO VIDEO (Exact 21:9 Desktop / 4:5 Mobile + Pause Button) ── */}
+      <section className="relative w-full bg-black overflow-hidden">
+        {/* Desktop 21:9 Official Hero Video */}
+        <div className="hidden md:block relative w-full aspect-[21/9] bg-black overflow-hidden">
+          <video
+            ref={desktopVideoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster="/assets/afros/official/images/afros-hero-poster-21x9.jpg"
+            className="w-full h-full object-cover"
+          >
+            <source src="/assets/afros/official/video/afros-hero-21x9.mp4" type="video/mp4" />
+          </video>
+        </div>
 
-        <div className="relative z-10 max-w-[1440px] mx-auto w-full px-5 sm:px-8 lg:px-12 py-16 sm:py-24 flex flex-col items-start justify-end">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-[#FFFF00] text-black border-2 border-black text-[11px] sm:text-xs font-black uppercase tracking-[0.2em] mb-4">
-            <span>SHOP 5, THE JUNCTION &bull; HILLCREST</span>
+        {/* Mobile 4:5 Official Hero Video */}
+        <div className="block md:hidden relative w-full aspect-[4/5] bg-black overflow-hidden">
+          <video
+            ref={mobileVideoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster="/assets/afros/official/images/afros-hero-poster-4x5.jpg"
+            className="w-full h-full object-cover"
+          >
+            <source src="/assets/afros/official/video/afros-hero-4x5.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        {/* Signature 48x48 Black Square Pause/Play Toggle Bottom-Right (matching afroschicken.co.za) */}
+        <button
+          type="button"
+          onClick={toggleHeroVideo}
+          aria-label={isVideoPaused ? 'Play hero video' : 'Pause hero video'}
+          className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-20 w-11 h-11 sm:w-12 sm:h-12 bg-black/90 hover:bg-[#FFFF00] text-[#FFFF00] hover:text-black border-2 border-black flex items-center justify-center transition-colors cursor-pointer"
+        >
+          {isVideoPaused ? <Play className="w-4 h-4 fill-current" /> : <Pause className="w-4 h-4 fill-current" />}
+        </button>
+      </section>
+
+      {/* ── DIRECT HILLCREST ORDERING BAR (Cleanly positioned below Hero Video, never overlapping logo) ── */}
+      <section className="bg-black text-white border-y-2 border-black py-4 sm:py-5 px-4 sm:px-8">
+        <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-3.5">
+          <div className="text-center md:text-left">
+            <div className="text-[11px] font-black-grotesque uppercase tracking-[0.22em] text-[#FFFF00]">
+              AFRO&apos;S CHICKEN SHOP &bull; THE JUNCTION, HILLCREST
+            </div>
+            <p className="font-medium-grotesque text-xs sm:text-sm text-zinc-200 mt-0.5">
+              Order direct at true in-store menu prices — <strong className="text-[#FFFF00]">save 10%+ vs 3rd-party delivery apps.</strong>
+            </p>
           </div>
-
-          <h1 className="font-black-grotesque text-5xl sm:text-7xl md:text-8xl lg:text-[108px] uppercase leading-[0.86] tracking-tight text-white max-w-4xl">
-            LEKKER CHICKEN.
-            <br />
-            <span className="text-[#FFFF00]">HOWZIT HILLCREST!</span>
-          </h1>
-
-          <p className="font-medium-grotesque text-sm sm:text-lg text-zinc-200 max-w-xl mt-5 leading-relaxed">
-            Fresh never-frozen flame-grilled chicken, hand-cut real potato tjips, and 5 legendary Durban bastings.
-            Order direct from our Hillcrest kitchen — <strong className="text-[#FFFF00]">save 10%+ vs 3rd-party apps.</strong>
-          </p>
-
-          <div className="mt-7 flex flex-wrap items-center gap-3 w-full sm:w-auto">
+          <div className="flex items-center gap-2.5 w-full sm:w-auto justify-center">
             <button
               type="button"
               onClick={() => handleOrderDirect('delivery')}
-              className="flex-1 sm:flex-initial afros-btn afros-btn-yellow h-13 px-6 text-xs sm:text-sm"
+              className="flex-1 sm:flex-initial afros-btn afros-btn-yellow border-[#FFFF00] h-11 px-5 text-xs"
             >
               <DeliveryMotorbikeIcon className="w-4 h-4 shrink-0" />
               <span>Order Delivery (Save 10%)</span>
@@ -129,10 +175,10 @@ export const MainView: React.FC<MainViewProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={() => handleOrderDirect('collection')}
-              className="flex-1 sm:flex-initial afros-btn bg-white text-black hover:bg-[#FFFF00] h-13 px-6 text-xs sm:text-sm"
+              className="flex-1 sm:flex-initial afros-btn bg-white text-black border-white hover:bg-[#FFFF00] hover:border-[#FFFF00] h-11 px-5 text-xs"
             >
               <ShoppingBag className="w-4 h-4 shrink-0" />
-              <span>Order Collection</span>
+              <span>Collection</span>
             </button>
           </div>
         </div>
@@ -266,10 +312,7 @@ export const MainView: React.FC<MainViewProps> = ({ onNavigate }) => {
             <div className="rounded-[6px] border-2 border-black bg-[#F3F4F4] overflow-hidden flex flex-col sm:flex-row">
               <div className="sm:w-1/2 aspect-square sm:aspect-auto bg-[#E3E3E3] overflow-hidden">
                 <img
-                  src={getCdnUrl('/assets/afros/images/classic-chicken-burger.webp')}
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = '/assets/afros/images/classic-chicken-burger.webp';
-                  }}
+                  src="/assets/afros/official/images/products/burger-and-chips.jpg"
                   alt="Classic Chicken Burger"
                   className="w-full h-full object-cover"
                 />
@@ -303,10 +346,7 @@ export const MainView: React.FC<MainViewProps> = ({ onNavigate }) => {
             <div className="rounded-[6px] border-2 border-black bg-[#F3F4F4] overflow-hidden flex flex-col sm:flex-row">
               <div className="sm:w-1/2 aspect-square sm:aspect-auto bg-[#E3E3E3] overflow-hidden">
                 <img
-                  src={getCdnUrl('/assets/afros/images/meal-whole-chicken-chips-4-rolls.webp')}
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = '/assets/afros/images/meal-whole-chicken-chips-4-rolls.webp';
-                  }}
+                  src="/assets/afros/official/images/products/full-chicken-meal.jpg"
                   alt="Whole Chicken Meal"
                   className="w-full h-full object-cover"
                 />

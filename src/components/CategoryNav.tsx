@@ -41,7 +41,7 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ activeCategory, onSele
   }, [activeCategory]);
 
   return (
-    <div className="sticky top-[94px] sm:top-[106px] z-30 bg-white border-b-2 border-black py-3">
+    <div className="sticky top-16 sm:top-[80px] z-30 bg-white border-b-2 border-black py-3">
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 flex items-center gap-2 sm:gap-3">
         {/* Left Scroll Button */}
         <button

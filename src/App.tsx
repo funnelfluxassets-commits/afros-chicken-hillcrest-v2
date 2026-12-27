@@ -27,6 +27,7 @@ import { Capacitor } from '@capacitor/core';
 import { OrderTrackerView } from './components/OrderTrackerView';
 import { PWAInstallBanner } from './components/PWAInstallBanner';
 import { FestiveHoursModal } from './components/FestiveHoursModal';
+import { AfrosIntroLoader } from './components/AfrosIntroLoader';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { MENU_ITEMS, CATEGORIES, FLAVOURS } from './data/menuData';
 import { CategoryId, MenuItem, PageView, LiveOrder, StaffRole } from './types';
@@ -1095,6 +1096,11 @@ const MainContent: React.FC = () => {
         </div>
       </div>
     )}
+
+  {/* Official Afro's 5-Stripe Intro Loading Curtain (Customer Views Only) */}
+  {currentView !== 'kitchen' && currentView !== 'delivery' && currentView !== 'admin' && (
+    <AfrosIntroLoader />
+  )}
 
   {/* Temporary Festive Season Trading Hours Popup (auto-expires 2 Jan) */}
   {currentView !== 'kitchen' && currentView !== 'delivery' && currentView !== 'admin' && (

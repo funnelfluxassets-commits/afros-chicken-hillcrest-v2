@@ -88,15 +88,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
 
   return (
     <>
-      {/* ── MAIN STICKY HEADER (Yellow at top -> Black when scrolled, matching afroschicken.co.za) ── */}
+      {/* ── MAIN STICKY HEADER (Exact afroschicken.co.za yellow -> black + overhanging circular logo) ── */}
       <header
-        className={`sticky top-0 z-40 transition-colors duration-300 border-b-2 border-black ${
+        className={`sticky top-0 z-40 transition-colors duration-300 ${
           isStuck ? 'bg-black text-white' : 'bg-[#FFFF00] text-black'
         }`}
       >
         <div
           className={`max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 relative flex items-center justify-between transition-all duration-300 ${
-            isStuck ? 'h-16 sm:h-[74px]' : 'h-[72px] sm:h-[92px]'
+            isStuck ? 'h-16 sm:h-[80px]' : 'h-[72px] sm:h-[100px]'
           }`}
         >
           {/* LEFT NAV (Desktop >= lg) */}
@@ -156,24 +156,24 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
             </button>
           </div>
 
-          {/* CENTERED OVERHANGING CIRCULAR AFRO'S LOGO BADGE */}
+          {/* CENTERED OVERHANGING CIRCULAR AFRO'S LOGO BADGE (Exact afroschicken.co.za scroll shrink & black ring) */}
           <button
             type="button"
             onClick={() => handleNav('main')}
             aria-label="Afro's Chicken Shop Hillcrest Home"
-            className={`absolute left-1/2 -translate-x-1/2 z-50 rounded-full transition-all duration-300 cursor-pointer focus:outline-none ${
+            className={`absolute left-1/2 -translate-x-1/2 z-50 rounded-full transition-all duration-300 ease-out cursor-pointer focus:outline-none flex items-center justify-center bg-[#FFFF00] ${
               isStuck
-                ? 'top-2 w-[66px] h-[66px] sm:w-[88px] sm:h-[88px] ring-3 ring-black'
-                : 'top-2 sm:top-2.5 w-[82px] h-[82px] sm:w-[116px] sm:h-[116px] ring-2 ring-black'
+                ? 'top-1.5 sm:top-2 w-[74px] h-[74px] sm:w-[104px] sm:h-[104px] border-[5px] border-black'
+                : 'top-2 sm:top-3 w-[94px] h-[94px] sm:w-[144px] sm:h-[144px] border-0'
             }`}
           >
             <img
-              src={getCdnUrl('/assets/afros/logos/afros-logo-round-yellow-bg-300x300.png')}
+              src="/assets/afros/official/logos/afros-enclosed-round.svg"
               onError={(e) => {
-                (e.target as HTMLImageElement).src = '/assets/afros/logos/afros-logo-round-yellow-bg-300x300.png';
+                (e.target as HTMLImageElement).src = getCdnUrl('/assets/afros/logos/afros-logo-round-yellow-bg-300x300.png');
               }}
               alt="Afro's Chicken Shop Hillcrest"
-              className="w-full h-full object-contain rounded-full bg-[#FFFF00]"
+              className="w-full h-full object-contain rounded-full"
             />
           </button>
 
@@ -245,37 +245,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
-        </div>
-
-        {/* DIRECT ORDERING & 10% SAVINGS STRIP (Visible on /menu & home below main bar) */}
-        <div className="bg-black text-white border-t border-white/15">
-          <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-1.5 flex items-center justify-center gap-2 sm:gap-4 text-[11px] sm:text-xs font-black uppercase tracking-wider overflow-x-auto no-scrollbar">
-            {operatingHours.deliveryManuallyEnabled ? (
-              <button
-                type="button"
-                onClick={() => handleDirectOrder('delivery')}
-                className="inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap cursor-pointer hover:text-[#FFFF00] transition-colors"
-              >
-                <DeliveryMotorbikeIcon className="w-4 h-4 text-[#FFFF00] shrink-0" />
-                <span className="text-[#FFFF00]">SAVE 10% ORDERING DIRECT</span>
-                <span className="text-white/30">•</span>
-                <span className="text-white">Hillcrest &amp; Upper Highway Delivery</span>
-                <span className="hidden md:inline text-white/30">•</span>
-                <span className="hidden md:inline text-zinc-300">True In-Store Menu Prices</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => handleDirectOrder('collection')}
-                className="inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
-              >
-                <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-                <span className="text-rose-400">Delivery Paused (No Drivers)</span>
-                <span className="text-white/30">•</span>
-                <span className="text-[#FFFF00]">Store Collection Open</span>
-              </button>
-            )}
-          </div>
         </div>
       </header>
 
