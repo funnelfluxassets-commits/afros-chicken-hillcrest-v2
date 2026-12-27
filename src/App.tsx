@@ -828,109 +828,84 @@ const MainContent: React.FC = () => {
                       );
                     })()}
 
-                    {/* ── Authentic Black Banner: ADD SOME MORE & CHOOSE YOUR AFRO'S FLAVOUR (Before Schnitzel) ── */}
-                    {category.id === 'flamed' && (
-                      <div className="bg-black text-white max-w-5xl mx-auto my-8 sm:my-14 px-6 sm:px-12 py-7 sm:py-9 shadow-md">
-                        {/* Mobile View (< md) matching media_1792252750058.jpg */}
-                        <div className="md:hidden flex flex-col items-center text-center">
-                          <h4 className="text-[#FFD100] font-black font-black-grotesque text-xl uppercase tracking-wider mb-4">
-                            ADD SOME MORE
-                          </h4>
-                          <div className="w-full max-w-[200px] space-y-2 mb-6 text-base font-bold text-white tracking-widest">
-                            <div className="flex justify-between items-center">
-                              <span>AVO</span>
-                              <span>18</span>
+                    {/* ── Official 2-Card Black Band: CHOOSE YOUR AFRO'S FLAVOUR (2fr) + ADD SOME MORE (1fr) — Above BURGERS ── */}
+                    {category.id === 'strips' && (
+                      <div className="px-[20px] md:px-[40px] xl:px-[64px] mt-[8px] mb-[24px]">
+                        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[24px] xl:gap-[32px]">
+                          {/* Left Card (2fr): CHOOSE YOUR AFRO'S FLAVOUR */}
+                          <div className="bg-black text-white rounded-[12px] p-[28px] md:p-[40px] xl:p-[48px]">
+                            <div className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2] text-white mb-[24px]">
+                              CHOOSE YOUR AFRO&apos;S FLAVOUR
                             </div>
-                            <div className="flex justify-between items-center">
-                              <span>CHEESE</span>
-                              <span>12</span>
-                            </div>
-                            <div className="flex justify-between items-center">
-                              <span>BACON</span>
-                              <span>18</span>
-                            </div>
-                          </div>
-
-                          {/* 5 Flavour Icons */}
-                          <div className="flex items-center justify-center gap-2.5 sm:gap-3.5 mb-4">
-                            {FLAVOURS.map((f) => (
-                              <div
-                                key={f.id}
-                                className="flex flex-col items-center group cursor-pointer"
-                                title={`${f.name} — ${f.description}`}
-                              >
-                                <div className="w-11 h-11 rounded-full overflow-hidden flex items-center justify-center bg-white shadow-md border border-zinc-200">
-                                  {f.badgeUrl ? (
-                                    <img
-                                      src={f.badgeUrl}
-                                      alt={f.name}
-                                      className="w-full h-full object-contain p-0.5"
-                                    />
-                                  ) : (
-                                    <span className="text-sm">{f.emoji}</span>
-                                  )}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-
-                          {/* Yellow Line & Label */}
-                          <div className="w-full max-w-[280px] h-[1.5px] bg-[#FFD100] my-2" />
-                          <span className="text-xs font-black font-black-grotesque uppercase tracking-wider text-white text-center mt-1">
-                            CHOOSE YOUR AFRO'S FLAVOUR
-                          </span>
-                        </div>
-
-                        {/* Desktop View (>= md) matching media_1792250052064.png */}
-                        <div className="hidden md:grid md:grid-cols-2 gap-8 items-center">
-                          {/* Left Column: ADD SOME MORE */}
-                          <div className="flex flex-col justify-center border-r border-zinc-800 pr-10">
-                            <h4 className="text-[#FFD100] font-black font-black-grotesque text-sm uppercase tracking-wider mb-3">
-                              ADD SOME MORE
-                            </h4>
-                            <div className="space-y-2 text-sm font-bold text-white tracking-widest max-w-xs">
-                              <div className="flex justify-between items-center border-b border-zinc-800/80 pb-1.5">
-                                <span>AVO</span>
-                                <span>18</span>
-                              </div>
-                              <div className="flex justify-between items-center border-b border-zinc-800/80 pb-1.5">
-                                <span>CHEESE</span>
-                                <span>12</span>
-                              </div>
-                              <div className="flex justify-between items-center pb-0.5">
-                                <span>BACON</span>
-                                <span>18</span>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Right Column: CHOOSE YOUR AFRO'S FLAVOUR */}
-                          <div className="flex flex-col items-center justify-center">
-                            <div className="flex items-center justify-center gap-3 sm:gap-4 mb-3">
-                              {FLAVOURS.map((f) => (
-                                <div
-                                  key={f.id}
-                                  className="flex flex-col items-center group cursor-pointer"
-                                  title={`${f.name} — ${f.description}`}
+                            <ul className="list-none p-0 m-0 flex flex-wrap sm:flex-nowrap items-start gap-[16px] sm:gap-[24px]">
+                              {[
+                                {
+                                  label: 'LEMONY',
+                                  img: '/assets/afros/official/images/site/afros-flavour-icons-lemony.png',
+                                  desc: 'Fresh lemon, garlic and garden herbs. Fragrant, tangy and mild.',
+                                },
+                                {
+                                  label: '50/50',
+                                  img: '/assets/afros/official/images/site/afros-flavour-icons-50-50.png',
+                                  desc: "The iconic Afro's blend: 50% Lemony + 50% Fiery Chilli.",
+                                },
+                                {
+                                  label: 'CHILLI',
+                                  img: '/assets/afros/official/images/site/afros-flavour-icons-chilli.png',
+                                  desc: 'Authentic Durban peri-peri chilli. Spicy, bold, and fiery.',
+                                },
+                                {
+                                  label: 'SWEET CHILLI',
+                                  img: '/assets/afros/official/images/site/afros-flavour-icons-sweet-chilli.png',
+                                  desc: 'Zesty honeyed sweet chilli basting with a warm, gentle kick.',
+                                },
+                                {
+                                  label: 'BBQ',
+                                  img: '/assets/afros/official/images/site/afros-flavour-icons-bbq.png',
+                                  desc: 'Rich, sticky smoky braai basting with savory caramel notes.',
+                                },
+                              ].map((flavour) => (
+                                <li
+                                  key={flavour.label}
+                                  title={`${flavour.label} — ${flavour.desc}`}
+                                  className="group grid justify-items-center gap-[10px] text-center cursor-default"
                                 >
-                                  <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center bg-white shadow-md border border-zinc-200 hover:scale-110 transition-transform">
-                                    {f.badgeUrl ? (
-                                      <img
-                                        src={f.badgeUrl}
-                                        alt={f.name}
-                                        className="w-full h-full object-contain p-0.5"
-                                      />
-                                    ) : (
-                                      <span className="text-sm">{f.emoji}</span>
-                                    )}
-                                  </div>
-                                </div>
+                                  <img
+                                    src={flavour.img}
+                                    alt={flavour.label}
+                                    loading="lazy"
+                                    className="w-[64px] h-[64px] sm:w-[84px] sm:h-[84px] xl:w-[96px] xl:h-[96px] object-contain transition-transform duration-[450ms] ease-[cubic-bezier(0.34,1.8,0.64,1)] group-hover:-rotate-[10deg] group-hover:scale-[1.08]"
+                                  />
+                                  <span className="text-[11px] xl:text-[12px] font-bold uppercase tracking-[0.12em] text-white">
+                                    {flavour.label}
+                                  </span>
+                                </li>
                               ))}
+                            </ul>
+                          </div>
+
+                          {/* Right Card (1fr): ADD SOME MORE */}
+                          <div className="bg-black text-white rounded-[12px] p-[28px] md:p-[40px] xl:p-[48px]">
+                            <div className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2] text-white mb-[24px]">
+                              ADD SOME MORE
                             </div>
-                            <div className="w-full max-w-xs h-[1px] bg-[#FFD100]/60 my-2" />
-                            <span className="text-xs font-black font-black-grotesque uppercase tracking-wider text-white text-center">
-                              CHOOSE YOUR AFRO'S FLAVOUR
-                            </span>
+                            <ul className="list-none p-0 m-0">
+                              {[
+                                { name: 'AVO', price: 'R18' },
+                                { name: 'BACON', price: 'R18' },
+                                { name: 'CHEESE', price: 'R12' },
+                              ].map((extra, idx, arr) => (
+                                <li
+                                  key={extra.name}
+                                  className={`flex items-center justify-between py-[14px] border-t-2 border-white font-black-grotesque text-[18px] xl:text-[20px] font-black uppercase tracking-[0.06em] text-white ${
+                                    idx === arr.length - 1 ? 'border-b-2' : ''
+                                  }`}
+                                >
+                                  <span>{extra.name}</span>
+                                  <span>{extra.price}</span>
+                                </li>
+                              ))}
+                            </ul>
                           </div>
                         </div>
                       </div>
