@@ -107,10 +107,10 @@ export const CATEGORIES: MenuCategory[] = [
   },
   {
     id: 'pops',
-    name: 'QUICK BITES',
+    name: "AFRO'S POPS",
     icon: '🍿',
-    description: 'Crispy bite-sized pieces of pure chicken breast, chicken livers, and loaded chips.',
-    tagBox: "ADD YOUR FAVOURITE AFRO'S SAUCE OR NEW DUSTY SPICE",
+    description: 'Crispy bite-sized panko crusted chicken breast pops.',
+    tagBox: 'PANKO CRUSTED DELICIOUSNESS',
   },
   {
     id: 'schnitzel',
@@ -118,6 +118,13 @@ export const CATEGORIES: MenuCategory[] = [
     icon: '🍽️',
     description: 'Crisp golden crumbed chicken breast fillets served with fresh lemon and chips.',
     tagBox: 'CRUMBED CHICKEN BREAST FILLET',
+  },
+  {
+    id: 'quick_bites',
+    name: 'QUICK BITES',
+    icon: '🍟',
+    description: 'Small hunger, sorted — chicken livers, pulled chicken sandwich, and loaded chips.',
+    tagBox: 'SMALL HUNGER, SORTED',
   },
   {
     id: 'tjips_drinks',
@@ -499,10 +506,34 @@ export const MENU_ITEMS: MenuItem[] = [
     badge: 'Double Fillet',
   },
 
-  // ── 6. QUICK BITES ──
+  // ── 6. AFRO'S POPS (Exact 2-item official Afro's menu lineup) ──
+  {
+    id: 'afros-pops-large',
+    categoryId: 'pops',
+    name: 'LARGE WITH CHIPS',
+    description: '',
+    price: 79.00,
+    image: '/assets/afros/official/images/products/pops-large.jpg',
+    popular: true,
+    hasFlavourChoice: true,
+    includesSide: true,
+    sideOptions: SIDES_LIST,
+    badge: 'Top Pick',
+  },
+  {
+    id: 'afros-pops-small',
+    categoryId: 'pops',
+    name: 'SNACK PORTION',
+    description: '',
+    price: 48.00,
+    image: '/assets/afros/official/images/products/pops-snack.jpg',
+    hasFlavourChoice: true,
+  },
+
+  // ── 7. QUICK BITES ──
   {
     id: 'afros-livers-toasted-roll',
-    categoryId: 'pops',
+    categoryId: 'quick_bites',
     name: 'LIVERS + TOASTED ROLL',
     subtitle: '+ Toasted Portuguese Roll',
     description: 'Pan-seared tender chicken livers simmered in a rich garlic, onion, and peri-chilli gravy, served with a toasted buttered roll.',
@@ -513,7 +544,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: 'afros-pulled-chicken-sandwich',
-    categoryId: 'pops',
+    categoryId: 'quick_bites',
     name: 'PULLED CHICKEN SANDWICH',
     subtitle: '+ Chips or Coleslaw',
     description: 'Tender pulled grilled chicken basted in flavour sauce, melted cheese, and pickles on toasted artisanal bread with your choice of side.',
@@ -525,7 +556,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: 'afros-loaded-chips',
-    categoryId: 'pops',
+    categoryId: 'quick_bites',
     name: 'LOADED CHIPS',
     subtitle: 'Crispy Bacon & Afro’s Dressing',
     description: "Generous portion of hand-cut golden chips topped with crispy wood-smoked bacon bits and signature Afro's dressing.",
@@ -536,34 +567,8 @@ export const MENU_ITEMS: MenuItem[] = [
     badge: 'NEW',
   },
   {
-    id: 'afros-pops-small',
-    categoryId: 'pops',
-    name: "AFRO'S POPS – SMALL",
-    subtitle: '+ Chips or Coleslaw',
-    description: "Crispy bite-sized pieces of pure chicken breast tossed in your favourite basting sauce or dusty spice, served with your choice of side.",
-    price: 62.00,
-    image: '/assets/afros/official/images/products/pops-snack.jpg',
-    hasFlavourChoice: true,
-    includesSide: true,
-    sideOptions: SIDES_LIST,
-  },
-  {
-    id: 'afros-pops-large',
-    categoryId: 'pops',
-    name: "AFRO'S POPS – LARGE",
-    subtitle: '+ Chips or Coleslaw',
-    description: "Extra large portion of crispy bite-sized chicken breast tossed in your favourite sauce or dusty spice, served with your choice of side.",
-    price: 79.00,
-    image: '/assets/afros/official/images/products/pops-large.jpg',
-    popular: true,
-    hasFlavourChoice: true,
-    includesSide: true,
-    sideOptions: SIDES_LIST,
-    badge: 'Top Pick',
-  },
-  {
     id: 'afros-livers-and-rice',
-    categoryId: 'pops',
+    categoryId: 'quick_bites',
     name: 'LIVERS & RICE',
     subtitle: 'Spicy Chicken Livers with Savoury Rice',
     description: 'Pan-seared tender chicken livers in spicy peri-chilli sauce served over authentic spicy savoury rice.',

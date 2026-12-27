@@ -17,6 +17,7 @@ const OFFICIAL_CATEGORY_THUMBS: Partial<Record<CategoryId, string>> = {
   salads: '/assets/afros/official/images/products/chicken-salad.jpg',
   pops: '/assets/afros/official/images/products/pops-large.jpg',
   schnitzel: '/assets/afros/official/images/products/single-schnitzel-and-side.jpg',
+  quick_bites: '/assets/afros/official/images/products/loaded-chips.jpg',
   tjips_drinks: '/assets/afros/official/images/products/loaded-chips.jpg',
 };
 
@@ -112,8 +113,6 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ activeCategory, onSele
   const effectiveActive: CategoryId =
     activeCategory === 'all'
       ? CATEGORIES[0]?.id || 'breakfast'
-      : activeCategory === 'quick_bites'
-      ? 'pops'
       : activeCategory;
 
   return (

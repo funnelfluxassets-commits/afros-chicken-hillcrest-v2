@@ -388,9 +388,8 @@ const MainContent: React.FC = () => {
     setCurrentView(view);
 
     if (categoryId) {
-      const resolvedCat = categoryId === 'quick_bites' ? 'pops' : categoryId;
-      setActiveCategory(resolvedCat as CategoryId);
-      setPendingCategoryScroll(resolvedCat);
+      setActiveCategory(categoryId);
+      setPendingCategoryScroll(categoryId);
     } else {
       setPendingCategoryScroll(null);
       if (typeof window !== 'undefined') {
@@ -693,9 +692,6 @@ const MainContent: React.FC = () => {
                           : 'pt-[40px] md:pt-[48px] pb-[48px] xl:pb-[64px]'
                       }`}
                     >
-                      {category.id === 'pops' && (
-                        <span id="cat-quick_bites" className="scroll-mt-[212px] md:scroll-mt-[252px] sr-only" />
-                      )}
                       {/* Centered Category Header (Exact .cat-sec__head) */}
                       <div className="grid justify-items-center text-center mb-[40px] md:mb-[56px] xl:mb-[64px]">
                         {catIdx === 0 && (
