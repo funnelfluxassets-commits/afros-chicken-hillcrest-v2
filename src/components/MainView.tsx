@@ -24,7 +24,7 @@ const SHOWCASE_CATEGORIES: {
     num: '01',
     label: 'Breakfast',
     categoryId: 'breakfast',
-    image: '/assets/afros/images/breakfast-bun.webp',
+    image: '/assets/afros/images/bacon-and-egg-roll.webp',
   },
   {
     num: '02',
@@ -50,13 +50,13 @@ const SHOWCASE_CATEGORIES: {
     num: '05',
     label: 'Wraps',
     categoryId: 'wraps',
-    image: '/assets/afros/images/hunga-wrap.webp',
+    image: '/assets/afros/images/bacon-and-avo-wrap.webp',
   },
   {
     num: '06',
     label: 'Schnitzel',
     categoryId: 'schnitzel',
-    image: '/assets/afros/images/schnitzel-meal.webp',
+    image: '/assets/afros/images/crispy-chicken-schnitzel-side.webp',
     offsetClass: 'md:translate-y-6',
   },
   {
@@ -69,7 +69,7 @@ const SHOWCASE_CATEGORIES: {
     num: '08',
     label: 'Salads',
     categoryId: 'salads',
-    image: '/assets/afros/images/chicken-salad.webp',
+    image: '/assets/afros/images/classic-chicken-salad.webp',
     offsetClass: 'md:translate-y-6',
   },
 ];
