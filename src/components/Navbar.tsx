@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ShoppingBag, Menu, X, Package, Download, Utensils, ArrowRight, Sparkles } from 'lucide-react';
+import { ShoppingBag, Menu, X, Package, Download, Utensils, ArrowRight, Sparkles, MapPin } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { DeliveryMotorbikeIcon } from './icons/DeliveryMotorbikeIcon';
 import { PageView } from '../types';
@@ -100,8 +100,22 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
             isStuck ? 'h-16 sm:h-[80px]' : 'h-[72px] sm:h-[100px]'
           }`}
         >
-          {/* LEFT NAV (Desktop >= lg) */}
+          {/* LEFT NAV (Desktop >= lg): HILLCREST Shop Identity + MENU + FUNCTIONS */}
           <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
+            <button
+              type="button"
+              onClick={() => handleNav('contact')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] border-2 font-black-grotesque text-[11px] uppercase tracking-[0.2em] cursor-pointer transition-colors ${
+                isStuck
+                  ? 'border-[#FFFF00]/80 text-[#FFFF00] hover:bg-[#FFFF00] hover:text-black'
+                  : 'border-black bg-black text-[#FFFF00] hover:bg-white hover:text-black'
+              }`}
+              title="Afro's Chicken Shop — The Junction, Hillcrest"
+            >
+              <MapPin className="w-3 h-3 shrink-0" />
+              <span>Hillcrest</span>
+            </button>
+
             <button
               type="button"
               onClick={() => handleNav('menu')}
@@ -119,24 +133,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
               }`}
             >
               Functions
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNav('about')}
-              className={`font-black-grotesque text-sm uppercase tracking-[0.14em] cursor-pointer transition-opacity hover:opacity-70 ${
-                currentView === 'about' ? (isStuck ? 'text-[#FFFF00] underline underline-offset-8 decoration-2' : 'underline underline-offset-8 decoration-2') : ''
-              }`}
-            >
-              About
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNav('review')}
-              className={`font-black-grotesque text-sm uppercase tracking-[0.14em] cursor-pointer transition-opacity hover:opacity-70 ${
-                currentView === 'review' ? (isStuck ? 'text-[#FFFF00] underline underline-offset-8 decoration-2' : 'underline underline-offset-8 decoration-2') : ''
-              }`}
-            >
-              Reviews
             </button>
           </nav>
 
@@ -179,18 +175,31 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
               alt="Afro's Chicken Shop Hillcrest"
               className="w-full h-full object-contain rounded-full"
             />
+            <span className="lg:hidden absolute -bottom-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-[3px] bg-black text-[#FFFF00] font-black-grotesque text-[8px] uppercase tracking-[0.18em] whitespace-nowrap border border-[#FFFF00]/40">
+              HILLCREST
+            </span>
           </button>
 
-          {/* RIGHT NAV & ACTIONS (Desktop >= lg) */}
-          <div className="hidden lg:flex items-center gap-4 xl:gap-5">
+          {/* RIGHT NAV & ACTIONS (Desktop >= lg): OUR TEAM + CONTACT US + GET APP + CART */}
+          <div className="hidden lg:flex items-center gap-5 xl:gap-7">
+            <button
+              type="button"
+              onClick={() => handleNav('team')}
+              className={`font-black-grotesque text-sm uppercase tracking-[0.14em] cursor-pointer transition-opacity hover:opacity-70 whitespace-nowrap ${
+                currentView === 'team' ? (isStuck ? 'text-[#FFFF00] underline underline-offset-8 decoration-2' : 'underline underline-offset-8 decoration-2') : ''
+              }`}
+            >
+              Our Team
+            </button>
+
             <button
               type="button"
               onClick={() => handleNav('contact')}
-              className={`font-black-grotesque text-sm uppercase tracking-[0.14em] cursor-pointer transition-opacity hover:opacity-70 ${
+              className={`font-black-grotesque text-sm uppercase tracking-[0.14em] cursor-pointer transition-opacity hover:opacity-70 whitespace-nowrap ${
                 currentView === 'contact' ? (isStuck ? 'text-[#FFFF00] underline underline-offset-8 decoration-2' : 'underline underline-offset-8 decoration-2') : ''
               }`}
             >
-              Contact
+              Contact Us
             </button>
 
             {activeOrderId && (
@@ -273,11 +282,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
             {(
               [
                 { label: 'Home', view: 'main' },
-                { label: 'Our Menu', view: 'menu' },
-                { label: 'Functions & Catering', view: 'functions' },
-                { label: 'About Hillcrest', view: 'about' },
-                { label: 'Reviews & Win', view: 'review' },
-                { label: 'Contact & Shop', view: 'contact' },
+                { label: 'Menu', view: 'menu' },
+                { label: 'Functions', view: 'functions' },
+                { label: 'Our Team', view: 'team' },
+                { label: 'Contact Us', view: 'contact' },
               ] as { label: string; view: PageView }[]
             ).map((item) => (
               <button
