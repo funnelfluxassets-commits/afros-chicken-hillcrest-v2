@@ -82,13 +82,13 @@ export const AfrosFeedbackSection: React.FC = () => {
           </h2>
 
           <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-x-[24px] gap-y-[20px]">
-            {/* Store / Service */}
+            {/* How Did You Order? (Hillcrest-specific) */}
             <div className="sm:col-span-2 grid gap-[8px]">
               <label
                 htmlFor="afros-f-store"
                 className="text-[12px] font-bold uppercase tracking-[0.2em] text-black"
               >
-                STORE
+                HOW DID YOU ORDER?
               </label>
               <select
                 id="afros-f-store"
@@ -104,14 +104,12 @@ export const AfrosFeedbackSection: React.FC = () => {
                   backgroundSize: '20px',
                 }}
               >
-                <option value="">Choose a store</option>
-                <option value="Hillcrest (The Junction) — In-Store / Collection">
-                  Hillcrest (The Junction) — In-Store / Collection
-                </option>
-                <option value="Hillcrest (The Junction) — Direct Delivery">
-                  Hillcrest (The Junction) — Direct Delivery
-                </option>
-                <option value="I'd prefer not to say">I&apos;d prefer not to say</option>
+                <option value="">Select your experience</option>
+                <option value="In-Store / Dine-In">In-Store / Dine-In</option>
+                <option value="Store Collection">Store Collection</option>
+                <option value="Direct Delivery">Direct Delivery</option>
+                <option value="Functions / Catering">Functions / Catering</option>
+                <option value="General Feedback">General Feedback</option>
               </select>
             </div>
 
