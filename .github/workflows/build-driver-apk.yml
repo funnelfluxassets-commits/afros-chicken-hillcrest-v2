@@ -1,0 +1,93 @@
+name: Build Afro's Chicken Driver Android APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'android/**'
+      - 'capacitor.config.ts'
+      - 'src/components/DeliveryDriverView.tsx'
+      - 'src/components/DriverTicketModal.tsx'
+      - 'src/components/LiveDriverMap.tsx'
+      - 'src/components/DriverAgreementOnboardingView.tsx'
+      - 'src/services/driverService.ts'
+      - 'src/services/nativeDriverRadar.ts'
+      - 'src/services/orderService.ts'
+      - 'src/services/firebase.ts'
+      - 'src/types.ts'
+      - '.github/workflows/build-driver-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  build-apk:
+    name: Compile Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Node Dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build Web Application
+        run: npm run build
+
+      - name: Strip Heavy Customer Website Photos from Driver APK Bundle
+        run: |
+          find dist/assets -type f -size +250k \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" -o -name "*.webp" \) -delete 2>/dev/null || true
+
+      - name: Sync Android Platform
+        run: npx cap sync android
+
+      - name: Grant Execute Permission for Gradle
+        run: chmod +x android/gradlew
+
+      - name: Build Android Debug APK
+        run: |
+          cd android
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Prepare APK Output
+        run: |
+          mkdir -p build-output
+          cp android/app/build/outputs/apk/debug/app-debug.apk build-output/AfrosChicken-Driver.apk
+
+      - name: Clean Up Old Actions Artifacts (Free Storage Quota)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IDS=$(gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[].id' 2>/dev/null || true)
+          for id in $IDS; do
+            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" 2>/dev/null || true
+          done
+
+      - name: Publish Direct APK to GitHub Release (Unlimited Storage, No Zip!)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="driver-apk-latest"
+          NOTES="Latest Afro's Chicken Hillcrest Driver Android APK — built from commit ${{ github.sha }} on $(date -u '+%Y-%m-%d %H:%M UTC'). Click AfrosChicken-Driver.apk below to download directly (no unzip needed!)."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" build-output/AfrosChicken-Driver.apk --clobber
+            gh release edit "$TAG" --title "Afro's Chicken Driver APK (Latest)" --notes "$NOTES"
+          else
+            gh release create "$TAG" build-output/AfrosChicken-Driver.apk --title "Afro's Chicken Driver APK (Latest)" --notes "$NOTES"
+          fi
