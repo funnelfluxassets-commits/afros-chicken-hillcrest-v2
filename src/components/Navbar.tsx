@@ -8,6 +8,7 @@ import { useAfrosOperatingHours } from '../services/storeHours';
 import { getCdnUrl } from '../utils/cdn';
 import { Capacitor } from '@capacitor/core';
 import { triggerPWAInstallPrompt, isRunningAsInstalledPWA } from './PWAInstallBanner';
+import { triggerAfrosIntroReplay } from './AfrosIntroLoader';
 
 export interface NavbarProps {
   onOpenStoreModal?: () => void;
@@ -159,7 +160,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
           {/* CENTERED OVERHANGING CIRCULAR AFRO'S LOGO BADGE (Exact afroschicken.co.za scroll shrink & black ring) */}
           <button
             type="button"
-            onClick={() => handleNav('main')}
+            onClick={() => {
+              triggerAfrosIntroReplay();
+              handleNav('main');
+            }}
             aria-label="Afro's Chicken Shop Hillcrest Home"
             className={`absolute left-1/2 -translate-x-1/2 z-50 rounded-full transition-all duration-300 ease-out cursor-pointer focus:outline-none flex items-center justify-center bg-[#FFFF00] ${
               isStuck

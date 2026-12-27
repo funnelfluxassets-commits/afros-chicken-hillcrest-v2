@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 
 const STRIPES = [
   { color: '#CD1015', delay: '0ms' },
@@ -8,24 +8,46 @@ const STRIPES = [
   { color: '#98C21D', delay: '320ms' },
 ];
 
+export const AFROS_REPLAY_INTRO_EVENT = 'afros-replay-intro';
+
+export function triggerAfrosIntroReplay() {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(AFROS_REPLAY_INTRO_EVENT));
+  }
+}
+
 export const AfrosIntroLoader: React.FC = () => {
-  const [phase, setPhase] = useState<'playing' | 'lifting' | 'done'>('playing');
+  const [phase, setPhase] = useState<'playing' | 'exiting' | 'done'>('playing');
+  const [runId, setRunId] = useState(0);
+  const timersRef = useRef<number[]>([]);
+
+  const startSequence = useCallback(() => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+    setRunId((n) => n + 1);
+    setPhase('playing');
+    const exitTimer = window.setTimeout(() => setPhase('exiting'), 1550);
+    const doneTimer = window.setTimeout(() => setPhase('done'), 2150);
+    timersRef.current = [exitTimer, doneTimer];
+  }, []);
 
   useEffect(() => {
-    const liftTimer = window.setTimeout(() => setPhase('lifting'), 1550);
-    const doneTimer = window.setTimeout(() => setPhase('done'), 2100);
+    startSequence();
+    const onReplay = () => startSequence();
+    window.addEventListener(AFROS_REPLAY_INTRO_EVENT, onReplay);
     return () => {
-      window.clearTimeout(liftTimer);
-      window.clearTimeout(doneTimer);
+      window.removeEventListener(AFROS_REPLAY_INTRO_EVENT, onReplay);
+      timersRef.current.forEach((id) => window.clearTimeout(id));
     };
-  }, []);
+  }, [startSequence]);
 
   if (phase === 'done') return null;
 
   return (
     <div
+      key={runId}
       className={`fixed inset-0 z-[100] overflow-hidden bg-black pointer-events-auto ${
-        phase === 'lifting' ? 'afros-curtain-lift' : ''
+        phase === 'exiting' ? 'afros-curtain-exit' : ''
       }`}
       aria-hidden="true"
     >
@@ -43,9 +65,9 @@ export const AfrosIntroLoader: React.FC = () => {
         ))}
       </div>
 
-      {/* Centered Black AFRO'S™ Dropping Two Letters at a Time: "AF" -> "RO" -> "'S" */}
+      {/* Centered Oversized Black AFRO'S™ Dropping Two Letters at a Time: "AF" -> "RO" -> "'S" */}
       <div className="relative z-10 h-full w-full flex items-center justify-center px-4 select-none">
-        <div className="font-black-grotesque text-black uppercase tracking-[-0.03em] leading-none flex items-start text-[72px] sm:text-[130px] md:text-[175px] lg:text-[215px]">
+        <div className="font-black-grotesque text-black uppercase tracking-[-0.03em] leading-none flex items-start text-[96px] sm:text-[175px] md:text-[230px] lg:text-[285px]">
           <span
             className="inline-block afros-letter-drop"
             style={{ animationDelay: '520ms' }}
@@ -65,7 +87,7 @@ export const AfrosIntroLoader: React.FC = () => {
             &apos;S
           </span>
           <span
-            className="inline-block afros-letter-drop text-[18px] sm:text-[28px] md:text-[36px] font-bold mt-2 sm:mt-4 ml-1"
+            className="inline-block afros-letter-drop text-[22px] sm:text-[34px] md:text-[42px] font-bold mt-3 sm:mt-5 ml-1"
             style={{ animationDelay: '1080ms' }}
           >
             TM
