@@ -190,12 +190,12 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
           ref={pinRef}
           className="sticky top-[80px] h-[calc(100vh-80px)] min-h-[680px] w-full overflow-hidden relative"
         >
-          {/* Exact afroschicken.co.za .menu__giant watermark (30vw, left: 0, top: 56%) */}
+          {/* Exact afroschicken.co.za .menu__giant watermark (31vw, left: 0, top: 52% so top of L kisses bottom of OUR MENU & top of Card 01) */}
           <p
             ref={giantRef}
-            className="pointer-events-none select-none absolute top-[56%] left-0 font-black-grotesque uppercase text-black/[0.06] whitespace-nowrap will-change-transform m-0"
+            className="pointer-events-none select-none absolute top-[52%] left-0 font-black-grotesque uppercase text-black/[0.06] whitespace-nowrap will-change-transform m-0"
             style={{
-              fontSize: '30vw',
+              fontSize: '31vw',
               lineHeight: 0.8,
               letterSpacing: '-0.01em',
               transform: 'translate3d(0%, -50%, 0)',
@@ -205,8 +205,8 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
             LEKKER CHICKEN
           </p>
 
-          {/* Top-Left Headline Block (exact left edge alignment) */}
-          <div className="absolute z-20 top-7 lg:top-9 left-6 lg:left-10 space-y-2 pointer-events-none">
+          {/* Top-Left Headline Block (aligned flush with the left stroke of L below) */}
+          <div className="absolute z-20 top-7 lg:top-9 left-[2.6vw] space-y-2 pointer-events-none">
             <div className="text-[11px] font-bold uppercase tracking-[0.25em] text-black/75">
               OUR FOOD
             </div>
