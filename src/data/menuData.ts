@@ -677,15 +677,6 @@ export const MENU_ITEMS: MenuItem[] = [
     badge: 'Great to Share',
   },
   {
-    id: 'afros-basting-sauce-bottle',
-    categoryId: 'tjips_drinks',
-    name: "AFRO'S BASTING SAUCE (250ML BOTTLE)",
-    description: 'Take the legend home! Choice of Lemony, Sweet Chilli, BBQ, or Original Chilli sauce bottle.',
-    price: 45.00,
-    image: getCdnUrl('/assets/afros/images/afros_flavour_icons-50-50-300x300.png'),
-    hasFlavourChoice: true,
-  },
-  {
     id: 'valpre-sparkling-water',
     categoryId: 'tjips_drinks',
     name: 'VALPRÉ SPARKLING SPRING WATER (500ML)',

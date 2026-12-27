@@ -891,9 +891,6 @@ const MainContent: React.FC = () => {
               </div>
             </div>
           </section>
-
-          {/* Store Location & Hours Section */}
-          <StoreLocatorSection />
         </>
       )}
 
