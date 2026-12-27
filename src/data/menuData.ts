@@ -101,9 +101,9 @@ export const CATEGORIES: MenuCategory[] = [
     id: 'salads',
     name: 'SALADS',
     icon: '🥗',
-    subtitle: "Garden salad with choice of Afro's dressing",
+    subtitle: "GARDEN SALAD WITH AFRO'S DRESSING",
     tagBox: 'CHOOSE GRILLED OR CRISPY PANKO',
-    description: "Garden salad with choice of Afro's dressing",
+    description: "Garden salad with Afro's dressing",
   },
   {
     id: 'pops',
@@ -573,39 +573,28 @@ export const MENU_ITEMS: MenuItem[] = [
     badge: 'NEW',
   },
 
-  // ── 7. SALADS ──
+  // ── 7. SALADS (Exact 2-item official Afro's menu lineup) ──
   {
     id: 'afros-classic-chicken-salad',
     categoryId: 'salads',
     name: 'CLASSIC CHICKEN SALAD',
-    subtitle: 'Choice of Afro’s Dressing',
-    description: "Garden salad with fresh mixed greens, cucumber, cherry tomatoes, and grilled or crispy panko chicken strips with Afro's dressing.",
+    description: '',
     price: 79.00,
     image: '/assets/afros/official/images/products/chicken-salad.jpg',
     hasFlavourChoice: true,
+    hasPreparationChoice: true,
     badge: 'Fresh & Crisp',
   },
   {
     id: 'afros-chicken-avo-salad',
     categoryId: 'salads',
     name: 'CHICKEN & AVO SALAD',
-    subtitle: 'Fresh Avo & Chicken Fillet',
-    description: "Fresh crisp garden salad topped with tender chicken strips, fresh sliced avocado, and signature Afro's dressing.",
+    description: '',
     price: 97.00,
     image: '/assets/afros/official/images/products/chicken-and-avo-salad.jpg',
     hasFlavourChoice: true,
+    hasPreparationChoice: true,
     popular: true,
-  },
-  {
-    id: 'afros-chicken-avo-bacon-salad',
-    categoryId: 'salads',
-    name: 'CHICKEN, AVO & BACON SALAD',
-    subtitle: 'Crispy Bacon, Fresh Avo & Chicken',
-    description: "Tender chicken strips, crispy wood-smoked bacon, and creamy avocado over crisp garden greens with Afro's dressing.",
-    price: 115.00,
-    image: '/assets/afros/official/images/products/chicken-and-avo-salad.jpg',
-    hasFlavourChoice: true,
-    badge: 'Top Pick',
   },
 
   // ── 8. BREAKFAST ──

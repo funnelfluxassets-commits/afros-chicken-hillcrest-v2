@@ -724,13 +724,6 @@ const MainContent: React.FC = () => {
                           />
                         </svg>
 
-                        {/* Clean Uppercase Note (Exact .cat-sec__note) */}
-                        {category.subtitle && (
-                          <p className="mt-[24px] text-[13px] sm:text-[15px] font-bold uppercase tracking-[0.12em] text-[#4D4D4D] max-w-[640px] leading-[1.5]">
-                            {category.subtitle}
-                          </p>
-                        )}
-
                         {/* Official Black Choice Chip for Grilled or Crispy Panko categories (Exact .choice-chip) */}
                         {category.tagBox === 'CHOOSE GRILLED OR CRISPY PANKO' ? (
                           <div className="mt-[20px] inline-block bg-black text-white py-[10px] px-[24px] text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em]">
@@ -744,6 +737,13 @@ const MainContent: React.FC = () => {
                               {category.tagBox}
                             </p>
                           )
+                        )}
+
+                        {/* Clean Uppercase Note (Exact .cat-sec__note) */}
+                        {category.subtitle && (
+                          <p className="mt-[20px] text-[13px] sm:text-[15px] font-bold uppercase tracking-[0.12em] text-[#4D4D4D] max-w-[640px] leading-[1.5]">
+                            {category.subtitle}
+                          </p>
                         )}
                       </div>
 
@@ -768,80 +768,6 @@ const MainContent: React.FC = () => {
                         })}
                       </div>
                     </section>
-
-                    {/* ── AFRO'S PAELLA BANNER (Under WRAPS) matching media_1792252750055.jpg & media_1792253354349.png ── */}
-                    {category.id === 'wraps' && (() => {
-                      const isPaellaOut = outOfStockIds.includes('afros-paella');
-                      return (
-                        <div
-                          onClick={() => {
-                            if (isPaellaOut) {
-                              triggerSoldOutToast("Afro’s Paella");
-                              return;
-                            }
-                            const paella = MENU_ITEMS.find((i) => i.id === 'afros-paella');
-                            if (paella) setSelectedItem(paella);
-                          }}
-                          className={`bg-black text-white max-w-5xl mx-auto my-8 sm:my-14 px-6 sm:px-10 py-7 sm:py-8 transition-all select-none shadow-md ${
-                            isPaellaOut
-                              ? 'opacity-70 cursor-not-allowed ring-1 ring-zinc-700'
-                              : 'cursor-pointer group hover:ring-2 hover:ring-[#FFD100]'
-                          }`}
-                        >
-                          {/* Mobile Layout (< md) */}
-                          <div className="flex md:hidden flex-col items-center text-center">
-                            <div className="mb-1 flex items-center gap-2">
-                              <span className="font-black font-black-grotesque text-[#FFD100] text-3xl transform -rotate-12 inline-block tracking-wider">
-                                NEW
-                              </span>
-                              {isPaellaOut && (
-                                <span className="px-2 py-0.5 bg-[#FFD100] text-black font-black font-black-grotesque text-xs uppercase tracking-wider rounded-[3px] border border-black/20 shadow-xs">
-                                  SOLD OUT
-                                </span>
-                              )}
-                            </div>
-                            <h3 className="font-black font-black-grotesque text-2xl sm:text-3xl tracking-wide uppercase mb-3 text-white">
-                              AFRO’S PAELLA
-                            </h3>
-                            <p className="font-bold text-xs sm:text-sm text-white/80 tracking-wider uppercase max-w-xs mx-auto mb-4 leading-relaxed">
-                              JUICY STRIPS WITH SAVOURY RICE & DRESSING (GRILLED OR CRISPY)
-                            </p>
-                            <div className="flex items-center gap-3">
-                              <div className="font-black font-black-grotesque text-2xl sm:text-3xl text-white">
-                                R79
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Desktop Layout (>= md) */}
-                          <div className="hidden md:flex items-center justify-between gap-6">
-                            <div className="flex items-center gap-4">
-                              <span className="font-black font-black-grotesque text-[#FFD100] text-3xl transform -rotate-12 inline-block tracking-wider shrink-0">
-                                NEW
-                              </span>
-                              <div className="flex items-center gap-3">
-                                <h3 className="font-black font-black-grotesque text-2xl lg:text-3xl tracking-wide uppercase whitespace-nowrap text-white">
-                                  AFRO’S PAELLA
-                                </h3>
-                                {isPaellaOut && (
-                                  <span className="px-2.5 py-1 bg-[#FFD100] text-black font-black font-black-grotesque text-xs uppercase tracking-wider rounded-[3px] border border-black/20 shadow-xs">
-                                    SOLD OUT
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                            <p className="font-bold text-xs lg:text-sm text-white/80 tracking-wider uppercase text-center max-w-md leading-relaxed px-4">
-                              JUICY STRIPS WITH SAVOURY RICE & DRESSING (GRILLED OR CRISPY)
-                            </p>
-                            <div className="flex items-center gap-4 shrink-0">
-                              <div className="font-black font-black-grotesque text-2xl lg:text-3xl text-white whitespace-nowrap">
-                                R79
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })()}
 
                     {/* ── Official 2-Card Black Band: CHOOSE YOUR AFRO'S FLAVOUR (2fr) + ADD SOME MORE (1fr) — Above BURGERS ── */}
                     {category.id === 'strips' && (
