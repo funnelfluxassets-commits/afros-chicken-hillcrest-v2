@@ -173,9 +173,9 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
           ref={viewportRef}
           className="sticky top-[80px] h-[calc(100vh-80px)] min-h-[660px] w-full overflow-hidden flex flex-col justify-between py-6 lg:py-8"
         >
-          {/* Giant Faint Drifting Watermark ("LEKKER CHICKEN") — top of L sits just under OUR MENU. */}
+          {/* Giant Faint Drifting Watermark ("LEKKER CHICKEN") — top of L sits right under OUR MENU. */}
           <div
-            className="pointer-events-none select-none absolute top-[215px] lg:top-[230px] left-0 font-black-grotesque text-[380px] lg:text-[490px] leading-[0.82] uppercase text-black/[0.06] whitespace-nowrap will-change-transform tracking-tight"
+            className="pointer-events-none select-none absolute top-[180px] lg:top-[194px] left-5 lg:left-8 font-black-grotesque text-[410px] lg:text-[530px] leading-[0.8] uppercase text-black/[0.065] whitespace-nowrap will-change-transform tracking-tight"
             style={{ transform: `translate3d(-${watermarkX}px, 0, 0)` }}
             aria-hidden="true"
           >
@@ -235,7 +235,7 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
                       src={card.image}
                       alt={card.label}
                       loading="lazy"
-                      className="w-full h-full object-cover scale-[1.12] group-hover:scale-[1.18] transition-transform duration-500"
+                      className="w-full h-full object-cover object-[center_62%] scale-[1.22] group-hover:scale-[1.28] transition-transform duration-500"
                     />
                   </div>
 
