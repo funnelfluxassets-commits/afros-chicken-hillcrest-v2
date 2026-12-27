@@ -8,6 +8,7 @@ import { DeliveryMotorbikeIcon } from './icons/DeliveryMotorbikeIcon';
 import { Capacitor } from '@capacitor/core';
 import { triggerPWAInstallPrompt, isRunningAsInstalledPWA } from './PWAInstallBanner';
 import { OurFoodHorizontalRail } from './OurFoodHorizontalRail';
+import { AfrosFeedbackSection } from './AfrosFeedbackSection';
 
 interface MainViewProps {
   onNavigate: (view: PageView, categoryId?: CategoryId) => void;
@@ -315,46 +316,8 @@ export const MainView: React.FC<MainViewProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* ── 4. KIFF OR KAK? FULL-WIDTH YELLOW FEEDBACK / REVIEW BAND (Matching afroschicken.co.za) ── */}
-      <section className="bg-[#FFFF00] text-black border-b-2 border-black py-16 sm:py-24">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-4">
-            <div className="inline-block px-3 py-1.5 bg-black text-[#FFFF00] font-black-grotesque text-xs uppercase tracking-[0.2em]">
-              KIFF OR KAK? RATE YOUR EXPERIENCE.
-            </div>
-            <div className="font-black-grotesque text-6xl sm:text-7xl lg:text-8xl uppercase leading-[0.86] tracking-tight">
-              <div>HELLO</div>
-              <div className="afros-stroke-text">HOWZIT</div>
-              <div>HEITA!</div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="rounded-[6px] border-2 border-black bg-white p-6 sm:p-8 space-y-5">
-              <div className="flex items-center gap-1 text-black">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <Star key={n} className="w-6 h-6 fill-[#FFFF00] text-black stroke-[2]" />
-                ))}
-              </div>
-              <h3 className="font-black-grotesque text-2xl sm:text-3xl uppercase leading-tight text-black">
-                LOVED YOUR AFRO&apos;S HILLCREST MEAL?
-              </h3>
-              <p className="font-medium-grotesque text-sm text-[#4D4D4D] leading-relaxed">
-                Tell us how we did and enter our Hillcrest customer review draw. Your feedback goes straight to our
-                local Hillcrest team!
-              </p>
-              <button
-                type="button"
-                onClick={() => onNavigate('review')}
-                className="w-full sm:w-auto afros-btn afros-btn-black h-12 px-7 text-xs sm:text-sm"
-              >
-                <span>Rate Your Experience</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ── 4. KIFF OR KAK? YELLOW FEEDBACK / RATING FORM (Exact afroschicken.co.za -> info@afroschicken-hillcrest.co.za) ── */}
+      <AfrosFeedbackSection />
 
       {/* ── 5. HUNGRY YET? ORDER DIRECT BAND (Replaces Mr D / Uber Eats Band on afroschicken.co.za) ── */}
       <section className="bg-black text-white py-14 sm:py-20 px-5 sm:px-8 border-b-2 border-[#FFFF00]">
