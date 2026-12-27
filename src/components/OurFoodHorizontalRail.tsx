@@ -193,7 +193,7 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
           {/* Exact afroschicken.co.za .menu__giant watermark (31vw, left: 0, top: 48% inside calc(100vh-80px) == 56% inside 100vh) */}
           <p
             ref={giantRef}
-            className="pointer-events-none select-none absolute top-[48%] left-0 font-black-grotesque uppercase text-black/[0.06] whitespace-nowrap will-change-transform m-0"
+            className="pointer-events-none select-none absolute top-[51.5%] left-0 font-black-grotesque uppercase text-black/[0.06] whitespace-nowrap will-change-transform m-0"
             style={{
               fontSize: '31vw',
               lineHeight: 0.8,
@@ -235,7 +235,7 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
           {/* Horizontal Translating Card Track (dropped down with pt-[215px] so Card 01 top sits just below LEKKER top edge) */}
           <div
             ref={trackRef}
-            className="relative z-10 w-max h-full flex items-center gap-12 pl-[35vw] pr-20 pt-[195px] lg:pt-[220px] pb-12 will-change-transform"
+            className="relative z-10 w-max h-full flex items-center gap-12 pl-[35vw] pr-20 pt-[225px] lg:pt-[250px] pb-12 will-change-transform"
           >
             {RAIL_CARDS.map((card, idx) => (
               <button
