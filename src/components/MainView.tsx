@@ -318,49 +318,6 @@ export const MainView: React.FC<MainViewProps> = ({ onNavigate }) => {
 
       {/* ── 4. KIFF OR KAK? YELLOW FEEDBACK / RATING FORM (Exact afroschicken.co.za -> info@afroschicken-hillcrest.co.za) ── */}
       <AfrosFeedbackSection />
-
-      {/* ── 5. HUNGRY YET? ORDER DIRECT BAND (Replaces Mr D / Uber Eats Band on afroschicken.co.za) ── */}
-      <section className="bg-black text-white py-14 sm:py-20 px-5 sm:px-8 border-b-2 border-[#FFFF00]">
-        <div className="max-w-4xl mx-auto text-center space-y-5">
-          <div className="text-xs font-black uppercase tracking-[0.25em] text-[#FFFF00]">
-            TRUE IN-STORE MENU PRICES &bull; NO 3RD-PARTY MARKUPS
-          </div>
-          <h2 className="font-black-grotesque text-4xl sm:text-6xl uppercase leading-[0.9] tracking-tight text-white">
-            HUNGRY YET? <span className="text-[#FFFF00]">ORDER DIRECT.</span>
-          </h2>
-          <p className="font-medium-grotesque text-sm sm:text-base text-zinc-300 max-w-xl mx-auto">
-            Skip the 3rd-party delivery markups and save 10%+ on every order with Afro&apos;s Hillcrest direct delivery or fast counter collection.
-          </p>
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => handleOrderDirect('delivery')}
-              className="afros-btn afros-btn-yellow border-[#FFFF00] h-13 px-7 text-xs sm:text-sm"
-            >
-              <DeliveryMotorbikeIcon className="w-4 h-4 shrink-0" />
-              <span>Order Delivery (Save 10%)</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleOrderDirect('collection')}
-              className="afros-btn bg-white text-black border-white hover:bg-[#FFFF00] hover:border-[#FFFF00] h-13 px-7 text-xs sm:text-sm"
-            >
-              <ShoppingBag className="w-4 h-4 shrink-0" />
-              <span>Order Collection</span>
-            </button>
-            {!isInstalledApp && (
-              <button
-                type="button"
-                onClick={() => triggerPWAInstallPrompt('home_order_band_v2')}
-                className="afros-btn bg-transparent text-[#FFFF00] border-[#FFFF00] hover:bg-[#FFFF00] hover:text-black h-13 px-6 text-xs sm:text-sm"
-              >
-                <Download className="w-4 h-4 shrink-0" />
-                <span>Download Our App</span>
-              </button>
-            )}
-          </div>
-        </div>
-      </section>
     </div>
   );
 };

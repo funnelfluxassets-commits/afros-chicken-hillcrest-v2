@@ -1,11 +1,8 @@
 import React from 'react';
-import { SOCIAL_LINKS, STORES } from '../data/stores';
-import { FacebookIcon } from './icons/FacebookIcon';
-import { MapPin, Phone, Clock, ShieldCheck, Download, MessageCircle } from 'lucide-react';
-import { triggerPWAInstallPrompt, isRunningAsInstalledPWA } from './PWAInstallBanner';
+import { SOCIAL_LINKS } from '../data/stores';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { LegalTab } from './LegalModal';
 import { PageView } from '../types';
-import { Capacitor } from '@capacitor/core';
 import { useCart } from '../context/CartContext';
 
 interface FooterProps {
@@ -15,9 +12,7 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onNavigate, onOpenStaffLogin }) => {
-  const store = STORES[0];
   const { setOrderMode } = useCart();
-  const isInstalledApp = Capacitor.isNativePlatform() || isRunningAsInstalledPWA();
 
   const handleNav = (view: PageView) => {
     if (onNavigate) {
@@ -27,228 +22,238 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onNavigate, onOpenS
   };
 
   return (
-    <footer className="bg-black text-zinc-300 pt-14 pb-24 md:pb-12 relative overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        {/* 4-Column Grid matching afroschicken.co.za footer */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15">
+    <footer className="bg-black text-white pt-[56px] px-[20px] pb-[96px] md:pt-[72px] md:px-[40px] md:pb-[48px] xl:pt-[96px] xl:px-[64px] xl:pb-[48px]">
+      <div className="w-full">
+        {/* Top 4-Column Grid — exact .footer__top: 1.3fr 1fr 1fr 1.2fr */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] gap-[32px] lg:gap-[48px] pb-[48px] lg:pb-[64px]">
           {/* Col 1: LET'S GET SOCIAL */}
-          <div className="space-y-4">
-            <h4 className="font-black-grotesque text-xs uppercase tracking-[0.22em] text-[#FFFF00]">
+          <div>
+            <div className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2] text-[#FFFF00] mb-[24px]">
               LET&apos;S GET SOCIAL
-            </h4>
-            <p className="font-medium-grotesque text-xs text-zinc-400 leading-relaxed">
-              Fresh never-frozen flame-grilled chicken &amp; hand-cut tjips at The Junction, Hillcrest.
-            </p>
-            <div className="flex items-center gap-2.5 pt-1">
+            </div>
+            <div className="flex items-center gap-[8px]">
               <a
                 href={SOCIAL_LINKS.facebook}
                 target="_blank"
-                rel="noreferrer"
-                aria-label="Afro's Chicken Hillcrest Facebook"
-                className="w-11 h-11 rounded-[6px] border-2 border-white/30 hover:border-[#FFFF00] hover:bg-[#FFFF00] hover:text-black text-white flex items-center justify-center transition-colors"
+                rel="noopener noreferrer"
+                aria-label="Afro's Chicken Hillcrest on Facebook"
+                className="w-[44px] h-[44px] rounded-[6px] border-2 border-white text-white hover:bg-[#FFFF00] hover:border-[#FFFF00] hover:text-black grid place-items-center transition-colors duration-300"
               >
-                <FacebookIcon className="w-4 h-4" />
+                <svg viewBox="0 0 24 24" className="w-[22px] h-[22px]" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 12 2z" />
+                </svg>
               </a>
               <a
-                href={SOCIAL_LINKS.whatsappDirect}
+                href="https://www.instagram.com/AfrosChicken/"
                 target="_blank"
-                rel="noreferrer"
-                aria-label="WhatsApp Afro's Chicken Hillcrest"
-                className="w-11 h-11 rounded-[6px] border-2 border-white/30 hover:border-[#FFFF00] hover:bg-[#FFFF00] hover:text-black text-white flex items-center justify-center transition-colors"
+                rel="noopener noreferrer"
+                aria-label="Afro's Chicken on Instagram"
+                className="w-[44px] h-[44px] rounded-[6px] border-2 border-white text-white hover:bg-[#FFFF00] hover:border-[#FFFF00] hover:text-black grid place-items-center transition-colors duration-300"
               >
-                <MessageCircle className="w-4 h-4" />
-              </a>
-              <a
-                href={SOCIAL_LINKS.phoneDirect}
-                aria-label="Call Afro's Chicken Hillcrest"
-                className="w-11 h-11 rounded-[6px] border-2 border-white/30 hover:border-[#FFFF00] hover:bg-[#FFFF00] hover:text-black text-white flex items-center justify-center transition-colors"
-              >
-                <Phone className="w-4 h-4" />
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-[22px] h-[22px]"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
+                </svg>
               </a>
             </div>
-            {!isInstalledApp && (
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => triggerPWAInstallPrompt('footer_v2')}
-                  className="px-4 py-2.5 rounded-[6px] border-2 border-[#FFFF00] bg-[#FFFF00] hover:bg-white hover:border-white text-black font-black-grotesque text-xs uppercase tracking-[0.12em] inline-flex items-center gap-2 transition-colors cursor-pointer"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download Our App</span>
-                </button>
-              </div>
-            )}
           </div>
 
           {/* Col 2: EAT */}
-          <div className="space-y-3">
-            <h4 className="font-black-grotesque text-xs uppercase tracking-[0.22em] text-[#FFFF00]">
+          <div>
+            <div className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2] text-[#FFFF00] mb-[24px]">
               EAT
-            </h4>
-            <ul className="space-y-2.5 text-sm font-bold">
-              <li>
+            </div>
+            <ul className="list-none p-0 m-0">
+              <li className="text-[14px] font-bold uppercase tracking-[0.14em] leading-[2.3]">
                 <button
                   type="button"
                   onClick={() => handleNav('menu')}
-                  className="text-zinc-200 hover:text-[#FFFF00] transition-colors cursor-pointer uppercase tracking-wider text-xs"
+                  className="text-white hover:text-[#FFFF00] transition-colors cursor-pointer uppercase"
                 >
-                  Full Menu
+                  MENU
                 </button>
               </li>
-              <li>
+              <li className="text-[14px] font-bold uppercase tracking-[0.14em] leading-[2.3]">
                 <button
                   type="button"
                   onClick={() => {
                     setOrderMode('delivery');
                     handleNav('menu');
                   }}
-                  className="text-zinc-200 hover:text-[#FFFF00] transition-colors cursor-pointer uppercase tracking-wider text-xs"
+                  className="text-white hover:text-[#FFFF00] transition-colors cursor-pointer uppercase"
                 >
-                  Direct Delivery (Save 10%)
+                  DIRECT DELIVERY
                 </button>
               </li>
-              <li>
+              <li className="text-[14px] font-bold uppercase tracking-[0.14em] leading-[2.3]">
                 <button
                   type="button"
                   onClick={() => {
                     setOrderMode('collection');
                     handleNav('menu');
                   }}
-                  className="text-zinc-200 hover:text-[#FFFF00] transition-colors cursor-pointer uppercase tracking-wider text-xs"
+                  className="text-white hover:text-[#FFFF00] transition-colors cursor-pointer uppercase"
                 >
-                  Store Collection
+                  COLLECTION
                 </button>
               </li>
-              <li>
+              <li className="text-[14px] font-bold uppercase tracking-[0.14em] leading-[2.3]">
                 <button
                   type="button"
                   onClick={() => handleNav('functions')}
-                  className="text-zinc-200 hover:text-[#FFFF00] transition-colors cursor-pointer uppercase tracking-wider text-xs"
+                  className="text-white hover:text-[#FFFF00] transition-colors cursor-pointer uppercase"
                 >
-                  Functions &amp; Catering
+                  FUNCTIONS
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: AFRO'S HILLCREST */}
-          <div className="space-y-3">
-            <h4 className="font-black-grotesque text-xs uppercase tracking-[0.22em] text-[#FFFF00]">
-              AFRO&apos;S HILLCREST
-            </h4>
-            <ul className="space-y-2.5 text-sm font-bold">
-              <li>
+          {/* Col 3: AFRO'S */}
+          <div>
+            <div className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2] text-[#FFFF00] mb-[24px]">
+              AFRO&apos;S
+            </div>
+            <ul className="list-none p-0 m-0">
+              <li className="text-[14px] font-bold uppercase tracking-[0.14em] leading-[2.3]">
                 <button
                   type="button"
                   onClick={() => handleNav('about')}
-                  className="text-zinc-200 hover:text-[#FFFF00] transition-colors cursor-pointer uppercase tracking-wider text-xs"
+                  className="text-white hover:text-[#FFFF00] transition-colors cursor-pointer uppercase"
                 >
-                  About Us
+                  OUR TEAM
                 </button>
               </li>
-              <li>
+              <li className="text-[14px] font-bold uppercase tracking-[0.14em] leading-[2.3]">
                 <button
                   type="button"
                   onClick={() => handleNav('review')}
-                  className="text-zinc-200 hover:text-[#FFFF00] transition-colors cursor-pointer uppercase tracking-wider text-xs"
+                  className="text-white hover:text-[#FFFF00] transition-colors cursor-pointer uppercase"
                 >
-                  Reviews &amp; Win
+                  REVIEWS &amp; WIN
                 </button>
               </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNav('contact')}
-                  className="text-zinc-200 hover:text-[#FFFF00] transition-colors cursor-pointer uppercase tracking-wider text-xs"
-                >
-                  Contact
-                </button>
-              </li>
-              <li>
+              <li className="text-[14px] font-bold uppercase tracking-[0.14em] leading-[2.3]">
                 <button
                   type="button"
                   onClick={() => handleNav('track')}
-                  className="text-zinc-200 hover:text-[#FFFF00] transition-colors cursor-pointer uppercase tracking-wider text-xs"
+                  className="text-white hover:text-[#FFFF00] transition-colors cursor-pointer uppercase"
                 >
-                  Track Your Order
+                  TRACK ORDER
+                </button>
+              </li>
+              <li className="text-[14px] font-bold uppercase tracking-[0.14em] leading-[2.3]">
+                <button
+                  type="button"
+                  onClick={() => handleNav('contact')}
+                  className="text-white hover:text-[#FFFF00] transition-colors cursor-pointer uppercase"
+                >
+                  CONTACT
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Col 4: FIND OUR SHOP */}
-          <div className="space-y-3">
-            <h4 className="font-black-grotesque text-xs uppercase tracking-[0.22em] text-[#FFFF00]">
-              FIND OUR SHOP
-            </h4>
-            <div className="space-y-2.5 text-xs text-zinc-300 font-medium-grotesque">
-              <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-[#FFFF00] shrink-0 mt-0.5" />
-                <span>
-                  {store.address}, {store.city}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#FFFF00] shrink-0" />
-                <a href={SOCIAL_LINKS.phoneDirect} className="hover:text-[#FFFF00] font-bold">
-                  {store.phone}
-                </a>
-              </div>
-              <div className="flex items-start gap-2">
-                <Clock className="w-4 h-4 text-[#FFFF00] shrink-0 mt-0.5" />
-                <span>{store.hours}</span>
-              </div>
+          {/* Col 4: FIND OUR SHOP IN HILLCREST */}
+          <div>
+            <div className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2] text-[#FFFF00] mb-[24px]">
+              FIND US IN HILLCREST
             </div>
+            <ul className="list-none p-0 m-0">
+              <li className="text-[14px] font-bold uppercase tracking-[0.14em] leading-[2.3]">
+                <em className="italic">SHOP 5, THE JUNCTION</em>
+              </li>
+              <li className="text-[14px] font-bold uppercase tracking-[0.14em] leading-[2.3]">
+                <em className="italic">5 INANDA RD, HILLCREST</em>
+              </li>
+              <li className="text-[14px] font-bold uppercase tracking-[0.14em] leading-[2.3]">
+                <a href={SOCIAL_LINKS.phoneDirect} className="hover:text-[#FFFF00] transition-colors">
+                  <em className="italic">078 905 7975</em>
+                </a>
+              </li>
+            </ul>
+            <button
+              type="button"
+              onClick={() => {
+                setOrderMode('delivery');
+                handleNav('menu');
+              }}
+              className="mt-[16px] inline-flex items-center gap-[8px] h-[52px] px-[32px] border-2 border-white rounded-[6px] text-[14px] font-bold uppercase tracking-[0.14em] text-white hover:bg-[#FFFF00] hover:border-[#FFFF00] hover:text-black transition-colors duration-300 cursor-pointer"
+            >
+              <span>ORDER DIRECT</span>
+              <ArrowRight className="w-[18px] h-[18px] stroke-[2.2]" />
+            </button>
           </div>
         </div>
 
-        {/* Full-Width Yellow Brand Wordmark (Signature afroschicken.co.za footer element) */}
-        <div className="py-8 sm:py-10 border-b border-white/15 text-center select-none overflow-hidden">
-          <div className="font-black-grotesque text-4xl sm:text-6xl md:text-7xl lg:text-[92px] leading-none uppercase tracking-tight text-[#FFFF00]">
-            AFRO&apos;S CHICKEN SHOP
-          </div>
+        {/* Massive Edge-to-Edge Official White AFRO'S™ Wordmark (Exact .footer__mark) */}
+        <div className="border-t border-white pt-[48px] select-none">
+          <img
+            src="/assets/afros/official/logos/afros-secondary-white.svg"
+            alt="Afro's Chicken Shop"
+            className="w-full h-auto block"
+          />
         </div>
 
-        {/* Bottom Copyright, Legal, Chip & Staff Portal Login */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2">
-            <span>&copy; Afro&apos;s Chicken Shop Hillcrest {new Date().getFullYear()}</span>
+        {/* Bottom Copyright, Legal Links & Yellow Chip (Exact .footer__legal) */}
+        <div className="mt-[32px] flex flex-col sm:flex-row sm:items-center justify-between gap-y-[16px] gap-x-[32px] flex-wrap text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2] text-[#FFFF00]">
+          <span>&copy; AFRO&apos;S CHICKEN SHOP HILLCREST {new Date().getFullYear()}. ALL RIGHTS RESERVED.</span>
+
+          <span className="whitespace-nowrap">
             <button
               type="button"
               onClick={() => onOpenLegal('terms')}
-              className="hover:text-[#FFFF00] cursor-pointer"
+              className="text-inherit hover:underline underline-offset-[3px] cursor-pointer uppercase"
             >
-              Terms
+              TERMS
             </button>
+            {' \u00A0·\u00A0 '}
             <button
               type="button"
               onClick={() => onOpenLegal('privacy')}
-              className="hover:text-[#FFFF00] cursor-pointer"
+              className="text-inherit hover:underline underline-offset-[3px] cursor-pointer uppercase"
             >
-              Privacy
+              PRIVACY
             </button>
+            {' \u00A0·\u00A0 '}
             <button
               type="button"
-              onClick={() => onOpenLegal('popia')}
-              className="hover:text-[#FFFF00] cursor-pointer"
+              onClick={() => onOpenLegal('paia')}
+              className="text-inherit hover:underline underline-offset-[3px] cursor-pointer uppercase"
             >
-              PAIA / POPIA
+              PAIA
             </button>
-          </div>
+            {' \u00A0·\u00A0 '}
+            <button
+              type="button"
+              onClick={() => onOpenLegal('refunds')}
+              className="text-inherit hover:underline underline-offset-[3px] cursor-pointer uppercase"
+            >
+              REFUNDS
+            </button>
+          </span>
 
-          <div className="flex items-center gap-3">
-            <span className="px-3 py-1 rounded-full bg-[#FFFF00] text-black font-black-grotesque text-[11px] uppercase tracking-[0.14em]">
+          <div className="flex items-center gap-[10px]">
+            <span className="bg-[#FFFF00] text-black py-[6px] px-[12px] whitespace-nowrap font-normal">
               LEKKER IN HILLCREST
             </span>
             {onOpenStaffLogin && (
               <button
                 type="button"
                 onClick={onOpenStaffLogin}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] border border-white/15 hover:border-[#FFFF00] text-zinc-400 hover:text-[#FFFF00] text-[11px] font-bold cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 py-[5px] px-[10px] border border-white/25 hover:border-[#FFFF00] text-zinc-400 hover:text-[#FFFF00] text-[10px] tracking-[0.18em] cursor-pointer transition-colors"
                 title="Admin / Kitchen / Driver Portal"
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Staff</span>
+                <span>STAFF</span>
               </button>
             )}
           </div>

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, ShieldCheck, FileText, Lock, Scale, RotateCcw, Phone, Mail, MapPin, CheckCircle2 } from 'lucide-react';
 import { STORES } from '../data/stores';
 
-export type LegalTab = 'privacy' | 'terms' | 'refunds';
+export type LegalTab = 'privacy' | 'terms' | 'paia' | 'refunds';
 
 interface LegalModalProps {
   isOpen: boolean;
@@ -45,12 +45,14 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
             <div className="p-2 rounded-xl bg-[#FFD100]/10 text-[#FFD100] border border-[#FFD100]/20 shrink-0">
               {activeTab === 'privacy' && <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />}
               {activeTab === 'terms' && <Scale className="w-4 h-4 sm:w-5 sm:h-5" />}
+              {activeTab === 'paia' && <FileText className="w-4 h-4 sm:w-5 sm:h-5" />}
               {activeTab === 'refunds' && <RotateCcw className="w-4 h-4 sm:w-5 sm:h-5" />}
             </div>
             <div className="min-w-0">
               <h2 className="text-sm sm:text-lg font-black text-white font-black-grotesque uppercase tracking-wide truncate">
                 {activeTab === 'privacy' && 'Privacy Policy (POPIA)'}
-                {activeTab === 'terms' && 'Terms of Service'}
+                {activeTab === 'terms' && 'Terms of Use'}
+                {activeTab === 'paia' && 'PAIA Manual (Section 51)'}
                 {activeTab === 'refunds' && 'Refund & Cancellation Policy'}
               </h2>
               <p className="text-[11px] sm:text-xs text-zinc-400 font-semibold truncate">
@@ -71,7 +73,20 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
         {/* Tab Switcher - Horizontal scroll on small mobile, clean grid on desktop */}
         <div className="px-3 sm:px-6 pt-2 sm:pt-3 bg-zinc-950/70 border-b border-white/5 shrink-0 overflow-x-auto">
-          <div className="flex sm:grid sm:grid-cols-3 gap-1.5 sm:gap-2 whitespace-nowrap">
+          <div className="flex sm:grid sm:grid-cols-4 gap-1.5 sm:gap-2 whitespace-nowrap">
+            <button
+              type="button"
+              onClick={() => setActiveTab('terms')}
+              className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-xs sm:text-sm font-bold border-b-2 transition-all cursor-pointer flex items-center justify-center gap-1.5 text-center ${
+                activeTab === 'terms'
+                  ? 'border-[#FFD100] text-[#FFD100]'
+                  : 'border-transparent text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              <Scale className="w-3.5 h-3.5 shrink-0" />
+              <span>Terms</span>
+            </button>
+
             <button
               type="button"
               onClick={() => setActiveTab('privacy')}
@@ -82,20 +97,20 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
               }`}
             >
               <Lock className="w-3.5 h-3.5 shrink-0" />
-              <span>Privacy Policy</span>
+              <span>Privacy</span>
             </button>
 
             <button
               type="button"
-              onClick={() => setActiveTab('terms')}
+              onClick={() => setActiveTab('paia')}
               className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-xs sm:text-sm font-bold border-b-2 transition-all cursor-pointer flex items-center justify-center gap-1.5 text-center ${
-                activeTab === 'terms'
+                activeTab === 'paia'
                   ? 'border-[#FFD100] text-[#FFD100]'
                   : 'border-transparent text-zinc-400 hover:text-zinc-200'
               }`}
             >
               <FileText className="w-3.5 h-3.5 shrink-0" />
-              <span>Terms of Service</span>
+              <span>PAIA Manual</span>
             </button>
 
             <button
@@ -108,7 +123,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
               }`}
             >
               <RotateCcw className="w-3.5 h-3.5 shrink-0" />
-              <span>Refund &amp; Cancellation</span>
+              <span>Refunds</span>
             </button>
           </div>
         </div>
@@ -131,7 +146,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
                   Protection of Personal Information Act No. 4 of 2013 (POPIA) of the Republic of South Africa.
                 </p>
                 <div className="text-[11px] text-zinc-500 pt-0.5">
-                  Last Updated: October 2026 • Effective Date: Immediately
+                  Last Updated: December 2026 • Effective Date: Immediately
                 </div>
               </div>
 
@@ -162,7 +177,10 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
                     <strong className="text-zinc-200">Order Information:</strong> Items selected (steam-grilled burgers, strips, wings, hand-cut tjips, basting selections), dietary requirements, and order history.
                   </li>
                   <li>
-                    <strong className="text-zinc-200">Payment Information:</strong> Transaction status and reference numbers. Payments are securely processed via certified South African payment providers (PayFast, Yoco, Ozow / Instant EFT, and card speedpoints). <em className="text-[#FFD100]">We never store your credit card numbers, CVVs, or banking credentials.</em>
+                    <strong className="text-zinc-200">Payment Information:</strong> Transaction status and reference numbers. Payments are securely processed via certified South African payment providers (Paystack, PayFast, Yoco, Ozow / Instant EFT, and card speedpoints). <em className="text-[#FFD100]">We never store your credit card numbers, CVVs, or banking credentials.</em>
+                  </li>
+                  <li>
+                    <strong className="text-zinc-200">Feedback &amp; Enquiries:</strong> Your name, email address, visit date, star rating, and message when you submit our &ldquo;Kiff or Kak?&rdquo; feedback form, contact form, or functions enquiry.
                   </li>
                 </ul>
               </section>
@@ -203,10 +221,10 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">5.</span> Data Security
+                  <span className="text-[#FFD100]">5.</span> Data Security &amp; Cross-Border Transfers
                 </h3>
                 <p>
-                  We implement industry-standard technical and operational safeguards to protect your data against loss, unauthorized access, or misuse. All website transmissions are encrypted end-to-end via Secure Sockets Layer (SSL/HTTPS).
+                  We implement industry-standard technical and operational safeguards to protect your data against loss, unauthorized access, or misuse. All website transmissions are encrypted end-to-end via Secure Sockets Layer (SSL/HTTPS). Some technical service providers (such as our website host Cloudflare, cloud database Firebase, and transactional email service) may process or store data outside South Africa, subject to the safeguards required by Section 72 of POPIA.
                 </p>
               </section>
 
@@ -219,7 +237,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
                   <li>Request confirmation and access to personal records we hold regarding you.</li>
                   <li>Request the correction, updating, or deletion of inaccurate or outdated data.</li>
                   <li>Object to processing on reasonable grounds, subject to legal retention obligations.</li>
-                  <li>Lodge a complaint with the Information Regulator of South Africa (inforeg.org.za).</li>
+                  <li>Lodge a complaint with the Information Regulator of South Africa (inforegulator.org.za).</li>
                 </ul>
               </section>
 
@@ -265,7 +283,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
                   Consumer Protection Act No. 68 of 2008 (CPA) and Electronic Communications and Transactions Act No. 25 of 2002.
                 </p>
                 <div className="text-[11px] text-zinc-500 pt-0.5">
-                  Last Updated: October 2026 • Applicable to all Orders &amp; Deliveries
+                  Last Updated: December 2026 • Applicable to all Orders, Enquiries &amp; Deliveries
                 </div>
               </div>
 
@@ -325,11 +343,14 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">5.</span> Food Quality &amp; Allergen Advisory
+                  <span className="text-[#FFD100]">5.</span> Food Quality, Promotions &amp; Allergen Advisory
                 </h3>
                 <p>
                   We are passionate about fresh, uncomplicated food made well. Our meals feature fresh never-frozen chicken, real potato tjips, and signature sauces.
-                  Our kitchen handles chicken, dairy (cheese, mayo), gluten/wheat (burger rolls, pitas), and sauces. While strict food safety and hygiene protocols are enforced, cross-contact may occur. If you have severe food allergies, please contact our team directly prior to ordering.
+                  Our kitchen handles common allergens including <strong className="text-zinc-200">gluten/wheat, dairy, egg, soy, and nuts</strong>. We cannot guarantee that any item is completely free from allergens. If you have a severe allergy or dietary requirement, please contact our Hillcrest team directly prior to ordering.
+                </p>
+                <p className="text-zinc-400">
+                  Promotions and specials run while stocks last and cannot be exchanged for cash. Product photographs are for illustration; freshly prepared meals may vary slightly.
                 </p>
               </section>
 
@@ -349,10 +370,120 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">7.</span> Governing Law
+                  <span className="text-[#FFD100]">7.</span> Forms, Intellectual Property &amp; Acceptable Use
+                </h3>
+                <ul className="list-disc pl-4 sm:pl-5 space-y-1.5 text-zinc-400">
+                  <li>
+                    <strong className="text-zinc-200">Enquiries &amp; Feedback:</strong> Submitting a contact message, rating, or functions enquiry does not create a confirmed booking until explicitly confirmed by our Hillcrest team.
+                  </li>
+                  <li>
+                    <strong className="text-zinc-200">Intellectual Property:</strong> The Afro&apos;s name, logos, photographs, videos, designs, and content belong to Afro&apos;s Chicken Shop or its licensors and may not be copied or used commercially without written permission.
+                  </li>
+                  <li>
+                    <strong className="text-zinc-200">Acceptable Use &amp; Liability:</strong> This website is provided &ldquo;as is&rdquo;. Nothing in these terms limits any non-excludable rights you hold under the Consumer Protection Act, 2008.
+                  </li>
+                </ul>
+              </section>
+
+              <section className="space-y-2">
+                <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
+                  <span className="text-[#FFD100]">8.</span> Governing Law
                 </h3>
                 <p>
-                  These Terms of Service are governed by and construed in accordance with the laws of the Republic of South Africa. Any disputes will be subject to the jurisdiction of the South African courts.
+                  These Terms of Use are governed by and construed in accordance with the laws of the Republic of South Africa. Any disputes will be subject to the jurisdiction of the South African courts.
+                </p>
+              </section>
+            </div>
+          )}
+
+          {/* ─────────────────────────────────────────────────────────────────── */}
+          {/* TAB 3: PAIA MANUAL (SECTION 51)                                    */}
+          {/* ─────────────────────────────────────────────────────────────────── */}
+          {activeTab === 'paia' && (
+            <div className="space-y-4 sm:space-y-6">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-zinc-900 border border-[#FFD100]/20 space-y-1.5">
+                <div className="text-xs font-black text-[#FFD100] uppercase tracking-wider flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>PAIA Section 51 Manual</span>
+                </div>
+                <p className="text-xs text-zinc-300 leading-normal">
+                  Published in terms of Section 51 of the Promotion of Access to Information Act, 2000 (PAIA) and the
+                  Protection of Personal Information Act, 2013 (POPIA) for Afro&apos;s Chicken Shop (Hillcrest).
+                </p>
+                <div className="text-[11px] text-zinc-500 pt-0.5">
+                  Last Updated: December 2026 • Private Body Manual
+                </div>
+              </div>
+
+              <section className="space-y-2">
+                <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
+                  <span className="text-[#FFD100]">1.</span> Information Officer &amp; Shop Details
+                </h3>
+                <div className="p-3.5 rounded-xl bg-zinc-900 border border-white/5 space-y-1.5 text-xs text-zinc-300">
+                  <div><strong className="text-white">Trading As:</strong> Afro&apos;s Chicken Shop (Hillcrest)</div>
+                  <div><strong className="text-white">Physical Address:</strong> Shop 5, The Junction, 5 Inanda Road, Hillcrest, 3650, KwaZulu-Natal</div>
+                  <div><strong className="text-white">Telephone / WhatsApp:</strong> 078 905 7975</div>
+                  <div><strong className="text-white">Information Officer Email:</strong> info@afroschicken-hillcrest.co.za</div>
+                </div>
+              </section>
+
+              <section className="space-y-2">
+                <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
+                  <span className="text-[#FFD100]">2.</span> Information Regulator&apos;s Guide
+                </h3>
+                <p>
+                  The Information Regulator of South Africa has published a guide in all official languages explaining how to
+                  exercise your rights under PAIA and POPIA. It is available at{' '}
+                  <strong className="text-[#FFD100]">inforegulator.org.za</strong> and can be inspected at our shop upon request.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
+                  <span className="text-[#FFD100]">3.</span> Records Available Without Formal Request
+                </h3>
+                <p>
+                  Information published on this website — including our Hillcrest menu, prices, trading hours, location, Terms of
+                  Use, Privacy Policy, and Refund Policy — is freely available without submitting a PAIA request.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
+                  <span className="text-[#FFD100]">4.</span> Records Held Under South African Legislation
+                </h3>
+                <ul className="list-disc pl-4 sm:pl-5 space-y-1 text-zinc-400">
+                  <li>Basic Conditions of Employment Act, 1997 &amp; Labour Relations Act, 1995</li>
+                  <li>Companies Act, 2008 &amp; Consumer Protection Act, 2008</li>
+                  <li>Foodstuffs, Cosmetics and Disinfectants Act, 1972</li>
+                  <li>Income Tax Act, 1962, Tax Administration Act, 2011 &amp; Value-Added Tax Act, 1991</li>
+                  <li>Occupational Health and Safety Act, 1993 &amp; COIDA, 1993</li>
+                  <li>Protection of Personal Information Act, 2013 (POPIA)</li>
+                </ul>
+              </section>
+
+              <section className="space-y-2">
+                <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
+                  <span className="text-[#FFD100]">5.</span> Categories of Records Held
+                </h3>
+                <ul className="list-disc pl-4 sm:pl-5 space-y-1.5 text-zinc-400">
+                  <li><strong className="text-zinc-200">Company &amp; Financial Records:</strong> Statutory registers, accounting, tax, VAT, and banking records.</li>
+                  <li><strong className="text-zinc-200">Operational &amp; Food Safety Records:</strong> Health &amp; hygiene certificates, supplier agreements, and kitchen SOPs.</li>
+                  <li><strong className="text-zinc-200">Customer &amp; Order Records:</strong> Online collection/delivery orders, delivery addresses, feedback ratings, and customer enquiries.</li>
+                  <li><strong className="text-zinc-200">Employment Records:</strong> Staff contracts, payroll, and training records.</li>
+                </ul>
+              </section>
+
+              <section className="space-y-2">
+                <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
+                  <span className="text-[#FFD100]">6.</span> How to Request Access &amp; Fees
+                </h3>
+                <p>
+                  To request access to a record, complete prescribed <strong className="text-white">Form 2</strong> of the PAIA
+                  Regulations (available from <strong className="text-[#FFD100]">inforegulator.org.za</strong>) and email it to{' '}
+                  <strong className="text-white">info@afroschicken-hillcrest.co.za</strong>. We will respond within{' '}
+                  <strong className="text-white">30 days</strong> of receiving a complete request. No request fee is payable when
+                  requesting your own personal information; prescribed access fees may apply to other requests.
                 </p>
               </section>
             </div>
