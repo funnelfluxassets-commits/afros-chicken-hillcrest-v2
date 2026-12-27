@@ -171,32 +171,32 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
       >
         <div
           ref={viewportRef}
-          className="sticky top-[80px] h-[calc(100vh-80px)] min-h-[620px] w-full overflow-hidden flex flex-col justify-between py-10 lg:py-12"
+          className="sticky top-[80px] h-[calc(100vh-80px)] min-h-[660px] w-full overflow-hidden flex flex-col justify-between py-6 lg:py-8"
         >
           {/* Giant Faint Drifting Watermark ("LEKKER CHICKEN") */}
           <div
-            className="pointer-events-none select-none absolute top-[46%] -translate-y-1/2 left-0 font-black-grotesque text-[240px] lg:text-[310px] leading-none uppercase text-black/[0.045] whitespace-nowrap will-change-transform"
+            className="pointer-events-none select-none absolute top-[54%] -translate-y-1/2 left-4 font-black-grotesque text-[320px] lg:text-[430px] leading-none uppercase text-black/[0.045] whitespace-nowrap will-change-transform tracking-tight"
             style={{ transform: `translate3d(-${watermarkX}px, -50%, 0)` }}
             aria-hidden="true"
           >
             LEKKER CHICKEN
           </div>
 
-          {/* Top Header Row: Left Headline + Right Copy (exact afroschicken.co.za layout) */}
-          <div className="relative z-10 max-w-[1440px] w-full mx-auto px-8 lg:px-14 flex items-start justify-between gap-8">
-            <div className="space-y-2.5">
+          {/* Top Header Row: Full-bleed Left Headline + Right Copy (exact afroschicken.co.za alignment) */}
+          <div className="relative z-10 w-full px-6 lg:px-10 xl:px-12 flex items-start justify-between gap-8">
+            <div className="space-y-2">
               <div className="text-[11px] font-bold uppercase tracking-[0.25em] text-black/75">
                 OUR FOOD
               </div>
-              <svg width="64" height="12" viewBox="0 0 78 14" fill="none" aria-hidden="true">
+              <svg width="70" height="13" viewBox="0 0 78 14" fill="none" aria-hidden="true">
                 <path
                   d="M2 11L11 3L20 11L29 3L38 11L47 3L56 11L65 3L76 11"
                   stroke="#000000"
-                  strokeWidth="3.2"
+                  strokeWidth="3.4"
                   strokeLinecap="square"
                 />
               </svg>
-              <h2 className="font-black-grotesque text-4xl lg:text-[46px] uppercase leading-[0.94] tracking-tight text-black">
+              <h2 className="font-black-grotesque text-4xl lg:text-[50px] xl:text-[56px] uppercase leading-[0.92] tracking-tight text-black">
                 KEEP IT SIMPLE.
                 <br />
                 JUST LOOK AT
@@ -205,16 +205,16 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
               </h2>
             </div>
 
-            <p className="font-bold-grotesque text-xs lg:text-[13px] uppercase tracking-[0.06em] text-black/80 max-w-[270px] leading-relaxed pt-6">
+            <p className="font-bold-grotesque text-xs lg:text-[14px] uppercase tracking-[0.05em] text-black/85 max-w-[310px] leading-relaxed pt-5 pr-2 lg:pr-8">
               PROPER CHICKEN, PROPER CHIPS, PROPER PRICES. SIMPLE MENU, BIG FLAVOUR — MADE FRESH EVERY DAY IN OUR HILLCREST SHOP.
             </p>
           </div>
 
-          {/* Horizontal Translating Card Track */}
-          <div className="relative z-10 w-full flex-1 flex items-center">
+          {/* Horizontal Translating Card Track (Larger cards, exact 2.5-card viewport framing) */}
+          <div className="relative z-10 w-full flex-1 flex items-center -mt-6 lg:-mt-8">
             <div
               ref={trackRef}
-              className="flex items-center gap-12 lg:gap-14 pl-[34vw] pr-20 will-change-transform"
+              className="flex items-center gap-12 lg:gap-14 pl-[33vw] pr-24 will-change-transform"
               style={{ transform: `translate3d(-${translateX}px, 0, 0)` }}
             >
               {RAIL_CARDS.map((card) => (
@@ -222,10 +222,10 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
                   key={card.num}
                   type="button"
                   onClick={() => handleCardClick(card.categoryId)}
-                  className={`group relative shrink-0 w-[290px] lg:w-[320px] text-left cursor-pointer focus:outline-none transition-transform duration-300 hover:scale-[1.02] ${card.staggerY}`}
+                  className={`group relative shrink-0 w-[340px] lg:w-[395px] xl:w-[425px] text-left cursor-pointer focus:outline-none transition-transform duration-300 hover:scale-[1.02] ${card.staggerY}`}
                 >
                   {/* Oversized Bold Black Number Overhanging Top-Right */}
-                  <span className="pointer-events-none select-none absolute -top-9 -right-3 z-20 font-black-grotesque text-6xl lg:text-[72px] leading-none text-black tracking-tight">
+                  <span className="pointer-events-none select-none absolute -top-10 -right-3 z-20 font-black-grotesque text-7xl lg:text-[86px] leading-none text-black tracking-tight">
                     {card.num}
                   </span>
 
@@ -240,34 +240,34 @@ export const OurFoodHorizontalRail: React.FC<OurFoodHorizontalRailProps> = ({ on
                   </div>
 
                   {/* Borderless Tilted Yellow Label Ribbon Overhanging Bottom-Left */}
-                  <div className="relative z-20 -mt-9 -ml-2 inline-block">
+                  <div className="relative z-20 -mt-11 -ml-3 inline-block">
                     <span
-                      className={`inline-block bg-[#FFFF00] text-black px-4 py-2 font-black-grotesque text-2xl lg:text-[28px] leading-none uppercase tracking-tight ${card.tagTilt}`}
+                      className={`inline-block bg-[#FFFF00] text-black px-5 py-2.5 font-black-grotesque text-3xl lg:text-[36px] leading-none uppercase tracking-tight ${card.tagTilt}`}
                     >
                       {card.label}
                     </span>
                   </div>
 
                   {/* Crisp Uppercase Sub-Caption Below */}
-                  <div className="mt-2.5 pl-1 font-black-grotesque text-[11px] uppercase tracking-[0.12em] text-black/80">
+                  <div className="mt-3 pl-1 font-black-grotesque text-xs uppercase tracking-[0.12em] text-black/85">
                     {card.caption}
                   </div>
                 </button>
               ))}
 
               {/* End Cap: Pure Bright Yellow Circular CTA ("SEE THE WHOLE MENU ->") */}
-              <div className="shrink-0 pl-6 pr-10 flex items-center justify-center">
+              <div className="shrink-0 pl-8 pr-14 flex items-center justify-center">
                 <button
                   type="button"
                   onClick={() => {
                     onNavigate('menu');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="w-[240px] h-[240px] lg:w-[270px] lg:h-[270px] rounded-full bg-[#FFFF00] hover:bg-black hover:text-[#FFFF00] text-black flex flex-col items-center justify-center text-center p-6 font-black-grotesque text-xl lg:text-2xl uppercase leading-tight tracking-tight transition-colors duration-200 cursor-pointer"
+                  className="w-[270px] h-[270px] lg:w-[310px] lg:h-[310px] rounded-full bg-[#FFFF00] hover:bg-black hover:text-[#FFFF00] text-black flex flex-col items-center justify-center text-center p-6 font-black-grotesque text-2xl lg:text-[28px] uppercase leading-tight tracking-tight transition-colors duration-200 cursor-pointer"
                 >
                   <span>SEE THE</span>
                   <span>WHOLE MENU</span>
-                  <ArrowRight className="w-7 h-7 mt-3 stroke-[2.5]" />
+                  <ArrowRight className="w-8 h-8 mt-3 stroke-[2.5]" />
                 </button>
               </div>
             </div>
