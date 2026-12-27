@@ -672,25 +672,13 @@ const MainContent: React.FC = () => {
             activeCategory={activeCategory}
             onSelectCategory={(id) => {
               setActiveCategory(id);
-              if (id === 'all') {
-                const menuElem = document.getElementById('menu-section');
-                if (menuElem) {
-                  menuElem.scrollIntoView({ behavior: 'smooth' });
-                }
-              } else {
-                const catElem = document.getElementById(`cat-${id}`);
-                if (catElem) {
-                  catElem.scrollIntoView({ behavior: 'smooth' });
-                }
-              }
             }}
           />
 
-          {/* ── Main Menu Section ──────────────────────────────────────────────── */}
-          <main id="menu-section" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-12 sm:pb-16">
-            {/* Continuous Separated Category Sections matching reference screenshots */}
-            <div className="space-y-12 sm:space-y-16">
-              {CATEGORIES.map((category) => {
+          {/* ── Main Menu Section (Exact afroschicken.co.za/menu .cat-sec layout) ── */}
+          <main id="menu-section" className="flex-1 w-full bg-white pb-[72px]">
+            <div>
+              {CATEGORIES.map((category, catIdx) => {
                 const catItems = MENU_ITEMS.filter((i) => i.categoryId === category.id);
                 if (catItems.length === 0) return null;
 
@@ -699,39 +687,53 @@ const MainContent: React.FC = () => {
                     {/* Category Section */}
                     <section
                       id={`cat-${category.id}`}
-                      className="scroll-mt-32 sm:scroll-mt-36"
+                      className={`scroll-mt-[190px] md:scroll-mt-[216px] px-[20px] md:px-[40px] xl:px-[64px] ${
+                        catIdx === 0
+                          ? 'pt-[56px] md:pt-[72px] xl:pt-[96px] pb-[48px] xl:pb-[64px]'
+                          : 'pt-[40px] md:pt-[48px] pb-[48px] xl:pb-[64px]'
+                      }`}
                     >
                       {category.id === 'pops' && (
-                        <span id="cat-quick_bites" className="scroll-mt-32 sm:scroll-mt-36 sr-only" />
+                        <span id="cat-quick_bites" className="scroll-mt-[190px] md:scroll-mt-[216px] sr-only" />
                       )}
-                      {/* Centered Category Title */}
-                      <div className="text-center mb-5 sm:mb-7">
-                        <h2 className="text-3xl sm:text-4xl font-black font-black-grotesque text-black tracking-tight uppercase">
+                      {/* Centered Category Header (Exact .cat-sec__head) */}
+                      <div className="grid justify-items-center text-center mb-[40px] md:mb-[56px] xl:mb-[64px]">
+                        {catIdx === 0 && (
+                          <div className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2] text-black mb-[24px]">
+                            DISCOVER THE AFRO&apos;S MENU
+                          </div>
+                        )}
+                        <h2 className="font-black-grotesque text-[48px] sm:text-[64px] md:text-[76px] xl:text-[104px] font-black text-black uppercase leading-[0.9] tracking-[0.02em]">
                           {category.name}
                         </h2>
 
-                        {/* Signature Brand Yellow Underline */}
-                        <div className="w-12 sm:w-14 h-[3px] bg-[#FFD100] mx-auto mt-2.5 mb-5" />
+                        {/* Official Black Zigzag Dash */}
+                        <svg
+                          width="78"
+                          height="16"
+                          viewBox="0 0 78 16"
+                          fill="none"
+                          aria-hidden="true"
+                          className="mt-[24px] block"
+                        >
+                          <path
+                            d="M2 13L11 4L20 13L29 4L38 13L47 4L56 13L65 4L74 13"
+                            stroke="#000000"
+                            strokeWidth="4.5"
+                            strokeLinecap="butt"
+                          />
+                        </svg>
 
-                        {/* Subtitle if present (e.g. Wraps, Salads) */}
-                        {category.subtitle && (
-                          <p className="text-zinc-800 text-xs sm:text-sm font-medium italic text-center max-w-2xl mx-auto mb-3.5 px-4">
-                            {category.subtitle}
+                        {/* Clean Uppercase Note (Exact .cat-sec__note) */}
+                        {(category.subtitle || category.tagBox) && (
+                          <p className="mt-[24px] text-[13px] sm:text-[15px] font-bold uppercase tracking-[0.12em] text-[#4D4D4D] max-w-[640px] leading-[1.5]">
+                            {category.subtitle || category.tagBox}
                           </p>
-                        )}
-
-                        {/* Rectangular Tag Box */}
-                        {category.tagBox && (
-                          <div className="flex justify-center mb-6 sm:mb-8">
-                            <span className="inline-block border-[1.5px] border-black bg-white px-6 sm:px-8 py-2.5 sm:py-3 text-xs sm:text-[13px] font-bold uppercase tracking-wider text-black">
-                              {category.tagBox}
-                            </span>
-                          </div>
                         )}
                       </div>
 
-                      {/* Afro's v2 Responsive Menu Grid (2-col mobile, 3-col tablet, 4-col desktop — matching afroschicken.co.za/menu) */}
-                      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 max-w-[1440px] mx-auto">
+                      {/* Afro's v2 Responsive Menu Grid (Exact .grid: 2-col mobile, 4-col desktop) */}
+                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-[16px] md:gap-x-[24px] xl:gap-x-[48px] gap-y-[32px] md:gap-y-[48px] xl:gap-y-[64px]">
                         {catItems.map((item) => {
                           const isOutOfStock = outOfStockIds.includes(item.id);
                           return (

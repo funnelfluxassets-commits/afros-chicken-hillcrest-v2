@@ -1,90 +1,145 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { CATEGORIES, MENU_ITEMS } from '../data/menuData';
 import { CategoryId } from '../types';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { getCdnThumbnailUrl } from '../utils/cdn';
 
 interface CategoryNavProps {
   activeCategory: CategoryId | 'all';
   onSelectCategory: (id: CategoryId | 'all') => void;
 }
 
+const OFFICIAL_CATEGORY_THUMBS: Partial<Record<CategoryId, string>> = {
+  breakfast: '/assets/afros/official/images/products/bacon-and-egg-roll.jpg',
+  flamed: '/assets/afros/official/images/products/half-chicken-and-chips.jpg',
+  strips: '/assets/afros/official/images/products/strips-and-side-regular.jpg',
+  burgers: '/assets/afros/official/images/products/burger-and-chips.jpg',
+  wraps: '/assets/afros/official/images/products/wrap-and-chips.jpg',
+  salads: '/assets/afros/official/images/products/chicken-salad.jpg',
+  pops: '/assets/afros/official/images/products/pops-large.jpg',
+  schnitzel: '/assets/afros/official/images/products/single-schnitzel-and-side.jpg',
+  tjips_drinks: '/assets/afros/official/images/products/loaded-chips.jpg',
+};
+
 const getCategoryThumb = (catId: CategoryId): string | undefined => {
+  if (OFFICIAL_CATEGORY_THUMBS[catId]) {
+    return OFFICIAL_CATEGORY_THUMBS[catId];
+  }
   const match = MENU_ITEMS.find((m) => m.categoryId === catId && m.image);
   return match?.image;
 };
 
 export const CategoryNav: React.FC<CategoryNavProps> = ({ activeCategory, onSelectCategory }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+  const [fitsAll, setFitsAll] = useState(true);
+
+  const checkOverflow = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const overflow = el.scrollWidth - el.clientWidth > 4;
+    setFitsAll(!overflow);
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    checkOverflow();
+    window.addEventListener('resize', checkOverflow);
+    return () => window.removeEventListener('resize', checkOverflow);
+  }, [checkOverflow]);
+
+  // Lightweight scroll-spy to highlight whichever category section is currently in view
+  useEffect(() => {
+    const handleScroll = () => {
+      const offset = 240; // sticky navbar + sticky category bar
+      let currentId: CategoryId = CATEGORIES[0]?.id || 'breakfast';
+      for (const cat of CATEGORIES) {
+        const section = document.getElementById(`cat-${cat.id}`);
+        if (!section) continue;
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= offset) {
+          currentId = cat.id;
+        }
+      }
+      onSelectCategory(currentId);
+    };
+
+    // Only attach passive scroll spy; clicking a tab will also immediately set activeCategory
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        handleScroll();
+        ticking = false;
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [onSelectCategory]);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
-      const offset = direction === 'left' ? -260 : 260;
+      const offset = direction === 'left' ? -280 : 280;
       scrollRef.current.scrollBy({ left: offset, behavior: 'smooth' });
     }
   };
 
-  const handleSelect = (id: CategoryId | 'all', el?: HTMLElement) => {
+  const handleSelect = (id: CategoryId, el?: HTMLElement) => {
     onSelectCategory(id);
-    if (el) {
+    if (el && !fitsAll) {
       el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+    const targetSection = document.getElementById(`cat-${id}`);
+    if (targetSection) {
+      const navOffset = window.innerWidth >= 768 ? 208 : 184;
+      const top = targetSection.getBoundingClientRect().top + window.scrollY - navOffset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
   };
 
   useEffect(() => {
-    if (scrollRef.current && activeCategory) {
+    if (scrollRef.current && activeCategory && !fitsAll) {
       const activeBtn = scrollRef.current.querySelector<HTMLElement>('[data-active="true"]');
       if (activeBtn) {
         activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
     }
-  }, [activeCategory]);
+  }, [activeCategory, fitsAll]);
+
+  const effectiveActive: CategoryId =
+    activeCategory === 'all'
+      ? CATEGORIES[0]?.id || 'breakfast'
+      : activeCategory === 'quick_bites'
+      ? 'pops'
+      : activeCategory;
 
   return (
-    <div className="sticky top-16 sm:top-[80px] z-30 bg-white border-b-2 border-black py-3">
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 flex items-center gap-2 sm:gap-3">
-        {/* Left Scroll Button */}
-        <button
-          type="button"
-          onClick={() => scroll('left')}
-          className="flex shrink-0 w-9 h-9 rounded-[6px] bg-white border-2 border-black hover:bg-[#FFFF00] text-black items-center justify-center active:scale-95 transition-colors cursor-pointer"
-          aria-label="Scroll categories left"
-        >
-          <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
-        </button>
-
-        {/* Scrollable Circular Food-Photo Category Carousel (matching afroschicken.co.za /menu) */}
-        <div
-          ref={scrollRef}
-          className="flex-1 min-w-0 flex items-center gap-3 sm:gap-4 overflow-x-auto no-scrollbar scroll-smooth py-0.5"
-        >
-          {/* ALL ITEMS */}
+    <div className="sticky top-[64px] md:top-[80px] z-30 bg-white border-b-2 border-black px-[20px] md:px-[40px] xl:px-[64px]">
+      <div className="w-full flex items-center gap-[8px] md:gap-[16px]">
+        {/* Left Scroll Arrow — hidden when all icons fit comfortably across desktop */}
+        {!fitsAll && (
           <button
             type="button"
-            data-active={activeCategory === 'all' ? 'true' : 'false'}
-            onClick={(e) => handleSelect('all', e.currentTarget)}
-            className="flex flex-col items-center gap-1.5 shrink-0 cursor-pointer group"
+            disabled={!canScrollLeft}
+            onClick={() => scroll('left')}
+            className="flex shrink-0 w-[32px] h-[32px] md:w-[40px] md:h-[40px] rounded-[6px] bg-black text-[#FFFF00] items-center justify-center transition-opacity cursor-pointer disabled:opacity-20 disabled:cursor-default"
+            aria-label="Scroll categories left"
           >
-            <div
-              className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center font-black-grotesque text-xs uppercase transition-all ${
-                activeCategory === 'all'
-                  ? 'bg-[#FFFF00] text-black ring-2 ring-black ring-offset-2'
-                  : 'bg-[#F3F4F4] text-black border border-black/20 group-hover:border-black'
-              }`}
-            >
-              ALL
-            </div>
-            <span
-              className={`font-black-grotesque text-[10px] sm:text-[11px] uppercase tracking-wider whitespace-nowrap ${
-                activeCategory === 'all' ? 'text-black underline decoration-2 underline-offset-4' : 'text-zinc-600'
-              }`}
-            >
-              All Menu
-            </span>
+            <ChevronLeft className="w-[18px] h-[18px] stroke-[2.5]" />
           </button>
+        )}
 
+        {/* Evenly-spaced Circular Food-Photo Category Track (Exact .cats__track & .cat) */}
+        <div
+          ref={scrollRef}
+          onScroll={checkOverflow}
+          className="flex-1 min-w-0 flex items-center justify-between gap-[20px] xl:gap-[32px] overflow-x-auto no-scrollbar scroll-smooth"
+        >
           {CATEGORIES.map((cat) => {
-            const isSelected = activeCategory === cat.id || (activeCategory === 'quick_bites' && cat.id === 'pops');
+            const isSelected = effectiveActive === cat.id;
             const thumb = getCategoryThumb(cat.id);
             return (
               <button
@@ -92,34 +147,29 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ activeCategory, onSele
                 type="button"
                 data-active={isSelected ? 'true' : 'false'}
                 onClick={(e) => handleSelect(cat.id, e.currentTarget)}
-                className="flex flex-col items-center gap-1.5 shrink-0 cursor-pointer group"
+                className={`group flex-none grid justify-items-center gap-[10px] py-[14px] px-[8px] whitespace-nowrap cursor-pointer transition-colors duration-300 focus:outline-none ${
+                  isSelected ? 'text-black' : 'text-[#4D4D4D] hover:text-black'
+                }`}
               >
                 <div
-                  className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden bg-[#E3E3E3] flex items-center justify-center transition-all ${
+                  className={`w-[60px] h-[60px] md:w-[76px] md:h-[76px] rounded-full overflow-hidden bg-[#E3E3E3] transition-all duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[4px] group-hover:-rotate-[4deg] ${
                     isSelected
-                      ? 'ring-3 ring-[#FFFF00] outline outline-2 outline-black'
-                      : 'border border-black/20 group-hover:border-black'
+                      ? 'border-[5px] border-[#FFFF00] outline outline-2 outline-black'
+                      : 'border-0 border-[#FFFF00]'
                   }`}
                 >
                   {thumb ? (
                     <img
-                      src={getCdnThumbnailUrl(thumb)}
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = thumb;
-                      }}
+                      src={thumb}
                       alt={cat.name}
                       className="w-full h-full object-cover"
                       loading="lazy"
                     />
                   ) : (
-                    <span className="text-lg">{cat.icon}</span>
+                    <span className="w-full h-full grid place-items-center text-xl">{cat.icon}</span>
                   )}
                 </div>
-                <span
-                  className={`font-black-grotesque text-[10px] sm:text-[11px] uppercase tracking-wider whitespace-nowrap ${
-                    isSelected ? 'text-black underline decoration-2 underline-offset-4' : 'text-zinc-600 group-hover:text-black'
-                  }`}
-                >
+                <span className="text-[11px] md:text-[13px] font-bold uppercase tracking-[0.1em] leading-none">
                   {cat.name}
                 </span>
               </button>
@@ -127,15 +177,18 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ activeCategory, onSele
           })}
         </div>
 
-        {/* Right Scroll Button */}
-        <button
-          type="button"
-          onClick={() => scroll('right')}
-          className="flex shrink-0 w-9 h-9 rounded-[6px] bg-white border-2 border-black hover:bg-[#FFFF00] text-black items-center justify-center active:scale-95 transition-colors cursor-pointer"
-          aria-label="Scroll categories right"
-        >
-          <ChevronRight className="w-4 h-4 stroke-[2.5]" />
-        </button>
+        {/* Right Scroll Arrow — hidden when all icons fit comfortably across desktop */}
+        {!fitsAll && (
+          <button
+            type="button"
+            disabled={!canScrollRight}
+            onClick={() => scroll('right')}
+            className="flex shrink-0 w-[32px] h-[32px] md:w-[40px] md:h-[40px] rounded-[6px] bg-black text-[#FFFF00] items-center justify-center transition-opacity cursor-pointer disabled:opacity-20 disabled:cursor-default"
+            aria-label="Scroll categories right"
+          >
+            <ChevronRight className="w-[18px] h-[18px] stroke-[2.5]" />
+          </button>
+        )}
       </div>
     </div>
   );
