@@ -188,24 +188,31 @@ export const MainView: React.FC<MainViewProps> = ({ onNavigate }) => {
       {/* ── 2. OUR FOOD SCROLL-DRIVEN HORIZONTAL RAIL (Exact afroschicken.co.za 01–09 scroll rail) ── */}
       <OurFoodHorizontalRail onNavigate={onNavigate} />
 
-      {/* ── 3. OUR STORY, OUR VIBE + 2 LARGE PHOTO DEAL CARDS (Exact afroschicken.co.za layout) ── */}
-      <section className="bg-white py-16 sm:py-24">
-        <div className="w-full px-6 lg:px-10 xl:px-14 space-y-12 sm:space-y-16">
-          {/* 2-Column Intro */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-3">
-              <div className="text-[11px] font-bold uppercase tracking-[0.25em] text-black/75">
+      {/* ── 3. OUR STORY, OUR VIBE + 2 LARGE PHOTO DEAL CARDS (Exact afroschicken.co.za CSS & layout) ── */}
+      <section className="bg-white py-[56px] px-[20px] md:py-[72px] md:px-[40px] xl:py-[96px] xl:px-[64px]">
+        <div className="w-full">
+          {/* 2-Column Intro — exact .story__intro: 1fr 1fr, gap 64px, align-items: end */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-[24px] lg:gap-[64px] mb-[48px] lg:mb-[64px] items-end">
+            <div>
+              <div className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2] text-black">
                 OUR STORY, OUR VIBE
               </div>
-              <svg width="68" height="13" viewBox="0 0 78 14" fill="none" aria-hidden="true">
+              <svg
+                width="78"
+                height="16"
+                viewBox="0 0 78 16"
+                fill="none"
+                aria-hidden="true"
+                className="my-[24px] block"
+              >
                 <path
-                  d="M2 11L11 3L20 11L29 3L38 11L47 3L56 11L65 3L76 11"
+                  d="M2 13L11 4L20 13L29 4L38 13L47 4L56 13L65 4L74 13"
                   stroke="#000000"
-                  strokeWidth="3.4"
-                  strokeLinecap="square"
+                  strokeWidth="4.5"
+                  strokeLinecap="butt"
                 />
               </svg>
-              <h2 className="font-black-grotesque text-4xl sm:text-5xl lg:text-[54px] uppercase leading-[0.94] tracking-tight text-black pt-1">
+              <h2 className="font-black-grotesque text-[38px] md:text-[52px] xl:text-[64px] uppercase leading-[0.92] tracking-[-0.01em] text-black">
                 WE ARE YOUR
                 <br />
                 NEIGHBOUR,
@@ -216,19 +223,17 @@ export const MainView: React.FC<MainViewProps> = ({ onNavigate }) => {
               </h2>
             </div>
 
-            <div className="lg:col-span-6 lg:pl-6">
-              <p className="font-bold-grotesque text-xs sm:text-[14px] uppercase tracking-[0.05em] text-black/85 leading-[1.7] max-w-xl">
-                AFRO&apos;S CHICKEN SHOP WAS FOUNDED IN 2012 AS A FOOD TRUCK IN{' '}
-                <strong className="italic font-black text-black">DURBAN</strong>. WE&apos;RE A PROUDLY LOCAL CHICKEN SHOP THAT
-                BELIEVES IN SERVING FRESH, UNCOMPLICATED FOOD MADE WELL WITH THE BEST INGREDIENTS. VISIT US AT{' '}
-                <strong className="italic font-black text-black">THE JUNCTION, HILLCREST</strong> — OR ORDER DIRECT FOR
-                COLLECTION &amp; LOCAL DELIVERY.
-              </p>
-            </div>
+            <p className="text-[16px] xl:text-[17px] font-normal uppercase tracking-[0.02em] leading-[1.4] text-black max-w-[560px]">
+              AFRO&apos;S CHICKEN SHOP WAS FOUNDED IN 2012 AS A FOOD TRUCK IN{' '}
+              <em className="italic font-bold">DURBAN</em>. WE&apos;RE A PROUDLY LOCAL CHICKEN SHOP THAT BELIEVES IN
+              SERVING FRESH, UNCOMPLICATED FOOD MADE WELL WITH THE BEST INGREDIENTS. VISIT US AT{' '}
+              <em className="italic font-bold">THE JUNCTION, HILLCREST</em> — OR ORDER DIRECT FOR COLLECTION &amp; LOCAL
+              DELIVERY.
+            </p>
           </div>
 
-          {/* 2 Full-Photo Deal Cards with Solid Black Bottom Bar & Yellow Square Arrow (Exact original) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* 2 Full-Photo Deal Cards — exact .cards: 1fr 1fr, gap 24px */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[24px]">
             {/* Left Card: MONSTER DEAL */}
             <button
               type="button"
@@ -236,34 +241,34 @@ export const MainView: React.FC<MainViewProps> = ({ onNavigate }) => {
                 onNavigate('menu', 'burgers');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="group rounded-[6px] overflow-hidden bg-black text-left flex flex-col cursor-pointer focus:outline-none"
+              className="group relative rounded-[6px] overflow-hidden bg-black text-left flex flex-col cursor-pointer focus:outline-none"
             >
-              <div className="relative w-full aspect-[4/3] bg-[#E3E3E3] overflow-hidden">
+              <div className="relative w-full overflow-hidden bg-[#E3E3E3]">
                 <img
                   src="/assets/afros/official/images/products/monster-burger-meal.jpg"
                   alt="Monster Burger Meal"
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  className="w-full aspect-[3/2] object-cover scale-[1.06] group-hover:scale-[1.12] transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                 />
-                <span className="absolute top-5 left-5 px-3.5 py-2 rounded-[4px] bg-black text-zinc-200 font-black-grotesque text-[10px] uppercase tracking-[0.22em]">
+                <span className="absolute left-0 top-[24px] lg:top-[32px] bg-black text-[#FFFF00] py-[10px] px-[24px] rounded-r-[6px] text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2]">
                   MONSTER DEAL
                 </span>
               </div>
 
-              <div className="bg-black text-white px-6 sm:px-8 py-6 sm:py-7 flex items-end justify-between gap-4 flex-1">
-                <div className="space-y-2 max-w-md">
-                  <h3 className="font-black-grotesque text-2xl sm:text-[32px] uppercase leading-[0.98] tracking-tight text-white">
+              <div className="bg-black text-white p-[24px] lg:p-[32px] grid grid-cols-[1fr_auto] gap-x-[24px] items-end flex-1 w-full">
+                <div>
+                  <h3 className="font-black-grotesque text-[24px] md:text-[28px] xl:text-[36px] uppercase leading-[0.96] tracking-[-0.01em] text-white">
                     MONSTER HUNGER?
                     <br />
                     WE GOT YOU.
                   </h3>
-                  <p className="font-bold-grotesque text-[11px] uppercase tracking-[0.06em] text-zinc-400 leading-relaxed">
+                  <p className="mt-[8px] text-[14px] xl:text-[15px] font-normal uppercase tracking-[0.02em] leading-[1.4] text-[#B3B3B3]">
                     MONSTER BURGER MEAL WITH 2 TENDER FILLETS, CHEESE, BACON PLUS CHIPS &amp; A 300ML BUDDY!
                   </p>
                 </div>
 
-                <span className="w-11 h-11 rounded-[4px] bg-[#FFFF00] group-hover:bg-white text-black flex items-center justify-center shrink-0 transition-colors">
-                  <ArrowRight className="w-5 h-5 stroke-[2.5]" />
+                <span className="w-[44px] h-[44px] lg:w-[52px] lg:h-[52px] rounded-[6px] bg-[#FFFF00] text-black grid place-items-center shrink-0 self-end">
+                  <ArrowRight className="w-5 h-5 stroke-[2.2] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[5px]" />
                 </span>
               </div>
             </button>
@@ -275,34 +280,34 @@ export const MainView: React.FC<MainViewProps> = ({ onNavigate }) => {
                 onNavigate('menu', 'flamed');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="group rounded-[6px] overflow-hidden bg-black text-left flex flex-col cursor-pointer focus:outline-none"
+              className="group relative rounded-[6px] overflow-hidden bg-black text-left flex flex-col cursor-pointer focus:outline-none"
             >
-              <div className="relative w-full aspect-[4/3] bg-[#E3E3E3] overflow-hidden">
+              <div className="relative w-full overflow-hidden bg-[#E3E3E3]">
                 <img
                   src="/assets/afros/official/images/feature/full-chicken-meal.jpg"
                   alt="Afro's Chicken Meal Deals"
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  className="w-full aspect-[3/2] object-cover scale-[1.06] group-hover:scale-[1.12] transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                 />
-                <span className="absolute top-5 left-5 px-3.5 py-2 rounded-[4px] bg-black text-zinc-200 font-black-grotesque text-[10px] uppercase tracking-[0.22em]">
+                <span className="absolute left-0 top-[24px] lg:top-[32px] bg-black text-[#FFFF00] py-[10px] px-[24px] rounded-r-[6px] text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2]">
                   MEAL DEALS
                 </span>
               </div>
 
-              <div className="bg-black text-white px-6 sm:px-8 py-6 sm:py-7 flex items-end justify-between gap-4 flex-1">
-                <div className="space-y-2 max-w-md">
-                  <h3 className="font-black-grotesque text-2xl sm:text-[32px] uppercase leading-[0.98] tracking-tight text-white">
+              <div className="bg-black text-white p-[24px] lg:p-[32px] grid grid-cols-[1fr_auto] gap-x-[24px] items-end flex-1 w-full">
+                <div>
+                  <h3 className="font-black-grotesque text-[24px] md:text-[28px] xl:text-[36px] uppercase leading-[0.96] tracking-[-0.01em] text-white">
                     A MEAL FOR ONE
                     <br />
                     OR TEN.
                   </h3>
-                  <p className="font-bold-grotesque text-[11px] uppercase tracking-[0.06em] text-zinc-400 leading-relaxed">
+                  <p className="mt-[8px] text-[14px] xl:text-[15px] font-normal uppercase tracking-[0.02em] leading-[1.4] text-[#B3B3B3]">
                     GREAT FOOD, GREAT VALUE — WHATEVER THE SIZE OF THE CREW.
                   </p>
                 </div>
 
-                <span className="w-11 h-11 rounded-[4px] bg-[#FFFF00] group-hover:bg-white text-black flex items-center justify-center shrink-0 transition-colors">
-                  <ArrowRight className="w-5 h-5 stroke-[2.5]" />
+                <span className="w-[44px] h-[44px] lg:w-[52px] lg:h-[52px] rounded-[6px] bg-[#FFFF00] text-black grid place-items-center shrink-0 self-end">
+                  <ArrowRight className="w-5 h-5 stroke-[2.2] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[5px]" />
                 </span>
               </div>
             </button>
