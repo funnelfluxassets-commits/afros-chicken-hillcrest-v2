@@ -119,8 +119,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
             <button
               type="button"
               onClick={() => handleNav('menu')}
-              className={`font-black-grotesque text-sm uppercase tracking-[0.14em] cursor-pointer transition-opacity hover:opacity-70 ${
-                currentView === 'menu' ? (isStuck ? 'text-[#FFFF00] underline underline-offset-8 decoration-2' : 'underline underline-offset-8 decoration-2') : ''
+              className={`font-black-grotesque text-sm uppercase tracking-[0.14em] cursor-pointer transition-opacity hover:opacity-70 pb-1.5 border-b-[3px] ${
+                currentView === 'menu'
+                  ? isStuck
+                    ? 'border-[#FFFF00] text-white'
+                    : 'border-black text-black'
+                  : 'border-transparent'
               }`}
             >
               Menu
@@ -128,8 +132,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
             <button
               type="button"
               onClick={() => handleNav('functions')}
-              className={`font-black-grotesque text-sm uppercase tracking-[0.14em] cursor-pointer transition-opacity hover:opacity-70 ${
-                currentView === 'functions' ? (isStuck ? 'text-[#FFFF00] underline underline-offset-8 decoration-2' : 'underline underline-offset-8 decoration-2') : ''
+              className={`font-black-grotesque text-sm uppercase tracking-[0.14em] cursor-pointer transition-opacity hover:opacity-70 pb-1.5 border-b-[3px] ${
+                currentView === 'functions'
+                  ? isStuck
+                    ? 'border-[#FFFF00] text-white'
+                    : 'border-black text-black'
+                  : 'border-transparent'
               }`}
             >
               Functions
@@ -185,8 +193,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
             <button
               type="button"
               onClick={() => handleNav('team')}
-              className={`font-black-grotesque text-sm uppercase tracking-[0.14em] cursor-pointer transition-opacity hover:opacity-70 whitespace-nowrap ${
-                currentView === 'team' ? (isStuck ? 'text-[#FFFF00] underline underline-offset-8 decoration-2' : 'underline underline-offset-8 decoration-2') : ''
+              className={`font-black-grotesque text-sm uppercase tracking-[0.14em] cursor-pointer transition-opacity hover:opacity-70 whitespace-nowrap pb-1.5 border-b-[3px] ${
+                currentView === 'team'
+                  ? isStuck
+                    ? 'border-[#FFFF00] text-white'
+                    : 'border-black text-black'
+                  : 'border-transparent'
               }`}
             >
               Our Team
@@ -195,8 +207,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
             <button
               type="button"
               onClick={() => handleNav('contact')}
-              className={`font-black-grotesque text-sm uppercase tracking-[0.14em] cursor-pointer transition-opacity hover:opacity-70 whitespace-nowrap ${
-                currentView === 'contact' ? (isStuck ? 'text-[#FFFF00] underline underline-offset-8 decoration-2' : 'underline underline-offset-8 decoration-2') : ''
+              className={`font-black-grotesque text-sm uppercase tracking-[0.14em] cursor-pointer transition-opacity hover:opacity-70 whitespace-nowrap pb-1.5 border-b-[3px] ${
+                currentView === 'contact'
+                  ? isStuck
+                    ? 'border-[#FFFF00] text-white'
+                    : 'border-black text-black'
+                  : 'border-transparent'
               }`}
             >
               Contact Us

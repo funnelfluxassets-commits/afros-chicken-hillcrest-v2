@@ -52,7 +52,7 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ activeCategory, onSele
   // Lightweight scroll-spy to highlight whichever category section is currently in view
   useEffect(() => {
     const handleScroll = () => {
-      const offset = 240; // sticky navbar + sticky category bar
+      const offset = 280; // sticky navbar + overhanging logo clearance + sticky category bar
       let currentId: CategoryId = CATEGORIES[0]?.id || 'breakfast';
       for (const cat of CATEGORIES) {
         const section = document.getElementById(`cat-${cat.id}`);
@@ -94,7 +94,7 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ activeCategory, onSele
     }
     const targetSection = document.getElementById(`cat-${id}`);
     if (targetSection) {
-      const navOffset = window.innerWidth >= 768 ? 208 : 184;
+      const navOffset = window.innerWidth >= 768 ? 252 : 212;
       const top = targetSection.getBoundingClientRect().top + window.scrollY - navOffset;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
@@ -117,7 +117,7 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ activeCategory, onSele
       : activeCategory;
 
   return (
-    <div className="sticky top-[64px] md:top-[80px] z-30 bg-white border-b-2 border-black px-[20px] md:px-[40px] xl:px-[64px]">
+    <div className="sticky top-[64px] md:top-[80px] z-30 bg-white border-b-2 border-black pt-[26px] md:pt-[48px] px-[20px] md:px-[40px] xl:px-[64px]">
       <div className="w-full flex items-center gap-[8px] md:gap-[16px]">
         {/* Left Scroll Arrow — hidden when all icons fit comfortably across desktop */}
         {!fitsAll && (

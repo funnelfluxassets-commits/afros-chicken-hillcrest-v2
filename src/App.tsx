@@ -687,19 +687,19 @@ const MainContent: React.FC = () => {
                     {/* Category Section */}
                     <section
                       id={`cat-${category.id}`}
-                      className={`scroll-mt-[190px] md:scroll-mt-[216px] px-[20px] md:px-[40px] xl:px-[64px] ${
+                      className={`scroll-mt-[212px] md:scroll-mt-[252px] px-[20px] md:px-[40px] xl:px-[64px] ${
                         catIdx === 0
-                          ? 'pt-[56px] md:pt-[72px] xl:pt-[96px] pb-[48px] xl:pb-[64px]'
+                          ? 'pt-[48px] md:pt-[64px] xl:pt-[80px] pb-[48px] xl:pb-[64px]'
                           : 'pt-[40px] md:pt-[48px] pb-[48px] xl:pb-[64px]'
                       }`}
                     >
                       {category.id === 'pops' && (
-                        <span id="cat-quick_bites" className="scroll-mt-[190px] md:scroll-mt-[216px] sr-only" />
+                        <span id="cat-quick_bites" className="scroll-mt-[212px] md:scroll-mt-[252px] sr-only" />
                       )}
                       {/* Centered Category Header (Exact .cat-sec__head) */}
                       <div className="grid justify-items-center text-center mb-[40px] md:mb-[56px] xl:mb-[64px]">
                         {catIdx === 0 && (
-                          <div className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2] text-black mb-[24px]">
+                          <div className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2] text-black mb-[16px] md:mb-[24px]">
                             DISCOVER THE AFRO&apos;S MENU
                           </div>
                         )}
