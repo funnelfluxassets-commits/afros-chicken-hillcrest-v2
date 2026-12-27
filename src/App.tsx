@@ -88,7 +88,7 @@ const getInitialView = (): PageView => {
 };
 
 const MainContent: React.FC = () => {
-  const { totalItemCount, grandTotal, setIsCartOpen } = useCart();
+  const { totalItemCount, grandTotal, setIsCartOpen, setOrderMode } = useCart();
   const [currentView, setCurrentView] = useState<PageView>(getInitialView());
   const [activeCategory, setActiveCategory] = useState<CategoryId | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -853,8 +853,44 @@ const MainContent: React.FC = () => {
             </div>
           </main>
 
-          {/* Brand Highlights & Flavour Meter */}
-          <BrandHighlights />
+          {/* Official "HUNGRY YET? ORDER NOW." Black Strip right above Footer (Direct Delivery & Collection — no 3rd-party apps) */}
+          <section className="bg-black text-white px-[20px] md:px-[40px] xl:px-[64px] pt-[48px] md:pt-[64px] pb-[8px]">
+            <div className="w-full flex flex-col md:flex-row md:items-center justify-between gap-[24px]">
+              <h2 className="font-black-grotesque text-[32px] sm:text-[40px] xl:text-[48px] font-black uppercase leading-[0.95] tracking-[0.02em] text-white">
+                HUNGRY YET? <span className="text-[#FFFF00]">ORDER NOW.</span>
+              </h2>
+              <div className="flex flex-wrap items-center gap-[10px]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOrderMode('delivery');
+                    if (totalItemCount > 0) {
+                      setIsCartOpen(true);
+                    } else {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
+                  className="h-[48px] px-[20px] rounded-[6px] bg-[#FFFF00] hover:bg-white text-black font-black text-[13px] sm:text-[14px] uppercase tracking-[0.06em] inline-flex items-center gap-[8px] transition-colors cursor-pointer"
+                >
+                  <span>DIRECT DELIVERY</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOrderMode('collection');
+                    if (totalItemCount > 0) {
+                      setIsCartOpen(true);
+                    } else {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
+                  className="h-[48px] px-[20px] rounded-[6px] bg-[#FFFF00] hover:bg-white text-black font-black text-[13px] sm:text-[14px] uppercase tracking-[0.06em] inline-flex items-center gap-[8px] transition-colors cursor-pointer"
+                >
+                  <span>COLLECTION</span>
+                </button>
+              </div>
+            </div>
+          </section>
 
           {/* Store Location & Hours Section */}
           <StoreLocatorSection />
