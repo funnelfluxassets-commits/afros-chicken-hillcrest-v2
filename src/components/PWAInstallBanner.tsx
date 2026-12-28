@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Download, X, Share, PlusSquare, Sparkles, Smartphone, MoreVertical } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { logDirectAction } from '../services/analyticsService';
+import { COOKIE_RESOLVED_EVENT } from './CookieBanner';
 
 const MANUAL_INSTALL_EVENT = 'afros:open-pwa-install';
 
@@ -56,9 +57,26 @@ export const PWAInstallBanner: React.FC = () => {
       }
     } catch {}
 
-    let iosTimer: ReturnType<typeof setTimeout> | null = null;
+    const hasCookieConsent = () => {
+      try {
+        return Boolean(localStorage.getItem('afros_cookie_consent'));
+      } catch {
+        return true;
+      }
+    };
+
+    let wantsToShow = false;
+    let showTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const scheduleShowIfReady = (delayMs: number) => {
+      wantsToShow = true;
+      if (wasDismissedRecently || !hasCookieConsent()) return;
+      if (showTimer) clearTimeout(showTimer);
+      showTimer = setTimeout(() => setIsVisible(true), delayMs);
+    };
+
     if (isAppleDevice && isSafari && !wasDismissedRecently) {
-      iosTimer = setTimeout(() => setIsVisible(true), 2500);
+      scheduleShowIfReady(2500);
     }
 
     // ALWAYS capture native Android / Chrome beforeinstallprompt so manual Header/Footer buttons work even after auto-banner dismissal!
@@ -66,11 +84,19 @@ export const PWAInstallBanner: React.FC = () => {
       e.preventDefault();
       setDeferredPrompt(e);
       if (!wasDismissedRecently) {
-        setTimeout(() => setIsVisible(true), 2000);
+        scheduleShowIfReady(2000);
+      }
+    };
+
+    const handleCookieResolved = () => {
+      if (wantsToShow && !wasDismissedRecently) {
+        if (showTimer) clearTimeout(showTimer);
+        showTimer = setTimeout(() => setIsVisible(true), 800);
       }
     };
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    window.addEventListener(COOKIE_RESOLVED_EVENT, handleCookieResolved);
 
     const handleAppInstalled = () => {
       logDirectAction('appInstalls');
@@ -82,8 +108,9 @@ export const PWAInstallBanner: React.FC = () => {
     window.addEventListener('appinstalled', handleAppInstalled);
 
     return () => {
-      if (iosTimer) clearTimeout(iosTimer);
+      if (showTimer) clearTimeout(showTimer);
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener(COOKIE_RESOLVED_EVENT, handleCookieResolved);
       window.removeEventListener('appinstalled', handleAppInstalled);
     };
   }, []);
@@ -143,8 +170,8 @@ export const PWAInstallBanner: React.FC = () => {
       {/* Floating Bottom App Install Bar (First-time auto prompt) */}
       {isVisible && (
         <div
-          className={`fixed left-3 right-3 sm:left-auto sm:right-6 sm:bottom-6 z-40 sm:max-w-md animate-slideUp transition-all duration-300 ${
-            totalItemCount > 0 ? 'bottom-20' : 'bottom-3'
+          className={`fixed left-3 right-3 sm:left-auto sm:right-6 lg:bottom-6 z-40 sm:max-w-md animate-slideUp transition-all duration-300 ${
+            totalItemCount > 0 ? 'bottom-[136px]' : 'bottom-[74px]'
           }`}
         >
           <div className="bg-black/95 backdrop-blur-xl border-2 border-[#FFD100]/60 rounded-2xl p-3.5 sm:p-4 shadow-2xl shadow-black/90 flex items-center justify-between gap-3 text-white">

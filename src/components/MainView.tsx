@@ -169,15 +169,15 @@ export const MainView: React.FC<MainViewProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={() => handleOrderDirect('delivery')}
-              className="flex-1 sm:flex-initial afros-btn afros-btn-yellow border-[#FFFF00] h-11 px-5 text-xs"
+              className="flex-1 sm:flex-initial afros-btn afros-btn-yellow border-[#FFFF00] h-11 px-3.5 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap"
             >
               <DeliveryMotorbikeIcon className="w-4 h-4 shrink-0" />
-              <span>Order Delivery (Save 10%)</span>
+              <span>Order Delivery</span>
             </button>
             <button
               type="button"
               onClick={() => handleOrderDirect('collection')}
-              className="flex-1 sm:flex-initial afros-btn bg-white text-black border-white hover:bg-[#FFFF00] hover:border-[#FFFF00] h-11 px-5 text-xs"
+              className="flex-1 sm:flex-initial afros-btn bg-white text-black border-white hover:bg-[#FFFF00] hover:border-[#FFFF00] h-11 px-3.5 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap"
             >
               <ShoppingBag className="w-4 h-4 shrink-0" />
               <span>Collection</span>
