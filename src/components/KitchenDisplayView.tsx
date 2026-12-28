@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { DriverAvailabilityBar } from './DriverAvailabilityBar';
 import { LiveOrder, OrderStatus } from '../types';
 import {
   getAllOrders,
@@ -1008,7 +1009,10 @@ export const KitchenDisplayView: React.FC<KitchenDisplayViewProps> = ({
       </div>
 
       {/* Orders Grid */}
-      <main className="flex-1 p-4 sm:p-6 overflow-y-auto">
+      <main className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4">
+        {/* Real-time Drivers On Duty strip for Kitchen Staff */}
+        <DriverAvailabilityBar variant="kitchen" />
+
         {displayedOrders.length === 0 ? (
           <div className="h-96 flex flex-col items-center justify-center text-center p-8 bg-zinc-900/40 rounded-3xl border border-white/5 text-zinc-500">
             <div className="w-16 h-16 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-3xl mb-3">

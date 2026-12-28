@@ -23,6 +23,7 @@ import {
   calculateDriverMetrics,
   updateDriverPin,
   downloadCompletedAgreementPdf,
+  setDriverAvailability,
 } from '../services/driverService';
 import { saveOrderToFirestore } from '../services/firebase';
 import { generateGoogleMapsUrl, generateWazeUrl } from '../services/payment';
@@ -52,6 +53,7 @@ import {
   CalendarClock,
   PauseCircle,
   Eye,
+  Radio,
 } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
@@ -92,6 +94,9 @@ export const DeliveryDriverView: React.FC<DeliveryDriverViewProps> = ({
   const [isSyncing, setIsSyncing] = useState(false);
   const [selectedTicketOrder, setSelectedTicketOrder] = useState<LiveOrder | null>(null);
   const [gpsActive, setGpsActive] = useState(false);
+  const [availabilityStatus, setAvailabilityStatus] = useState<'online' | 'unavailable'>('online');
+  const availabilityStatusRef = useRef<'online' | 'unavailable'>('online');
+  const [isUpdatingAvailability, setIsUpdatingAvailability] = useState(false);
 
   // Native Android Always-On Pocket Alert Radar state
   const [radarStatus, setRadarStatus] = useState<DriverRadarStatus | null>(null);
@@ -204,6 +209,63 @@ export const DeliveryDriverView: React.FC<DeliveryDriverViewProps> = ({
     };
   }, [activeDriver.id, activeDisplayName, isAdminMonitorMode]);
 
+  // Keep availabilityStatusRef in sync
+  useEffect(() => {
+    availabilityStatusRef.current = availabilityStatus;
+  }, [availabilityStatus]);
+
+  // Automatic Live Heartbeat: marks driver Online in Firestore when app is open and pings every 60s
+  useEffect(() => {
+    if (isAdminMonitorMode || !activeDriver?.id) return;
+
+    // Immediately announce presence on login / app open
+    setDriverAvailability(activeDriver.id, availabilityStatusRef.current, true).catch(() => {});
+
+    const heartbeatInterval = setInterval(() => {
+      setDriverAvailability(activeDriver.id, availabilityStatusRef.current, false).catch(() => {});
+    }, 60 * 1000);
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        setDriverAvailability(activeDriver.id, availabilityStatusRef.current, false).catch(() => {});
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    return () => {
+      clearInterval(heartbeatInterval);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [activeDriver.id, isAdminMonitorMode]);
+
+  const handleToggleAvailability = async (nextStatus: 'online' | 'unavailable') => {
+    if (isAdminMonitorMode || !activeDriver?.id || isUpdatingAvailability) return;
+    setIsUpdatingAvailability(true);
+    setAvailabilityStatus(nextStatus);
+    availabilityStatusRef.current = nextStatus;
+
+    try {
+      await setDriverAvailability(activeDriver.id, nextStatus, true);
+      if (isNativeDriverApp()) {
+        if (nextStatus === 'unavailable') {
+          const st = await stopNativeDriverRadar();
+          if (st) {
+            radarRunningRef.current = st.running;
+            setRadarStatus(st);
+          }
+        } else {
+          const st = await startNativeDriverRadar(activeDriver.id, activeDisplayName);
+          if (st) {
+            radarRunningRef.current = st.running;
+            setRadarStatus(st);
+          }
+        }
+      }
+    } finally {
+      setIsUpdatingAvailability(false);
+    }
+  };
+
   // Countdown tick for 5-second "Test Pocket Alert" button
   useEffect(() => {
     if (testAlertCountdown <= 0) return;
@@ -239,7 +301,7 @@ export const DeliveryDriverView: React.FC<DeliveryDriverViewProps> = ({
           !currentKnown.has(o.orderId)
       );
 
-      if (isInitializedRef.current && incomingDeliveries.length > 0) {
+      if (isInitializedRef.current && incomingDeliveries.length > 0 && availabilityStatusRef.current === 'online') {
         if (soundEnabled) playDriverAlarm();
         // Native DriverRadarService handles background & foreground Android notifications cleanly;
         // only fire WebView LocalNotifications as a fallback if native radar isn't running.
@@ -287,7 +349,7 @@ export const DeliveryDriverView: React.FC<DeliveryDriverViewProps> = ({
           return !assignedToOther;
         });
 
-        if (duePreOrders.length > 0) {
+        if (duePreOrders.length > 0 && availabilityStatusRef.current === 'online') {
           duePreOrders.forEach((o) => notifiedFirePreOrdersRef.current.add(o.orderId));
           if (soundEnabled) playDriverAlarm();
           if (Capacitor.isNativePlatform()) {
@@ -679,6 +741,76 @@ export const DeliveryDriverView: React.FC<DeliveryDriverViewProps> = ({
       {/* ── Driver Identity, Earnings & Filters ─────────────────────────────── */}
       <div className="bg-[#121217] border-b border-white/10 px-4 sm:px-6 py-3.5 shadow-md">
         <div className="max-w-7xl mx-auto space-y-3">
+          {/* Live Driver Availability Switch (Online / Unavailable — synced live to Admin & Kitchen) */}
+          {!isAdminMonitorMode && (
+            <div
+              className={`p-3 sm:p-3.5 rounded-2xl border-2 flex flex-wrap items-center justify-between gap-3 transition-colors ${
+                availabilityStatus === 'online'
+                  ? 'bg-emerald-950/40 border-emerald-500/50'
+                  : 'bg-amber-950/40 border-amber-500/50'
+              }`}
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                    availabilityStatus === 'online'
+                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                      : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                  }`}
+                >
+                  {availabilityStatus === 'online' ? (
+                    <Radio className="w-5 h-5 animate-pulse" />
+                  ) : (
+                    <PauseCircle className="w-5 h-5" />
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span
+                      className={`text-xs sm:text-sm font-black uppercase tracking-wider ${
+                        availabilityStatus === 'online' ? 'text-emerald-300' : 'text-amber-300'
+                      }`}
+                    >
+                      {availabilityStatus === 'online' ? 'ONLINE — READY FOR DELIVERIES' : 'UNAVAILABLE — DELIVERIES PAUSED'}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-zinc-300 mt-0.5">
+                    {availabilityStatus === 'online'
+                      ? 'Admin & Kitchen can see you are online. Incoming delivery notifications are active.'
+                      : 'Delivery alerts are muted on your phone. Admin & Kitchen see you as Unavailable.'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                <button
+                  type="button"
+                  disabled={isUpdatingAvailability}
+                  onClick={() => handleToggleAvailability('online')}
+                  className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer border ${
+                    availabilityStatus === 'online'
+                      ? 'bg-emerald-500 text-black border-emerald-400 shadow-md'
+                      : 'bg-zinc-900 text-zinc-300 border-zinc-700 hover:border-emerald-400 hover:text-emerald-300'
+                  }`}
+                >
+                  Online
+                </button>
+                <button
+                  type="button"
+                  disabled={isUpdatingAvailability}
+                  onClick={() => handleToggleAvailability('unavailable')}
+                  className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer border ${
+                    availabilityStatus === 'unavailable'
+                      ? 'bg-amber-500 text-black border-amber-400 shadow-md'
+                      : 'bg-zinc-900 text-zinc-300 border-zinc-700 hover:border-amber-400 hover:text-amber-300'
+                  }`}
+                >
+                  Unavailable
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* Always-On Pocket Alert Control Bar (Native Android APK Only) */}
           {isNativeDriverApp() && (
             <div className="p-3 rounded-2xl bg-zinc-950/90 border border-white/10 flex flex-wrap items-center justify-between gap-2.5">

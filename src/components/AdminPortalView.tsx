@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { DriverAvailabilityBar } from './DriverAvailabilityBar';
 import {
   ShieldCheck,
   Trophy,
@@ -1522,6 +1523,8 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
         {/* ==================================================================== */}
         {activeTab === 'orders' && (
           <div className="space-y-6 animate-fadeIn">
+            {/* Live Driver Availability Board (Online / Unavailable / Offline) */}
+            <DriverAvailabilityBar variant="admin" />
             
             {/* Metric Cards Row */}
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
@@ -2331,6 +2334,9 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
         {/* ==================================================================== */}
         {activeTab === 'payroll' && (
           <div className="space-y-6 animate-fadeIn">
+            {/* Live Driver Availability Board (Online / Unavailable / Offline) */}
+            <DriverAvailabilityBar variant="admin" />
+
             {/* Period Filter & Controls Bar */}
             <div className="p-4 sm:p-5 rounded-3xl bg-[#13131a] border border-white/10 shadow-xl space-y-4">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">

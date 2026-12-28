@@ -171,6 +171,9 @@ export interface DriverProfile {
   active: boolean;
   onboardingCompleted?: boolean;
   signedAgreementDate?: string;
+  availabilityStatus?: 'online' | 'unavailable';
+  lastHeartbeatAt?: number;
+  availabilityUpdatedAt?: number;
 }
 
 export type PageView =

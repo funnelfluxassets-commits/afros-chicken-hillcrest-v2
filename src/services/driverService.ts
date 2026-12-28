@@ -1,7 +1,12 @@
 import { jsPDF } from 'jspdf';
 import { DriverProfile, LiveOrder } from '../types';
 import { getSafeOrderDate, getOrderDateString, getLocalTodayDateString, isTestOrder } from './orderService';
-import { saveDriverToFirestore, getDriversFromFirestore } from './firebase';
+import {
+  saveDriverToFirestore,
+  getDriversFromFirestore,
+  updateDriverPresenceInFirestore,
+  subscribeToDriversFromFirestore,
+} from './firebase';
 
 export type DriverVehicleType = 'motorcycle' | 'light_vehicle' | 'car';
 
@@ -313,6 +318,133 @@ export async function syncDriversFromCloud(): Promise<DriverProfile[]> {
     console.warn('Driver cloud sync warning:', err);
   }
   return localDrivers;
+}
+
+export const DRIVER_HEARTBEAT_TIMEOUT_MS = 3 * 60 * 1000; // 3 minutes
+
+export interface DriverLiveStatusInfo {
+  state: 'online' | 'unavailable' | 'offline';
+  label: string;
+  sublabel: string;
+}
+
+function formatClockHHMM(epochMs: number): string {
+  try {
+    return new Date(epochMs).toLocaleTimeString('en-ZA', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+  } catch {
+    return '';
+  }
+}
+
+function isSameLocalDay(epochMs: number, nowMs: number): boolean {
+  const a = new Date(epochMs);
+  const b = new Date(nowMs);
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  );
+}
+
+/**
+ * Compute live driver status from Firestore presence + heartbeat:
+ * - 'unavailable': Driver manually switched themselves to Unavailable
+ * - 'online': App open & heartbeat received within last 3 minutes
+ * - 'offline': App closed or not opened yet today
+ */
+export function getDriverLiveStatus(
+  driver: DriverProfile,
+  nowMs: number = Date.now()
+): DriverLiveStatusInfo {
+  const lastBeat = driver.lastHeartbeatAt || 0;
+  const statusChangedAt = driver.availabilityUpdatedAt || lastBeat;
+
+  if (driver.availabilityStatus === 'unavailable') {
+    const sublabel =
+      statusChangedAt && isSameLocalDay(statusChangedAt, nowMs)
+        ? `Paused ${formatClockHHMM(statusChangedAt)}`
+        : 'Paused';
+    return { state: 'unavailable', label: 'Unavailable', sublabel };
+  }
+
+  if (lastBeat > 0 && nowMs - lastBeat <= DRIVER_HEARTBEAT_TIMEOUT_MS) {
+    return { state: 'online', label: 'Online', sublabel: 'Live now' };
+  }
+
+  if (lastBeat > 0 && isSameLocalDay(lastBeat, nowMs)) {
+    return { state: 'offline', label: 'Offline', sublabel: `Last seen ${formatClockHHMM(lastBeat)}` };
+  }
+
+  return { state: 'offline', label: 'Offline', sublabel: 'Not opened today' };
+}
+
+/**
+ * Update a driver's Online / Unavailable availability and persist to localStorage + Firestore
+ */
+export async function setDriverAvailability(
+  driverId: string,
+  status: 'online' | 'unavailable',
+  touchStatusTimestamp = true
+): Promise<void> {
+  if (!driverId) return;
+  const now = Date.now();
+  try {
+    const all = getRegisteredDrivers();
+    const updated = all.map((d) =>
+      d.id === driverId
+        ? {
+            ...d,
+            availabilityStatus: status,
+            lastHeartbeatAt: now,
+            ...(touchStatusTimestamp ? { availabilityUpdatedAt: now } : {}),
+            updatedAt: now,
+          }
+        : d
+    );
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(DRIVERS_STORAGE_KEY, JSON.stringify(updated));
+    }
+  } catch {}
+  await updateDriverPresenceInFirestore(driverId, status, touchStatusTimestamp);
+}
+
+/**
+ * Real-time subscription to live driver roster & availability (used by Admin & Kitchen)
+ */
+export function subscribeToLiveDrivers(
+  callback: (drivers: DriverProfile[]) => void
+): () => void {
+  // Emit current local roster immediately
+  try {
+    callback(getRegisteredDrivers());
+  } catch {}
+
+  return subscribeToDriversFromFirestore((cloudDrivers) => {
+    const localDrivers = getRegisteredDrivers();
+    const mergedMap = new Map<string, DriverProfile>();
+    localDrivers.forEach((d) => mergedMap.set(d.id, d));
+
+    cloudDrivers.forEach((cd) => {
+      const existing = mergedMap.get(cd.id);
+      if (!existing) {
+        mergedMap.set(cd.id, cd);
+      } else {
+        mergedMap.set(cd.id, { ...existing, ...cd });
+      }
+    });
+
+    const merged = Array.from(mergedMap.values()).sort((a, b) => a.driverNumber - b.driverNumber);
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(DRIVERS_STORAGE_KEY, JSON.stringify(merged));
+      } catch {}
+    }
+    callback(merged);
+  });
 }
 
 export function getDriverById(driverId: string): DriverProfile | null {

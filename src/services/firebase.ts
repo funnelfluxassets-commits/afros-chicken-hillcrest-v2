@@ -483,6 +483,62 @@ export async function getDriversFromFirestore(): Promise<DriverProfile[]> {
   }
 }
 
+/**
+ * Lightweight live presence update for a driver (Online / Unavailable + Heartbeat)
+ */
+export async function updateDriverPresenceInFirestore(
+  driverId: string,
+  availabilityStatus: 'online' | 'unavailable',
+  touchStatusTimestamp = false
+): Promise<void> {
+  if (!db || !driverId) return;
+  try {
+    const now = Date.now();
+    const payload: Record<string, any> = {
+      id: driverId,
+      availabilityStatus,
+      lastHeartbeatAt: now,
+      updatedAt: now,
+    };
+    if (touchStatusTimestamp) {
+      payload.availabilityUpdatedAt = now;
+    }
+    const docRef = doc(db, DRIVERS_COLLECTION, driverId);
+    await setDoc(docRef, sanitizeForFirestore(payload), { merge: true });
+  } catch (err) {
+    console.warn('Error updating driver presence in Firestore:', err);
+  }
+}
+
+/**
+ * Real-time subscription to all registered drivers & their live availability status
+ */
+export function subscribeToDriversFromFirestore(
+  callback: (drivers: DriverProfile[]) => void
+): () => void {
+  if (!db) return () => {};
+  try {
+    return onSnapshot(
+      collection(db, DRIVERS_COLLECTION),
+      (snapshot) => {
+        const drivers: DriverProfile[] = [];
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data() as DriverProfile;
+          if (data && data.id) {
+            drivers.push(data);
+          }
+        });
+        callback(drivers);
+      },
+      (err) => {
+        console.warn('Drivers live subscription warning:', err);
+      }
+    );
+  } catch {
+    return () => {};
+  }
+}
+
 const AFROS_SETTINGS_COLLECTION = 'afros_store_settings';
 
 /**
