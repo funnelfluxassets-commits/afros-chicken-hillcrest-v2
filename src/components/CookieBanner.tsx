@@ -36,10 +36,10 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onOpenPrivacyPolicy 
   return (
     <div className="fixed left-3 right-3 bottom-[74px] lg:bottom-6 sm:left-6 sm:right-auto sm:max-w-md z-40 animate-slideUp">
       {/* Matched sleek black + yellow-border horizontal card design (same as Download App card) */}
-      <div className="bg-black/95 backdrop-blur-xl border-2 border-[#FFD100]/60 rounded-2xl p-3.5 sm:p-4 shadow-2xl shadow-black/90 flex items-center justify-between gap-3 text-white">
+      <div className="bg-black/95 backdrop-blur-xl border-2 border-[#FFFF00]/60 rounded-2xl p-3.5 sm:p-4 shadow-2xl shadow-black/90 flex items-center justify-between gap-3 text-white">
         {/* Icon & Text */}
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-11 h-11 rounded-xl bg-[#FFD100] text-black shrink-0 shadow-md shadow-amber-950/60 flex items-center justify-center border border-black/20">
+          <div className="w-11 h-11 rounded-xl bg-[#FFFF00] text-black shrink-0 shadow-md shadow-amber-950/60 flex items-center justify-center border border-black/20">
             <ShieldCheck className="w-5 h-5 stroke-[2.5]" />
           </div>
           <div className="min-w-0">
@@ -47,7 +47,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onOpenPrivacyPolicy 
               <span className="font-black text-xs sm:text-sm text-white truncate">
                 Cookie &amp; Privacy
               </span>
-              <span className="text-[9px] bg-[#FFD100] text-black font-black px-1.5 py-0.5 rounded-full uppercase tracking-wider shrink-0">
+              <span className="text-[9px] bg-[#FFFF00] text-black font-black px-1.5 py-0.5 rounded-full uppercase tracking-wider shrink-0">
                 POPIA
               </span>
             </div>
@@ -56,7 +56,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onOpenPrivacyPolicy 
               <button
                 type="button"
                 onClick={() => onOpenPrivacyPolicy('privacy')}
-                className="text-[#FFD100] hover:underline font-bold cursor-pointer"
+                className="text-[#FFFF00] hover:underline font-bold cursor-pointer"
               >
                 Privacy Policy
               </button>
@@ -69,7 +69,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onOpenPrivacyPolicy 
           <button
             type="button"
             onClick={handleAccept}
-            className="px-3.5 py-2 rounded-xl bg-[#FFD100] hover:bg-[#ffe14d] text-black font-black text-xs uppercase tracking-wider transition-all cursor-pointer active:scale-95 whitespace-nowrap"
+            className="px-3.5 py-2 rounded-xl bg-[#FFFF00] hover:bg-[#ffe14d] text-black font-black text-xs uppercase tracking-wider transition-all cursor-pointer active:scale-95 whitespace-nowrap"
           >
             GOT IT
           </button>

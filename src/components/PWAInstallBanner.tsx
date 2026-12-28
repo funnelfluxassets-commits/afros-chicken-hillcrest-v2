@@ -174,10 +174,10 @@ export const PWAInstallBanner: React.FC = () => {
             totalItemCount > 0 ? 'bottom-[136px]' : 'bottom-[74px]'
           }`}
         >
-          <div className="bg-black/95 backdrop-blur-xl border-2 border-[#FFD100]/60 rounded-2xl p-3.5 sm:p-4 shadow-2xl shadow-black/90 flex items-center justify-between gap-3 text-white">
+          <div className="bg-black/95 backdrop-blur-xl border-2 border-[#FFFF00]/60 rounded-2xl p-3.5 sm:p-4 shadow-2xl shadow-black/90 flex items-center justify-between gap-3 text-white">
             {/* Logo & Text */}
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-11 h-11 rounded-xl bg-[#FFD100] p-0.5 shrink-0 shadow-md shadow-amber-950/60 flex items-center justify-center border border-black/20">
+              <div className="w-11 h-11 rounded-xl bg-[#FFFF00] p-0.5 shrink-0 shadow-md shadow-amber-950/60 flex items-center justify-center border border-black/20">
                 <img
                   src="/android-chrome-192x192.png"
                   alt="Afro's Chicken"
@@ -192,7 +192,7 @@ export const PWAInstallBanner: React.FC = () => {
                   <span className="font-black text-xs sm:text-sm text-white truncate">
                     Install Afro&apos;s Chicken App
                   </span>
-                  <span className="text-[9px] bg-[#FFD100] text-black font-black px-1.5 py-0.2 rounded-full uppercase tracking-wider shrink-0">
+                  <span className="text-[9px] bg-[#FFFF00] text-black font-black px-1.5 py-0.2 rounded-full uppercase tracking-wider shrink-0">
                     Save 10%
                   </span>
                 </div>
@@ -207,7 +207,7 @@ export const PWAInstallBanner: React.FC = () => {
               <button
                 type="button"
                 onClick={handleInstallClick}
-                className="px-3.5 py-2 rounded-xl bg-[#FFD100] hover:bg-[#ffe14d] text-black font-black text-xs uppercase tracking-wider shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-1.5 cursor-pointer border border-black/20"
+                className="px-3.5 py-2 rounded-xl bg-[#FFFF00] hover:bg-[#ffe14d] text-black font-black text-xs uppercase tracking-wider shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-1.5 cursor-pointer border border-black/20"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Install</span>
@@ -232,7 +232,7 @@ export const PWAInstallBanner: React.FC = () => {
           onClick={() => setShowGuideModal(false)}
         >
           <div
-            className="relative w-full max-w-sm bg-[#18181b] border-2 border-[#FFD100]/60 rounded-3xl p-6 shadow-2xl shadow-black/90 space-y-4 text-white"
+            className="relative w-full max-w-sm bg-[#18181b] border-2 border-[#FFFF00]/60 rounded-3xl p-6 shadow-2xl shadow-black/90 space-y-4 text-white"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -245,11 +245,11 @@ export const PWAInstallBanner: React.FC = () => {
             </button>
 
             <div className="text-center space-y-1 pt-1">
-              <div className="w-12 h-12 mx-auto rounded-2xl bg-[#FFD100]/20 text-[#FFD100] flex items-center justify-center border border-[#FFD100]/40">
+              <div className="w-12 h-12 mx-auto rounded-2xl bg-[#FFFF00]/20 text-[#FFFF00] flex items-center justify-center border border-[#FFFF00]/40">
                 {isIOS ? (
-                  <Sparkles className="w-6 h-6 text-[#FFD100]" />
+                  <Sparkles className="w-6 h-6 text-[#FFFF00]" />
                 ) : (
-                  <Smartphone className="w-6 h-6 text-[#FFD100]" />
+                  <Smartphone className="w-6 h-6 text-[#FFFF00]" />
                 )}
               </div>
               <h3 className="text-base font-black uppercase tracking-tight text-white">
@@ -285,12 +285,12 @@ export const PWAInstallBanner: React.FC = () => {
             ) : (
               <div className="space-y-3 bg-black/60 p-3.5 rounded-2xl border border-white/5 text-xs text-zinc-300">
                 <div className="flex items-center gap-3">
-                  <div className="w-7 h-7 rounded-lg bg-[#FFD100]/20 text-[#FFD100] flex items-center justify-center shrink-0 border border-[#FFD100]/30">
+                  <div className="w-7 h-7 rounded-lg bg-[#FFFF00]/20 text-[#FFFF00] flex items-center justify-center shrink-0 border border-[#FFFF00]/30">
                     <MoreVertical className="w-4 h-4" />
                   </div>
                   <div>
                     <span className="font-bold text-white">Step 1:</span> Tap your browser menu{' '}
-                    <span className="font-bold text-[#FFD100]">(⋮ or ≡)</span> in the corner of your screen.
+                    <span className="font-bold text-[#FFFF00]">(⋮ or ≡)</span> in the corner of your screen.
                   </div>
                 </div>
 
@@ -310,7 +310,7 @@ export const PWAInstallBanner: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowGuideModal(false)}
-              className="w-full py-3 rounded-xl bg-[#FFD100] hover:bg-[#ffe14d] text-black font-black text-xs uppercase tracking-wider shadow-lg hover:brightness-105 transition-all cursor-pointer border border-black/20"
+              className="w-full py-3 rounded-xl bg-[#FFFF00] hover:bg-[#ffe14d] text-black font-black text-xs uppercase tracking-wider shadow-lg hover:brightness-105 transition-all cursor-pointer border border-black/20"
             >
               Got It, Thanks!
             </button>
