@@ -2824,7 +2824,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
                   </a>
 
                   <a
-                    href="https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=https%3A%2F%2Fhillcrest.funnelfluxassets.com%2F%23review"
+                    href="https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=https%3A%2F%2Fwww.afroschicken-hillcrest.co.za%2F%23review"
                     download="afros-chicken-meal-draw-qr.png"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -2840,12 +2840,12 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
                 {/* QR Code Preview */}
                 <div className="p-3.5 rounded-2xl bg-zinc-900/90 border border-white/10 flex flex-col items-center justify-center text-center space-y-2">
                   <img
-                    src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https%3A%2F%2Fhillcrest.funnelfluxassets.com%2F%23review"
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https%3A%2F%2Fwww.afroschicken-hillcrest.co.za%2F%23review"
                     alt="Scan for Weekly Meal Draw"
                     className="w-32 h-32 rounded-xl bg-white p-2 shadow-inner"
                   />
                   <div className="text-[11px] font-mono text-[#FFD100] font-bold break-all">
-                    afroschicken.co.za/#review
+                    afroschicken-hillcrest.co.za/#review
                   </div>
                 </div>
 
@@ -2859,7 +2859,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
                       type="button"
                       onClick={() => {
                         navigator.clipboard.writeText(
-                          "WIN A FREE AFRO'S MEAL THIS WEEK! 🍗🔥\nLoved your meal? Help Afro's Chicken Hillcrest grow!\n1. Scan the QR code or visit afroschicken.co.za/#review\n2. Drop us your receipt number & honest review on Google.\n3. Stand a chance to win this week's featured Afro's Meal combo in our Sunday draw!"
+                          "WIN A FREE AFRO'S MEAL THIS WEEK! 🍗🔥\nLoved your meal? Help Afro's Chicken Hillcrest grow!\n1. Scan the QR code or visit afroschicken-hillcrest.co.za/#review\n2. Drop us your receipt number & honest review on Google.\n3. Stand a chance to win this week's featured Afro's Meal combo in our Sunday draw!"
                         );
                         alert("Flyer text copied to clipboard!");
                       }}
@@ -2871,7 +2871,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
                   <div className="p-3 rounded-xl bg-zinc-900 border border-white/5 font-mono text-[11px] text-zinc-300 leading-relaxed">
                     <p className="font-bold text-[#FFD100]">WIN A FREE AFRO'S MEAL THIS WEEK! 🍗🔥</p>
                     <p>Loved your meal? Help Afro's Chicken Hillcrest grow!</p>
-                    <p>1. Scan the QR code or visit <strong>afroschicken.co.za/#review</strong></p>
+                    <p>1. Scan the QR code or visit <strong>afroschicken-hillcrest.co.za/#review</strong></p>
                     <p>2. Enter your receipt slip number &amp; leave a quick review on Google</p>
                     <p>3. Stand a chance to win this week's featured Afro's Meal combo in our Sunday draw!</p>
                   </div>
