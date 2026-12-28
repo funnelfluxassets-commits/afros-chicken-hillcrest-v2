@@ -192,16 +192,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
           <div className="hidden lg:flex items-center gap-5 xl:gap-7">
             <button
               type="button"
-              onClick={() => handleNav('team')}
+              onClick={() => handleNav('about')}
               className={`font-black-grotesque text-sm uppercase tracking-[0.14em] cursor-pointer transition-opacity hover:opacity-70 whitespace-nowrap pb-1.5 border-b-[3px] ${
-                currentView === 'team'
+                currentView === 'about' || currentView === 'team'
                   ? isStuck
                     ? 'border-[#FFFF00] text-white'
                     : 'border-black text-black'
                   : 'border-transparent'
               }`}
             >
-              Our Team
+              About Us
             </button>
 
             <button
@@ -300,7 +300,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
                 { label: 'Home', view: 'main' },
                 { label: 'Menu', view: 'menu' },
                 { label: 'Functions', view: 'functions' },
-                { label: 'Our Team', view: 'team' },
+                { label: 'About Us', view: 'about' },
                 { label: 'Contact Us', view: 'contact' },
               ] as { label: string; view: PageView }[]
             ).map((item) => (

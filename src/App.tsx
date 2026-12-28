@@ -630,15 +630,8 @@ const MainContent: React.FC = () => {
             />
           )}
 
-          {currentView === 'about' && (
+          {(currentView === 'about' || currentView === 'team') && (
             <AboutView onNavigate={handleNavigate} />
-          )}
-
-          {currentView === 'team' && (
-            <TeamView
-              onNavigate={handleNavigate}
-              onOpenStoreModal={() => setIsStoreModalOpen(true)}
-            />
           )}
 
           {currentView === 'functions' && (
