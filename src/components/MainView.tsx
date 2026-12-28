@@ -161,7 +161,7 @@ export const MainView: React.FC<MainViewProps> = ({ onNavigate }) => {
             <div className="text-[11px] font-black-grotesque uppercase tracking-[0.22em] text-[#FFFF00]">
               AFRO&apos;S CHICKEN SHOP &bull; THE JUNCTION, HILLCREST
             </div>
-            <p className="font-medium-grotesque text-xs sm:text-sm text-zinc-200 mt-0.5">
+            <p className="font-medium-grotesque text-[10.5px] sm:text-sm text-zinc-200 mt-0.5 leading-snug">
               Order direct at true in-store menu prices — <strong className="text-[#FFFF00]">save 10%+ vs 3rd-party delivery apps.</strong>
             </p>
           </div>
