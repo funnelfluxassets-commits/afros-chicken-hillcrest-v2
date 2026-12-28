@@ -22,16 +22,18 @@ export async function onRequestPost(context: any) {
 
   try {
     const body = await context.request.json().catch(() => ({}));
-    const { title, firstName, lastName, email, telephone, message } = body;
+    const { title, firstName, lastName, name, topic, email, telephone, message } = body;
 
-    if (!firstName || !email || !telephone || !message) {
+    const resolvedName = (name || `${title ? `${title} ` : ''}${firstName || ''} ${lastName || ''}`).trim();
+
+    if (!resolvedName || !email || !telephone || !message) {
       return new Response(JSON.stringify({ error: 'Missing required contact form fields' }), {
         status: 400,
         headers: corsHeaders,
       });
     }
 
-    const fullName = `${title ? `${title} ` : ''}${firstName} ${lastName}`.trim();
+    const fullName = resolvedName;
     const cleanPhone = telephone.replace(/\s+/g, '');
     const rawDigits = telephone.replace(/[^0-9]/g, '');
     const cleanDigits = rawDigits.startsWith('0') ? `27${rawDigits.slice(1)}` : rawDigits;
@@ -97,13 +99,13 @@ export async function onRequestPost(context: any) {
 </html>
     `;
 
-    const subject = `✉️ [NEW WEBSITE MESSAGE] from ${fullName}`;
+    const subject = `✉️ [${topic ? String(topic).toUpperCase() : 'NEW WEBSITE MESSAGE'}] from ${fullName}`;
 
     const sent = await sendTransactionalEmail(
       {
         fromName: "Afro's Chicken Hillcrest Website",
         fromEmail: 'orders@afroschicken-hillcrest.co.za',
-        to: 'orders@afroschicken-hillcrest.co.za',
+        to: 'info@afroschicken-hillcrest.co.za',
         replyTo: email,
         subject,
         html: htmlContent,
