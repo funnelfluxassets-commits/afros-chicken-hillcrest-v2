@@ -5,7 +5,7 @@
 export interface EmailOptions {
   fromName: string;
   fromEmail: string;
-  to: string;
+  to: string | string[];
   replyTo?: string;
   subject: string;
   html: string;
@@ -33,7 +33,7 @@ export async function sendTransactionalEmail(options: EmailOptions, env?: any): 
       },
       body: JSON.stringify({
         from: `${options.fromName.replace(/"/g, '')} <${options.fromEmail}>`,
-        to: [options.to],
+        to: Array.isArray(options.to) ? options.to : [options.to],
         reply_to: options.replyTo || 'orders@afroschicken-hillcrest.co.za',
         subject: options.subject,
         html: options.html,

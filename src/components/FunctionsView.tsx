@@ -82,6 +82,9 @@ export const FunctionsView: React.FC<FunctionsViewProps> = () => {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [errorNote, setErrorNote] = useState('');
+  const [website, setWebsite] = useState('');
 
   const scrollToEnquire = () => {
     const el = document.getElementById('enquire');
@@ -91,32 +94,42 @@ export const FunctionsView: React.FC<FunctionsViewProps> = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (isSending) return;
+    setErrorNote('');
+    setIsSending(true);
 
     try {
-      fetch('https://formsubmit.co/ajax/nonto@afroschicken-hillcrest.co.za', {
+      const res = await fetch('/api/send-functions-email', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          'Status Notice': "🍗 New Afro's Hillcrest Functions & Catering Inquiry",
-          'Customer Name': formData.name,
-          'Phone / WhatsApp': formData.phone || 'Not provided',
-          'Customer Email': formData.email || 'Not provided',
-          'Event Date': formData.date || 'TBD',
-          'Estimated Guests': formData.guestCount || 'Not specified',
-          'Event Type': formData.eventType,
-          'Special Requests / Notes': formData.notes || 'None',
-          _subject: `🍗 [AFRO'S FUNCTIONS] Catering Booking: ${formData.name} (${formData.eventType}${formData.date ? ` on ${formData.date}` : ''})`,
-          _template: 'table',
-          _captcha: 'false',
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          date: formData.date,
+          eventType: formData.eventType,
+          guestCount: formData.guestCount.trim(),
+          notes: formData.notes.trim(),
+          website,
         }),
-      }).catch((err) => console.warn('Functions FormSubmit notice:', err));
-    } catch {}
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || 'Could not send enquiry right now.');
+      }
+
+      setSubmitted(true);
+    } catch (err: any) {
+      setErrorNote(err?.message || 'Could not send enquiry right now. Please try again or WhatsApp us.');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const handleWhatsAppChat = () => {
@@ -523,13 +536,33 @@ export const FunctionsView: React.FC<FunctionsViewProps> = () => {
                   />
                 </div>
 
+                {/* Hidden Honeypot */}
+                <div className="absolute -left-[10000px] overflow-hidden" aria-hidden="true">
+                  <label htmlFor="fn-website">Website</label>
+                  <input
+                    id="fn-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
+
+                {errorNote && (
+                  <div className="sm:col-span-2 text-[13px] font-bold text-red-700" role="status">
+                    {errorNote}
+                  </div>
+                )}
+
                 <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-[16px] pt-[8px]">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-[10px] h-[52px] px-[32px] rounded-[6px] border-2 border-[#FFFF00] bg-[#FFFF00] hover:bg-black hover:border-black text-black hover:text-[#FFFF00] text-[14px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 cursor-pointer"
+                    disabled={isSending}
+                    className="inline-flex items-center justify-center gap-[10px] h-[52px] px-[32px] rounded-[6px] border-2 border-[#FFFF00] bg-[#FFFF00] hover:bg-black hover:border-black text-black hover:text-[#FFFF00] text-[14px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 cursor-pointer disabled:opacity-60 disabled:pointer-events-none"
                   >
                     <ArrowRight className="w-[18px] h-[18px] stroke-[2.2]" />
-                    <span>SEND ENQUIRY</span>
+                    <span>{isSending ? 'SENDING...' : 'SEND ENQUIRY'}</span>
                   </button>
 
                   <button
