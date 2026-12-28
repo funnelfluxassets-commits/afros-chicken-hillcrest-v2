@@ -56,10 +56,10 @@ export const FoodCard: React.FC<FoodCardProps> = ({ item, onSelect, isOutOfStock
         </span>
       </h3>
 
-      {/* Centered Regular-Weight Description (Exact .prod__desc — only rendered when present) */}
-      {item.description && (
+      {/* Centered Regular-Weight Short Caption (Exact .prod__desc — full Hillcrest details live inside SEE DETAILS drawer) */}
+      {item.subtitle && (
         <p className="text-[13px] sm:text-[14px] xl:text-[15px] font-normal text-[#4D4D4D] leading-[1.35] max-w-[30ch] transition-transform duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[6px]">
-          {item.description}
+          {item.subtitle}
         </p>
       )}
 
