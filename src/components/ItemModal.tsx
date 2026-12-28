@@ -1,12 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { MenuItem, FlavourId, PreparationStyle } from '../types';
-import { FLAVOURS, SIDES_LIST, MENU_ITEMS } from '../data/menuData';
+import { CATEGORIES, FLAVOURS, SIDES_LIST, MENU_ITEMS } from '../data/menuData';
 import { useCart } from '../context/CartContext';
 import { isItemOutOfStock } from '../services/stockService';
-import { X, Plus, Minus, Flame, Check, Sparkles, ChevronDown } from 'lucide-react';
+import { X, Plus, Minus, Flame, Check, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface ItemModalProps {
   item: MenuItem | null;
+  onSelectItem?: (item: MenuItem) => void;
   onClose: () => void;
 }
 
@@ -55,20 +56,40 @@ const DRINK_GROUPS = [
   },
 ];
 
-export const ItemModal: React.FC<ItemModalProps> = ({ item, onClose }) => {
+export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClose }) => {
   const { addItem } = useCart();
+  const scrollBodyRef = useRef<HTMLDivElement>(null);
+
+  // Ordered menu list matching the exact visual category order on the /menu page
+  const orderedMenuItems = useMemo(
+    () => CATEGORIES.flatMap((cat) => MENU_ITEMS.filter((m) => m.categoryId === cat.id)),
+    []
+  );
 
   if (!item) return null;
+
+  const currentIndex = orderedMenuItems.findIndex((m) => m.id === item.id);
+  const prevItem =
+    currentIndex > 0
+      ? orderedMenuItems[currentIndex - 1]
+      : orderedMenuItems.length > 1
+      ? orderedMenuItems[orderedMenuItems.length - 1]
+      : null;
+  const nextItem =
+    currentIndex >= 0 && currentIndex < orderedMenuItems.length - 1
+      ? orderedMenuItems[currentIndex + 1]
+      : orderedMenuItems.length > 1
+      ? orderedMenuItems[0]
+      : null;
+
+  const currentCategoryName =
+    CATEGORIES.find((c) => c.id === item.categoryId)?.name || item.categoryId.toUpperCase();
 
   const [quantity, setQuantity] = useState(1);
   const hasPrepChoice = Boolean(
     item.hasPreparationChoice || ['strips', 'burgers', 'wraps'].includes(item.categoryId)
   );
   const [selectedPrep, setSelectedPrep] = useState<PreparationStyle>('GRILLED');
-
-  useEffect(() => {
-    setSelectedPrep('GRILLED');
-  }, [item?.id]);
 
   const [selectedFlavour, setSelectedFlavour] = useState<FlavourId>(
     item.hasFlavourChoice ? 'lemony' : 'lemony'
@@ -83,6 +104,40 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onClose }) => {
   const [selectedExtras, setSelectedExtras] = useState<{ name: string; price: number }[]>([]);
   const [extraSauceFlavour, setExtraSauceFlavour] = useState<string>('Lemony');
   const [notes, setNotes] = useState('');
+
+  // Reset selections & scroll drawer to top whenever user flips to another item
+  useEffect(() => {
+    setQuantity(1);
+    setSelectedPrep('GRILLED');
+    setSelectedFlavour('lemony');
+    const sides = item.sideOptions || (item.includesSide ? SIDES_LIST : []);
+    setSelectedSide(sides.length > 0 ? sides[0] : '');
+    setSelectedExtras([]);
+    setIsDrinksExpanded(false);
+    setNotes('');
+    if (scrollBodyRef.current) {
+      scrollBodyRef.current.scrollTop = 0;
+    }
+  }, [item.id]);
+
+  // Keyboard navigation: Left / Right arrows to flip items, Escape to close
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'Escape') {
+        onClose();
+      } else if (e.key === 'ArrowLeft' && prevItem && onSelectItem) {
+        e.preventDefault();
+        onSelectItem(prevItem);
+      } else if (e.key === 'ArrowRight' && nextItem && onSelectItem) {
+        e.preventDefault();
+        onSelectItem(nextItem);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [prevItem, nextItem, onSelectItem, onClose]);
 
   const isExtraSauceSelected = selectedExtras.some((e) => e.name.startsWith('Extra Sauce'));
 
@@ -142,46 +197,92 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onClose }) => {
         className="relative w-full sm:max-w-lg max-h-[94vh] sm:max-h-full sm:h-full rounded-t-2xl sm:rounded-none bg-white border-t-2 sm:border-t-0 sm:border-l-2 border-black flex flex-col overflow-hidden text-black"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Signature Yellow Top Drawer Bar (matching afroschicken.co.za item drawer) */}
-        <div className="shrink-0 bg-[#FFFF00] text-black border-b-2 border-black px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
-          <div className="text-xs font-black-grotesque uppercase tracking-[0.14em] truncate">
+        {/* Signature Yellow Top Drawer Bar with Previous (<), Next (>) & Close (×) buttons (Exact afroschicken.co.za drawer) */}
+        <div className="shrink-0 bg-[#FFFF00] text-black border-b-2 border-black px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+          <div className="text-[11px] sm:text-[12px] font-black-grotesque uppercase tracking-[0.14em] truncate">
             MENU &rarr; {item.name}
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1.5 rounded-[6px] border-2 border-black bg-black text-[#FFFF00] hover:bg-white hover:text-black transition-colors cursor-pointer shrink-0"
-            aria-label="Close"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-[6px] shrink-0">
+            {onSelectItem && prevItem && (
+              <button
+                type="button"
+                onClick={() => onSelectItem(prevItem)}
+                className="w-[36px] h-[36px] rounded-[4px] border-2 border-black bg-black text-white hover:bg-white hover:text-black flex items-center justify-center transition-colors cursor-pointer"
+                aria-label={`Previous item: ${prevItem.name}`}
+                title={`Previous: ${prevItem.name}`}
+              >
+                <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
+              </button>
+            )}
+            {onSelectItem && nextItem && (
+              <button
+                type="button"
+                onClick={() => onSelectItem(nextItem)}
+                className="w-[36px] h-[36px] rounded-[4px] border-2 border-black bg-black text-white hover:bg-white hover:text-black flex items-center justify-center transition-colors cursor-pointer"
+                aria-label={`Next item: ${nextItem.name}`}
+                title={`Next: ${nextItem.name}`}
+              >
+                <ChevronRight className="w-4 h-4 stroke-[2.5]" />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-[36px] h-[36px] rounded-[4px] border-2 border-black bg-black text-white hover:bg-white hover:text-black flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Close"
+              title="Close"
+            >
+              <X className="w-4 h-4 stroke-[2.5]" />
+            </button>
+          </div>
         </div>
 
-        {/* Product Image Container */}
-        <div className="relative aspect-[16/10] sm:aspect-[4/3] max-h-56 sm:max-h-64 w-full shrink-0 bg-[#E3E3E3] border-b-2 border-black/15 overflow-hidden">
-          {item.image ? (
-            <img src={item.image} alt={item.name} className="w-full h-full object-cover object-center" />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center bg-[#E3E3E3] text-4xl">
-              🔥
-            </div>
-          )}
+        {/* Scrollable Drawer Body (Studio Image + Title/Zigzag/Price + Customization Options) */}
+        <div ref={scrollBodyRef} className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+          {/* Padded Studio Product Photo matching afroschicken.co.za drawer */}
+          <div className="relative aspect-[4/3] w-full rounded-[6px] bg-[#E3E3E3] overflow-hidden">
+            {item.image ? (
+              <img src={item.image} alt={item.name} className="w-full h-full object-cover object-center" />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-[#E3E3E3] text-4xl">
+                🔥
+              </div>
+            )}
+          </div>
 
-          {item.badge && (
-            <div className="absolute bottom-3 left-4 px-3 py-1 rounded-[4px] bg-[#FFFF00] text-black border-2 border-black text-[11px] font-black-grotesque uppercase tracking-wider">
-              {item.badge}
-            </div>
-          )}
-        </div>
-
-        {/* Scrollable Customization Options */}
-        <div className="p-5 sm:p-6 overflow-y-auto space-y-6">
+          {/* Category Eyebrow, Title, Official Zigzag & Price */}
           <div>
-            <div className="flex items-baseline justify-between gap-2">
-              <h2 className="text-xl sm:text-2xl font-black text-black uppercase">{item.name}</h2>
-              <span className="text-xl font-black text-black">R{item.price.toFixed(2)}</span>
+            <div className="text-[11px] font-normal uppercase tracking-[0.25em] text-[#4D4D4D] mb-1.5">
+              {currentCategoryName}
             </div>
-            <p className="text-[13px] sm:text-[15px] text-zinc-600 mt-1 leading-relaxed font-medium">{item.description}</p>
+            <h2 className="font-black-grotesque text-[26px] sm:text-[32px] font-black text-black uppercase leading-[0.98] tracking-[0.01em]">
+              {item.name}
+            </h2>
+            <svg
+              width="58"
+              height="12"
+              viewBox="0 0 78 16"
+              fill="none"
+              aria-hidden="true"
+              className="mt-3 mb-3.5 block"
+            >
+              <path
+                d="M2 13L11 4L20 13L29 4L38 13L47 4L56 13L65 4L74 13"
+                stroke="#000000"
+                strokeWidth="4.5"
+                strokeLinecap="butt"
+              />
+            </svg>
+            {item.description && (
+              <p className="text-[14px] sm:text-[15px] text-[#4D4D4D] leading-[1.45] mb-4">
+                {item.description}
+              </p>
+            )}
+            <div className="pt-3.5 border-t border-black/20">
+              <span className="font-black-grotesque text-[22px] sm:text-[24px] font-black text-black">
+                R{item.price % 1 === 0 ? item.price.toFixed(0) : item.price.toFixed(2)}
+              </span>
+            </div>
           </div>
 
           {/* Preparation Choice: GRILLED or CRISPY PANKO (Matches Choose Your Side) */}

@@ -904,7 +904,11 @@ const MainContent: React.FC = () => {
 
   {/* Modals & Drawers */}
   {selectedItem && (
-    <ItemModal item={selectedItem} onClose={() => setSelectedItem(null)} />
+    <ItemModal
+      item={selectedItem}
+      onSelectItem={(next) => setSelectedItem(next)}
+      onClose={() => setSelectedItem(null)}
+    />
   )}
   
   <CartDrawer onOpenCheckout={() => setIsCheckoutOpen(true)} />
