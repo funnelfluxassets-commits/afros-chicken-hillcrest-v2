@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, Mail, MessageSquare, Check } from 'lucide-react';
+import { ArrowRight, MessageSquare } from 'lucide-react';
 import { PageView } from '../types';
 import { getCdnUrl } from '../utils/cdn';
 
@@ -7,22 +7,89 @@ interface FunctionsViewProps {
   onNavigate: (view: PageView) => void;
 }
 
-export const FunctionsView: React.FC<FunctionsViewProps> = ({ onNavigate }) => {
+const EVENT_TILES = [
+  {
+    num: '01',
+    title: 'BIRTHDAYS',
+    desc: "From your gogo's 80th to the kids' party.",
+  },
+  {
+    num: '02',
+    title: 'WEDDINGS',
+    desc: 'Feed the whole family, aunties included.',
+  },
+  {
+    num: '03',
+    title: 'YEAR-END PARTIES',
+    desc: 'At the office or at home — we set up on site.',
+  },
+  {
+    num: '04',
+    title: 'SPORTS EVENTS',
+    desc: 'Club days, tournaments & weekend fixtures across the Upper Highway.',
+  },
+  {
+    num: '05',
+    title: 'SCHOOL EVENTS',
+    desc: 'Sports days, fundraisers & matric farewells, sorted.',
+  },
+];
+
+const HILLCREST_GALLERY = [
+  {
+    tag: 'ON-SITE SETUP',
+    title: 'LIVE GAZEBO SETUP',
+    desc: 'Fully equipped mobile gazebo catering on-site, serving flame-grilled chicken and fresh tjips hot off the grill.',
+    image: '/assets/afros/functions/F1.webp',
+    alt: "Afro's Hillcrest Mobile Gazebo Event Setup",
+  },
+  {
+    tag: 'COMMUNITY & JOLS',
+    title: 'OUTDOOR GATHERINGS',
+    desc: 'Friends and family sharing good times and authentic Durban flavours that bring everyone together.',
+    image: '/assets/afros/functions/F2.webp',
+    alt: "Afro's Hillcrest Outdoor Gatherings & Celebrations",
+  },
+  {
+    tag: 'HILLCREST CREW',
+    title: 'OUR CATERING CREW',
+    desc: 'Passionate, friendly team members committed to quick turnaround, warm hospitality, and zero compromise on taste.',
+    image: '/assets/afros/functions/F3.webp',
+    alt: "Afro's Hillcrest Dedicated Catering Crew",
+  },
+  {
+    tag: 'GUARANTEED GEES',
+    title: 'HAPPY GUESTS',
+    desc: 'Crowd-pleasing food served hot in convenient meal boxes, keeping your guests fully satisfied and energized.',
+    image: '/assets/afros/functions/F4.webp',
+    alt: 'Happy Guests and Function Gees at Hillcrest',
+  },
+];
+
+export const FunctionsView: React.FC<FunctionsViewProps> = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const [formData, setFormData] = useState({
     name: '',
-    phone: '',
     email: '',
+    phone: '',
     date: '',
-    guestCount: '25 - 50 guests',
-    eventType: 'Birthday Jol',
+    eventType: 'Birthday',
+    guestCount: '',
     notes: '',
   });
 
   const [submitted, setSubmitted] = useState(false);
+
+  const scrollToEnquire = () => {
+    const el = document.getElementById('enquire');
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 100;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,15 +103,15 @@ export const FunctionsView: React.FC<FunctionsViewProps> = ({ onNavigate }) => {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          'Status Notice': '🍗 New Afro’s Hillcrest Functions & Catering Inquiry',
+          'Status Notice': "🍗 New Afro's Hillcrest Functions & Catering Inquiry",
           'Customer Name': formData.name,
-          'Phone / WhatsApp': formData.phone,
+          'Phone / WhatsApp': formData.phone || 'Not provided',
           'Customer Email': formData.email || 'Not provided',
-          'Event Date': formData.date,
-          'Estimated Guests': formData.guestCount,
+          'Event Date': formData.date || 'TBD',
+          'Estimated Guests': formData.guestCount || 'Not specified',
           'Event Type': formData.eventType,
           'Special Requests / Notes': formData.notes || 'None',
-          _subject: `🍗 [AFRO'S FUNCTIONS] Catering Booking: ${formData.name} (${formData.eventType} on ${formData.date})`,
+          _subject: `🍗 [AFRO'S FUNCTIONS] Catering Booking: ${formData.name} (${formData.eventType}${formData.date ? ` on ${formData.date}` : ''})`,
           _template: 'table',
           _captcha: 'false',
         }),
@@ -60,406 +127,436 @@ export const FunctionsView: React.FC<FunctionsViewProps> = ({ onNavigate }) => {
 • Phone: ${formData.phone || 'Not provided'}
 • Event Type: ${formData.eventType}
 • Date: ${formData.date || 'TBD'}
-• Estimated Guests: ${formData.guestCount}
+• Estimated Guests: ${formData.guestCount || 'TBD'}
 • Notes: ${formData.notes || 'None'}`
     );
     window.open(`https://wa.me/27626238449?text=${text}`, '_blank');
   };
 
   return (
-    <div className="min-h-screen bg-white text-zinc-900 selection:bg-[#FFD100] selection:text-black w-full max-w-full overflow-x-hidden pb-20">
-      {/* ── 1. HERO BANNER WITH "FUNCTIONS" ── */}
-      <section className="relative w-full h-[260px] xs:h-[320px] sm:h-[400px] md:h-[460px] lg:h-[520px] overflow-hidden bg-[#1a1a1a] flex items-center justify-center">
-        {/* Flame Grilled Chicken Plate Photo Background */}
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: `url('${getCdnUrl('/assets/afros/functions/functions-hero.webp')}')`,
-          }}
-          aria-hidden="true"
-        />
-
-        {/* Subtle dark gradient overlay for text readability */}
-        <div className="absolute inset-0 bg-black/25 pointer-events-none" aria-hidden="true" />
-
-        {/* Big Bold White Centered "FUNCTIONS" Title */}
-        <div className="relative z-10 text-center px-4 select-none pointer-events-none">
-          <h1 className="text-5xl xs:text-6xl sm:text-7xl md:text-8xl lg:text-[104px] font-black font-black-grotesque uppercase text-white tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)] leading-none">
+    <div className="min-h-screen bg-white text-black selection:bg-[#FFFF00] selection:text-black w-full max-w-full overflow-x-clip">
+      {/* ── 1. YELLOW INTRO BANNER (Exact afroschicken.co.za/functions .intro) ── */}
+      <section className="w-full bg-[#FFFF00] text-black pt-[64px] pb-[32px] px-[20px] md:pt-[88px] md:pb-[40px] md:px-[40px] xl:pt-[104px] xl:pb-[48px] xl:px-[64px]">
+        <div className="w-full flex flex-col lg:flex-row lg:items-end justify-between gap-[32px] xl:gap-[64px]">
+          <h1 className="font-black-grotesque text-[60px] md:text-[88px] xl:text-[120px] uppercase leading-[0.86] tracking-[0.01em] text-black">
+            WE DO
+            <br />
             FUNCTIONS
           </h1>
+
+          <div className="grid gap-[24px] justify-items-start max-w-[420px]">
+            <p className="text-[16px] xl:text-[17px] font-normal uppercase tracking-[0.02em] leading-[1.4] text-black">
+              WE DIG A GOOD JOL. IF YOU&apos;RE PLANNING YOUR GOGO&apos;S BIRTHDAY, A WEDDING OR YOUR END OF YEAR PARTY
+              THEN WE&apos;LL BRING THE GEES!
+            </p>
+
+            <button
+              type="button"
+              onClick={scrollToEnquire}
+              className="inline-flex items-center gap-[10px] h-[52px] px-[32px] rounded-[6px] border-2 border-black bg-black text-white hover:bg-white hover:text-black text-[14px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 cursor-pointer"
+            >
+              <ArrowRight className="w-[18px] h-[18px] stroke-[2.2]" />
+              <span>BOOK A FUNCTION</span>
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* ── 2. "WE DO FUNCTIONS" STORY SECTION (MOVED UP UNDER HERO) ── */}
-      <section className="bg-white py-14 sm:py-20 md:py-24 px-4 sm:px-6">
-        <div className="max-w-4xl lg:max-w-5xl mx-auto text-center space-y-8 sm:space-y-10 text-zinc-900 font-medium-grotesque">
-          {/* Main Headline */}
-          <h2 className="text-4xl sm:text-5xl md:text-[56px] lg:text-[62px] font-bold font-bold-grotesque tracking-tight text-black leading-tight">
-            We do <span className="text-[#00C4D6]">functions</span>
+      {/* ── 2. SPLIT FEATURE BLOCK: GAZEBO SET-UP + WE BRING THE GEES (Exact .block .split) ── */}
+      <section className="bg-white py-[56px] px-[20px] md:py-[72px] md:px-[40px] xl:py-[96px] xl:px-[64px]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[48px] xl:gap-[96px] items-center">
+          <div className="relative aspect-[4/3] rounded-[6px] overflow-hidden bg-[#E3E3E3]">
+            <img
+              src={getCdnUrl('/assets/afros/functions/functions-hero.webp')}
+              onError={(e) => {
+                (e.target as HTMLImageElement).src = '/assets/afros/functions/F1.webp';
+              }}
+              alt="Afro's Hillcrest flame-grilled catering & gazebo set-up"
+              className="w-full h-full object-cover"
+            />
+            <span className="absolute left-0 top-[24px] bg-black text-[#FFFF00] py-[10px] px-[24px] rounded-r-[6px] text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2]">
+              HILLCREST GAZEBO SET-UP
+            </span>
+          </div>
+
+          <div>
+            <div className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2] text-black">
+              BIG OR SMALL, HOME OR OFFICE
+            </div>
+            <svg
+              width="78"
+              height="16"
+              viewBox="0 0 78 16"
+              fill="none"
+              aria-hidden="true"
+              className="my-[24px] block"
+            >
+              <path
+                d="M2 13L11 4L20 13L29 4L38 13L47 4L56 13L65 4L74 13"
+                stroke="#000000"
+                strokeWidth="4.5"
+                strokeLinecap="butt"
+              />
+            </svg>
+            <h2 className="font-black-grotesque text-[34px] md:text-[44px] xl:text-[56px] font-black uppercase leading-[0.9] tracking-[0.02em] text-black">
+              WE BRING
+              <br />
+              THE GEES.
+            </h2>
+            <div className="mt-[32px] space-y-[20px] text-[17px] xl:text-[19px] font-normal leading-[1.55] text-[#4D4D4D]">
+              <p>
+                You have enough to organise. Leave the food to us. Our Hillcrest gazebo set-up is perfect for big &amp;
+                small events or functions at your home, school, or office.
+              </p>
+              <p>
+                Served fresh off the grill by our dedicated <strong className="text-black font-bold">Hillcrest crew</strong>{' '}
+                across <strong className="text-black font-bold">Hillcrest, Kloof, Waterfall, Gillitts &amp; the Upper Highway</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 3. LIGHT GREY PANEL: ANY EXCUSE FOR A JOL (5 Official Hover-Yellow Tiles) ── */}
+      <section className="bg-[#F3F4F4] py-[56px] px-[20px] md:py-[72px] md:px-[40px] xl:py-[96px] xl:px-[64px]">
+        <header className="grid justify-items-center text-center mb-[40px] md:mb-[48px] xl:mb-[64px]">
+          <div className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2] text-black mb-[16px]">
+            WE BRING THE GEES
+          </div>
+          <h2 className="font-black-grotesque text-[44px] md:text-[64px] xl:text-[88px] font-black uppercase leading-[0.9] tracking-[0.02em] text-black">
+            ANY EXCUSE
+            <br />
+            FOR A JOL
           </h2>
+          <svg
+            width="78"
+            height="16"
+            viewBox="0 0 78 16"
+            fill="none"
+            aria-hidden="true"
+            className="mt-[24px] block"
+          >
+            <path
+              d="M2 13L11 4L20 13L29 4L38 13L47 4L56 13L65 4L74 13"
+              stroke="#000000"
+              strokeWidth="4.5"
+              strokeLinecap="butt"
+            />
+          </svg>
+        </header>
 
-          {/* Paragraph 1 */}
-          <p className="text-lg sm:text-xl md:text-[22px] lg:text-[24px] leading-relaxed text-zinc-900">
-            We dig a good jol. If you’re planning your gogo’s birthday, a wedding or your end of year party then we’ll
-            bring the gees!
-          </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-[24px]">
+          {EVENT_TILES.map((tile, idx) => (
+            <article
+              key={tile.num}
+              className={`border-2 border-black rounded-[6px] p-[24px] xl:p-[32px] bg-white hover:bg-[#FFFF00] hover:-translate-y-[6px] transition-all duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] grid content-start gap-[16px] ${
+                idx === EVENT_TILES.length - 1 ? 'sm:col-span-2 xl:col-span-1' : ''
+              }`}
+            >
+              <span className="font-black-grotesque text-[48px] xl:text-[56px] font-black leading-none text-black">
+                {tile.num}
+              </span>
+              <h3 className="font-black-grotesque text-[22px] xl:text-[24px] font-black uppercase leading-[1.05] tracking-[0.04em] text-black">
+                {tile.title}
+              </h3>
+              <p className="text-[16px] font-normal leading-[1.5] text-[#4D4D4D]">{tile.desc}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
-          {/* Paragraph 2 */}
-          <p className="text-lg sm:text-xl md:text-[22px] lg:text-[24px] leading-relaxed text-zinc-900">
-            Our gazebo set up is perfect for big &amp; small events or functions at your home or office.
-          </p>
+      {/* ── 4. HILLCREST REAL EVENTS PHOTO SHOWCASE (F1–F5 in Official Afro's Card System) ── */}
+      <section className="bg-white py-[56px] px-[20px] md:py-[72px] md:px-[40px] xl:py-[96px] xl:px-[64px] border-b border-black/10">
+        <header className="grid justify-items-center text-center mb-[40px] md:mb-[56px]">
+          <div className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2] text-black mb-[16px]">
+            REAL EVENTS &bull; REAL GEES
+          </div>
+          <h2 className="font-black-grotesque text-[36px] md:text-[52px] xl:text-[64px] font-black uppercase leading-[0.92] tracking-[0.02em] text-black">
+            AFRO&apos;S HILLCREST
+            <br />
+            IN ACTION.
+          </h2>
+          <svg
+            width="78"
+            height="16"
+            viewBox="0 0 78 16"
+            fill="none"
+            aria-hidden="true"
+            className="mt-[24px] block"
+          >
+            <path
+              d="M2 13L11 4L20 13L29 4L38 13L47 4L56 13L65 4L74 13"
+              stroke="#000000"
+              strokeWidth="4.5"
+              strokeLinecap="butt"
+            />
+          </svg>
+        </header>
 
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[24px] xl:gap-[32px]">
+          {HILLCREST_GALLERY.map((card) => (
+            <article
+              key={card.title}
+              className="group rounded-[6px] overflow-hidden border-2 border-black bg-white flex flex-col"
+            >
+              <div className="relative aspect-[16/10] bg-[#E3E3E3] overflow-hidden">
+                <img
+                  src={getCdnUrl(card.image)}
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = card.image;
+                  }}
+                  alt={card.alt}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+                />
+                <span className="absolute left-0 top-[20px] bg-black text-[#FFFF00] py-[8px] px-[20px] rounded-r-[6px] text-[11px] font-normal uppercase tracking-[0.25em] leading-[1.2]">
+                  {card.tag}
+                </span>
+              </div>
+              <div className="p-[24px] xl:p-[32px] space-y-[10px]">
+                <h3 className="font-black-grotesque text-[24px] xl:text-[28px] font-black uppercase leading-[1.05] tracking-[0.02em] text-black">
+                  {card.title}
+                </h3>
+                <p className="text-[15px] xl:text-[16px] font-normal leading-[1.5] text-[#4D4D4D]">{card.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
 
-          {/* Direct Contact Callout */}
-          <div className="pt-2 text-lg sm:text-xl md:text-[22px] lg:text-[24px] leading-relaxed text-zinc-900 space-y-1 sm:space-y-1.5">
-            <p>
-              For your next function chat to us:{' '}
+        {/* Hillcrest F5 Poster Feature */}
+        <div className="mt-[32px] xl:mt-[48px] max-w-3xl mx-auto rounded-[6px] overflow-hidden border-2 border-black bg-[#F3F4F4]">
+          <img
+            src={getCdnUrl('/assets/afros/functions/F5.webp')}
+            onError={(e) => {
+              (e.target as HTMLImageElement).src = '/assets/afros/functions/F5.webp';
+            }}
+            alt="We Do Functions at Afro's Hillcrest"
+            loading="lazy"
+            className="w-full h-auto object-contain block mx-auto"
+          />
+        </div>
+      </section>
+
+      {/* ── 5. CHAT TO US / ENQUIRY FORM (Exact afroschicken.co.za/functions #enquire) ── */}
+      <section id="enquire" className="bg-white py-[56px] px-[20px] md:py-[72px] md:px-[40px] xl:py-[96px] xl:px-[64px]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[48px] xl:gap-[96px] items-start">
+          {/* Left: Heading + Hillcrest Direct Contact Cards (.mail) */}
+          <div>
+            <div className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2] text-black">
+              WANT US AT YOUR NEXT FUNCTION?
+            </div>
+            <svg
+              width="78"
+              height="16"
+              viewBox="0 0 78 16"
+              fill="none"
+              aria-hidden="true"
+              className="my-[24px] block"
+            >
+              <path
+                d="M2 13L11 4L20 13L29 4L38 13L47 4L56 13L65 4L74 13"
+                stroke="#000000"
+                strokeWidth="4.5"
+                strokeLinecap="butt"
+              />
+            </svg>
+            <h2 className="font-black-grotesque text-[34px] md:text-[44px] xl:text-[56px] font-black uppercase leading-[0.9] tracking-[0.02em] text-black">
+              CHAT TO US.
+            </h2>
+
+            <p className="mt-[20px] text-[16px] xl:text-[17px] text-[#4D4D4D] leading-[1.55] max-w-md">
+              Tell us about your event and Nonto and the Hillcrest team will tailor the perfect package for your guests.
+            </p>
+
+            <div className="mt-[32px] grid gap-[16px] max-w-lg">
               <a
                 href="mailto:nonto@afroschicken-hillcrest.co.za"
-                className="text-[#E53E3E] hover:underline font-bold inline-block break-all sm:break-normal"
+                className="grid gap-[8px] p-[24px] xl:p-[32px] border-2 border-black rounded-[6px] bg-white hover:bg-[#FFFF00] transition-colors duration-300"
               >
-                nonto@afroschicken-hillcrest.co.za
+                <span className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] text-black">
+                  HILLCREST FUNCTIONS
+                </span>
+                <strong className="font-black-grotesque text-[18px] xl:text-[22px] font-black tracking-[0.02em] text-black break-all">
+                  nonto@afroschicken-hillcrest.co.za
+                </strong>
               </a>
-            </p>
-            <p>
-              or{' '}
+
               <a
                 href="https://wa.me/27626238449"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#00C4D6] hover:underline font-bold whitespace-nowrap inline-block"
+                className="grid gap-[8px] p-[24px] xl:p-[32px] border-2 border-black rounded-[6px] bg-white hover:bg-[#FFFF00] transition-colors duration-300"
               >
-                062 623 8449
+                <span className="text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] text-black">
+                  WHATSAPP / PHONE
+                </span>
+                <strong className="font-black-grotesque text-[18px] xl:text-[22px] font-black tracking-[0.02em] text-black">
+                  062 623 8449
+                </strong>
               </a>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 3. 4 EVENT IMAGE CARDS (BLOCK OF 4: 2 PER LINE ON PC, LARGER TEXT ON MOBILE) ── */}
-      <section className="bg-zinc-50 py-16 sm:py-24 border-y border-zinc-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12 sm:mb-16">
-            <span className="text-xs sm:text-sm font-black uppercase tracking-widest text-[#b89500] block mb-2">
-              REAL EVENTS • REAL GEES
-            </span>
-            <h3 className="text-3xl sm:text-4xl md:text-[46px] font-bold font-bold-grotesque tracking-tight text-black">
-              Bringing The Flavour To <span className="text-[#00C4D6]">Every Occasion</span>
-            </h3>
-            <p className="text-zinc-600 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mt-3 font-medium">
-              From backyard birthday jols to corporate gatherings and stadium festivals — our team is ready to serve.
-            </p>
-          </div>
-
-          {/* Block of 4: 2 per line on PC / tablet, 1 per line on mobile */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-            {/* F1 */}
-            <div className="bg-white rounded-3xl overflow-hidden border border-zinc-200 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-              <div>
-                <div className="aspect-[16/10] overflow-hidden bg-zinc-100">
-                  <img
-                    src={getCdnUrl('/assets/afros/functions/F1.webp')}
-                    onError={(e) => { (e.target as HTMLImageElement).src = '/assets/afros/functions/F1.webp'; }}
-                    alt="Afro's Mobile Gazebo Event Setup"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="p-6 sm:p-8">
-                  <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#b89500] block mb-2">
-                    ON-SITE SETUP
-                  </span>
-                  <h4 className="font-bold font-bold-grotesque text-2xl sm:text-3xl text-black uppercase leading-snug">
-                    Live Gazebo Setup
-                  </h4>
-                  <p className="text-base sm:text-lg text-zinc-700 mt-3 leading-relaxed font-medium">
-                    Fully equipped mobile gazebo catering on-site, serving flame-grilled chicken and fresh tjips hot off the grill.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* F2 */}
-            <div className="bg-white rounded-3xl overflow-hidden border border-zinc-200 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-              <div>
-                <div className="aspect-[16/10] overflow-hidden bg-zinc-100">
-                  <img
-                    src={getCdnUrl('/assets/afros/functions/F2.webp')}
-                    onError={(e) => { (e.target as HTMLImageElement).src = '/assets/afros/functions/F2.webp'; }}
-                    alt="Outdoor Gatherings & Celebrations"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="p-6 sm:p-8">
-                  <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#b89500] block mb-2">
-                    COMMUNITY &amp; JOLS
-                  </span>
-                  <h4 className="font-bold font-bold-grotesque text-2xl sm:text-3xl text-black uppercase leading-snug">
-                    Outdoor Gatherings
-                  </h4>
-                  <p className="text-base sm:text-lg text-zinc-700 mt-3 leading-relaxed font-medium">
-                    Friends and family sharing good times and authentic Durban flavours that bring everyone together.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* F3 */}
-            <div className="bg-white rounded-3xl overflow-hidden border border-zinc-200 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-              <div>
-                <div className="aspect-[16/10] overflow-hidden bg-zinc-100">
-                  <img
-                    src={getCdnUrl('/assets/afros/functions/F3.webp')}
-                    onError={(e) => { (e.target as HTMLImageElement).src = '/assets/afros/functions/F3.webp'; }}
-                    alt="Afro's Hillcrest Dedicated Catering Crew"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="p-6 sm:p-8">
-                  <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#b89500] block mb-2">
-                    HILLCREST CREW
-                  </span>
-                  <h4 className="font-bold font-bold-grotesque text-2xl sm:text-3xl text-black uppercase leading-snug">
-                    Our Catering Crew
-                  </h4>
-                  <p className="text-base sm:text-lg text-zinc-700 mt-3 leading-relaxed font-medium">
-                    Passionate, friendly team members committed to quick turnaround, warm hospitality, and zero compromise on taste.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* F4 */}
-            <div className="bg-white rounded-3xl overflow-hidden border border-zinc-200 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
-              <div>
-                <div className="aspect-[16/10] overflow-hidden bg-zinc-100">
-                  <img
-                    src={getCdnUrl('/assets/afros/functions/F4.webp')}
-                    onError={(e) => { (e.target as HTMLImageElement).src = '/assets/afros/functions/F4.webp'; }}
-                    alt="Happy Guests and Function Gees"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="p-6 sm:p-8">
-                  <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#b89500] block mb-2">
-                    GUARANTEED GEES
-                  </span>
-                  <h4 className="font-bold font-bold-grotesque text-2xl sm:text-3xl text-black uppercase leading-snug">
-                    Happy Guests
-                  </h4>
-                  <p className="text-base sm:text-lg text-zinc-700 mt-3 leading-relaxed font-medium">
-                    Crowd-pleasing food served hot in convenient meal boxes, keeping your guests fully satisfied and energized.
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* ── 4. F5 IMAGE DIRECTLY ABOVE CONTACT FORM (NO BUTTONS) ── */}
-      <section className="bg-white pt-14 sm:pt-20 pb-4 px-4 sm:px-6">
-        <div className="max-w-2xl sm:max-w-3xl mx-auto">
-          <div className="overflow-hidden rounded-3xl border-2 border-black/10 shadow-2xl bg-zinc-50 transition-all hover:shadow-3xl">
-            <img
-              src={getCdnUrl('/assets/afros/functions/F5.webp')}
-              onError={(e) => { (e.target as HTMLImageElement).src = '/assets/afros/functions/F5.webp'; }}
-              alt="We Do Function at Afro's Hillcrest"
-              className="w-full h-auto object-contain block mx-auto"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── 5. EVENT INQUIRY & BOOKING FORM ── */}
-      <section id="inquiry-form" className="py-12 sm:py-16 max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="rounded-3xl bg-white border-2 border-black p-8 sm:p-12 shadow-2xl relative overflow-hidden">
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FFD100] text-black mb-3">
-              <Calendar className="w-6 h-6 stroke-[2.5]" />
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-black">
-              Book Your Function With Afro’s Hillcrest
-            </h2>
-            <p className="text-sm sm:text-base text-zinc-600 mt-2 font-medium">
-              Tell us about your event and Nonto and the Hillcrest team will tailor the perfect package for your guests.
-            </p>
-          </div>
-
-          {submitted ? (
-            <div className="p-8 rounded-2xl bg-[#FFFDF0] border-2 border-black text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-[#FFD100] text-black mx-auto flex items-center justify-center font-bold">
-                <Check className="w-6 h-6 stroke-[3]" />
+          {/* Right: Exact Official 2-Column Form */}
+          <div>
+            {submitted ? (
+              <div className="space-y-[20px]">
+                <div className="bg-black text-[#FFFF00] py-[28px] px-[32px] rounded-[6px] text-[15px] font-bold uppercase tracking-[0.1em]">
+                  LEKKER — WE&apos;VE GOT IT. WE&apos;LL BE IN TOUCH SOON.
+                </div>
+                <p className="text-[16px] text-[#4D4D4D] leading-[1.5]">
+                  Thanks <strong className="text-black">{formData.name || 'there'}</strong>! Your function enquiry for{' '}
+                  <strong className="text-black">{formData.eventType}</strong>
+                  {formData.date ? ` on ${formData.date}` : ''} has been sent to Nonto &amp; the Hillcrest team.
+                </p>
+                <div className="flex flex-wrap gap-[12px]">
+                  <button
+                    type="button"
+                    onClick={handleWhatsAppChat}
+                    className="inline-flex items-center gap-[10px] h-[52px] px-[28px] rounded-[6px] border-2 border-black bg-[#FFFF00] hover:bg-black text-black hover:text-[#FFFF00] text-[14px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                  >
+                    <MessageSquare className="w-[18px] h-[18px]" />
+                    <span>SEND VIA WHATSAPP</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="inline-flex items-center h-[52px] px-[24px] rounded-[6px] border-2 border-black bg-white hover:bg-[#F3F4F4] text-black text-[14px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                  >
+                    NEW ENQUIRY
+                  </button>
+                </div>
               </div>
-              <h3 className="text-2xl font-black uppercase text-black">Thanks {formData.name || 'there'}!</h3>
-              <p className="text-zinc-700 text-sm max-w-md mx-auto font-medium">
-                We have received your function request for {formData.eventType} on {formData.date || 'your upcoming date'}.
-                Our team will be in touch shortly on {formData.phone || 'your phone'}!
-              </p>
-              <div className="pt-4 flex flex-wrap justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleWhatsAppChat}
-                  className="px-6 py-2.5 bg-[#FFD100] hover:bg-[#ffe14d] text-black font-black uppercase rounded-xl transition-all cursor-pointer flex flex-col items-center justify-center leading-tight shadow-xs"
-                >
-                  <span className="text-xs sm:text-sm">Send Details Via WhatsApp</span>
-                  <span className="text-[11px] sm:text-xs font-bold whitespace-nowrap">(062 623 8449)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="px-5 py-3 bg-zinc-100 text-black font-bold text-sm rounded-xl border border-zinc-300 hover:bg-zinc-200 transition-all cursor-pointer"
-                >
-                  Submit Another Inquiry
-                </button>
-              </div>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label className="block text-xs font-black uppercase tracking-wider text-black mb-2">
-                    Your Full Name *
+            ) : (
+              <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-x-[24px] gap-y-[20px]">
+                <div className="grid gap-[8px]">
+                  <label htmlFor="fn-name" className="text-[12px] font-bold uppercase tracking-[0.2em] text-black">
+                    YOUR NAME
                   </label>
                   <input
+                    id="fn-name"
                     type="text"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Sipho Ndlovu"
-                    className="w-full px-4 py-3 bg-zinc-50 border border-zinc-300 rounded-xl text-black placeholder-zinc-400 focus:outline-none focus:border-black transition-colors text-sm font-medium"
+                    className="w-full h-[56px] px-[16px] bg-white text-black border-2 border-black rounded-[6px] text-[16px] xl:text-[17px] font-normal focus:outline-none focus:ring-2 focus:ring-black/30"
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-black uppercase tracking-wider text-black mb-2">
-                    Contact Phone / WhatsApp *
+                <div className="grid gap-[8px]">
+                  <label htmlFor="fn-email" className="text-[12px] font-bold uppercase tracking-[0.2em] text-black">
+                    EMAIL
                   </label>
                   <input
+                    id="fn-email"
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="w-full h-[56px] px-[16px] bg-white text-black border-2 border-black rounded-[6px] text-[16px] xl:text-[17px] font-normal focus:outline-none focus:ring-2 focus:ring-black/30"
+                  />
+                </div>
+
+                <div className="grid gap-[8px]">
+                  <label htmlFor="fn-phone" className="text-[12px] font-bold uppercase tracking-[0.2em] text-black">
+                    PHONE
+                  </label>
+                  <input
+                    id="fn-phone"
                     type="tel"
                     required
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="e.g. 062 623 8449"
-                    className="w-full px-4 py-3 bg-zinc-50 border border-zinc-300 rounded-xl text-black placeholder-zinc-400 focus:outline-none focus:border-black transition-colors text-sm font-medium"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                <div>
-                  <label className="block text-xs font-black uppercase tracking-wider text-black mb-2">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="sipho@example.com"
-                    className="w-full px-4 py-3 bg-zinc-50 border border-zinc-300 rounded-xl text-black placeholder-zinc-400 focus:outline-none focus:border-black transition-colors text-sm font-medium"
+                    className="w-full h-[56px] px-[16px] bg-white text-black border-2 border-black rounded-[6px] text-[16px] xl:text-[17px] font-normal focus:outline-none focus:ring-2 focus:ring-black/30"
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-black uppercase tracking-wider text-black mb-2">
-                    Event Date *
+                <div className="grid gap-[8px]">
+                  <label htmlFor="fn-date" className="text-[12px] font-bold uppercase tracking-[0.2em] text-black">
+                    EVENT DATE
                   </label>
                   <input
+                    id="fn-date"
                     type="date"
                     required
                     value={formData.date}
                     onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                    className="w-full px-4 py-3 bg-zinc-50 border border-zinc-300 rounded-xl text-black focus:outline-none focus:border-black transition-colors text-sm font-medium"
+                    className="w-full h-[56px] px-[16px] bg-white text-black border-2 border-black rounded-[6px] text-[16px] xl:text-[17px] font-normal focus:outline-none focus:ring-2 focus:ring-black/30"
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-black uppercase tracking-wider text-black mb-2">
-                    Estimated Guests
+                <div className="grid gap-[8px]">
+                  <label htmlFor="fn-type" className="text-[12px] font-bold uppercase tracking-[0.2em] text-black">
+                    TYPE OF FUNCTION
                   </label>
                   <select
-                    value={formData.guestCount}
-                    onChange={(e) => setFormData({ ...formData, guestCount: e.target.value })}
-                    className="w-full px-4 py-3 bg-zinc-50 border border-zinc-300 rounded-xl text-black focus:outline-none focus:border-black transition-colors text-sm font-medium"
+                    id="fn-type"
+                    value={formData.eventType}
+                    onChange={(e) => setFormData({ ...formData, eventType: e.target.value })}
+                    className="w-full h-[56px] px-[16px] pr-[44px] bg-white text-black border-2 border-black rounded-[6px] text-[16px] xl:text-[17px] font-normal appearance-none focus:outline-none focus:ring-2 focus:ring-black/30"
+                    style={{
+                      backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`,
+                      backgroundRepeat: 'no-repeat',
+                      backgroundPosition: 'right 16px center',
+                      backgroundSize: '20px',
+                    }}
                   >
-                    <option value="10 - 25 guests">10 - 25 guests</option>
-                    <option value="25 - 50 guests">25 - 50 guests</option>
-                    <option value="50 - 100 guests">50 - 100 guests</option>
-                    <option value="100+ guests">100+ guests</option>
+                    <option value="Birthday">Birthday</option>
+                    <option value="Wedding">Wedding</option>
+                    <option value="Year-end party">Year-end party</option>
+                    <option value="Corporate">Corporate</option>
+                    <option value="Sports / School Event">Sports / School Event</option>
+                    <option value="Other">Other</option>
                   </select>
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-xs font-black uppercase tracking-wider text-black mb-2">
-                  Event Type
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {[
-                    'Birthday Jol',
-                    'Corporate Function',
-                    'Wedding / Celebration',
-                    'Sports / School Event',
-                    'Year-End Party',
-                    'Other',
-                  ].map((type) => (
-                    <button
-                      type="button"
-                      key={type}
-                      onClick={() => setFormData({ ...formData, eventType: type })}
-                      className={`py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider border text-center transition-all cursor-pointer ${
-                        formData.eventType === type
-                          ? 'bg-[#FFD100] text-black border-black shadow-2xs'
-                          : 'bg-zinc-50 text-zinc-700 border-zinc-200 hover:border-black'
-                      }`}
-                    >
-                      {type}
-                    </button>
-                  ))}
+                <div className="grid gap-[8px]">
+                  <label htmlFor="fn-guests" className="text-[12px] font-bold uppercase tracking-[0.2em] text-black">
+                    NUMBER OF GUESTS
+                  </label>
+                  <input
+                    id="fn-guests"
+                    type="text"
+                    placeholder="e.g. 40"
+                    value={formData.guestCount}
+                    onChange={(e) => setFormData({ ...formData, guestCount: e.target.value })}
+                    className="w-full h-[56px] px-[16px] bg-white text-black border-2 border-black rounded-[6px] text-[16px] xl:text-[17px] font-normal focus:outline-none focus:ring-2 focus:ring-black/30"
+                  />
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-xs font-black uppercase tracking-wider text-black mb-2">
-                  Notes / Special Requests
-                </label>
-                <textarea
-                  rows={3}
-                  value={formData.notes}
-                  onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  placeholder="Tell us about your venue location, preferred menu items, dietary needs, or gazebo setup requirements..."
-                  className="w-full px-4 py-3 bg-zinc-50 border border-zinc-300 rounded-xl text-black placeholder-zinc-400 focus:outline-none focus:border-black transition-colors text-sm font-medium"
-                />
-              </div>
+                <div className="sm:col-span-2 grid gap-[8px]">
+                  <label htmlFor="fn-message" className="text-[12px] font-bold uppercase tracking-[0.2em] text-black">
+                    TELL US ABOUT IT
+                  </label>
+                  <textarea
+                    id="fn-message"
+                    value={formData.notes}
+                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                    className="w-full h-[160px] p-[16px] bg-white text-black border-2 border-black rounded-[6px] text-[16px] xl:text-[17px] font-normal resize-y focus:outline-none focus:ring-2 focus:ring-black/30"
+                  />
+                </div>
 
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-zinc-200">
-                <button
-                  type="submit"
-                  className="w-full sm:w-auto px-8 py-3.5 bg-[#FFD100] hover:bg-[#ffe14d] text-black font-black text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition-all cursor-pointer border border-black/10"
-                >
-                  Submit Inquiry
-                </button>
+                <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-[16px] pt-[8px]">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center justify-center gap-[10px] h-[52px] px-[32px] rounded-[6px] border-2 border-[#FFFF00] bg-[#FFFF00] hover:bg-black hover:border-black text-black hover:text-[#FFFF00] text-[14px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 cursor-pointer"
+                  >
+                    <ArrowRight className="w-[18px] h-[18px] stroke-[2.2]" />
+                    <span>SEND ENQUIRY</span>
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={handleWhatsAppChat}
-                  className="w-full sm:w-auto px-6 py-3 bg-black hover:bg-zinc-800 text-white font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 cursor-pointer rounded-xl shadow-xs"
-                >
-                  <MessageSquare className="w-5 h-5 text-[#FFD100] shrink-0" />
-                  <div className="flex flex-col items-center sm:items-start text-center sm:text-left leading-tight">
-                    <span className="text-xs sm:text-sm font-black">Chat on WhatsApp</span>
-                    <span className="text-[11px] sm:text-xs text-[#FFD100] font-bold tracking-normal whitespace-nowrap">
-                      (062 623 8449)
-                    </span>
-                  </div>
-                </button>
-              </div>
-            </form>
-          )}
+                  <button
+                    type="button"
+                    onClick={handleWhatsAppChat}
+                    className="inline-flex items-center justify-center gap-[10px] h-[52px] px-[24px] rounded-[6px] border-2 border-black bg-black hover:bg-[#FFFF00] text-white hover:text-black text-[13px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 cursor-pointer"
+                  >
+                    <MessageSquare className="w-[18px] h-[18px]" />
+                    <span>WHATSAPP (062 623 8449)</span>
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
         </div>
       </section>
     </div>
