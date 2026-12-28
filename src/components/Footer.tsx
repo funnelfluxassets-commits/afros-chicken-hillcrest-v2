@@ -135,15 +135,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal, onNavigate, onOpenS
               <li className="text-[14px] font-bold uppercase tracking-[0.14em] leading-[2.3]">
                 <button
                   type="button"
-                  onClick={() => handleNav('review')}
-                  className="text-white hover:text-[#FFFF00] transition-colors cursor-pointer uppercase"
-                >
-                  REVIEWS &amp; WIN
-                </button>
-              </li>
-              <li className="text-[14px] font-bold uppercase tracking-[0.14em] leading-[2.3]">
-                <button
-                  type="button"
                   onClick={() => handleNav('track')}
                   className="text-white hover:text-[#FFFF00] transition-colors cursor-pointer uppercase"
                 >
