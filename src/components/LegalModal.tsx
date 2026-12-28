@@ -42,7 +42,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
         {/* Header */}
         <div className="p-3.5 sm:p-5 bg-zinc-950 border-b border-white/10 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="p-2 rounded-xl bg-[#FFD100]/10 text-[#FFD100] border border-[#FFD100]/20 shrink-0">
+            <div className="p-2 rounded-xl bg-[#FFFF00]/10 text-[#FFFF00] border border-[#FFFF00]/20 shrink-0">
               {activeTab === 'privacy' && <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />}
               {activeTab === 'terms' && <Scale className="w-4 h-4 sm:w-5 sm:h-5" />}
               {activeTab === 'paia' && <FileText className="w-4 h-4 sm:w-5 sm:h-5" />}
@@ -79,7 +79,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
               onClick={() => setActiveTab('terms')}
               className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-xs sm:text-sm font-bold border-b-2 transition-all cursor-pointer flex items-center justify-center gap-1.5 text-center ${
                 activeTab === 'terms'
-                  ? 'border-[#FFD100] text-[#FFD100]'
+                  ? 'border-[#FFFF00] text-[#FFFF00]'
                   : 'border-transparent text-zinc-400 hover:text-zinc-200'
               }`}
             >
@@ -92,7 +92,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
               onClick={() => setActiveTab('privacy')}
               className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-xs sm:text-sm font-bold border-b-2 transition-all cursor-pointer flex items-center justify-center gap-1.5 text-center ${
                 activeTab === 'privacy'
-                  ? 'border-[#FFD100] text-[#FFD100]'
+                  ? 'border-[#FFFF00] text-[#FFFF00]'
                   : 'border-transparent text-zinc-400 hover:text-zinc-200'
               }`}
             >
@@ -105,7 +105,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
               onClick={() => setActiveTab('paia')}
               className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-xs sm:text-sm font-bold border-b-2 transition-all cursor-pointer flex items-center justify-center gap-1.5 text-center ${
                 activeTab === 'paia'
-                  ? 'border-[#FFD100] text-[#FFD100]'
+                  ? 'border-[#FFFF00] text-[#FFFF00]'
                   : 'border-transparent text-zinc-400 hover:text-zinc-200'
               }`}
             >
@@ -118,7 +118,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
               onClick={() => setActiveTab('refunds')}
               className={`pb-2.5 sm:pb-3 px-2.5 sm:px-3 text-xs sm:text-sm font-bold border-b-2 transition-all cursor-pointer flex items-center justify-center gap-1.5 text-center ${
                 activeTab === 'refunds'
-                  ? 'border-[#FFD100] text-[#FFD100]'
+                  ? 'border-[#FFFF00] text-[#FFFF00]'
                   : 'border-transparent text-zinc-400 hover:text-zinc-200'
               }`}
             >
@@ -136,8 +136,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
           {/* ─────────────────────────────────────────────────────────────────── */}
           {activeTab === 'privacy' && (
             <div className="space-y-4 sm:space-y-6">
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-zinc-900 border border-[#FFD100]/20 space-y-1.5">
-                <div className="text-xs font-black text-[#FFD100] uppercase tracking-wider flex items-center gap-1.5">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-zinc-900 border border-[#FFFF00]/20 space-y-1.5">
+                <div className="text-xs font-black text-[#FFFF00] uppercase tracking-wider flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>POPIA Compliance Statement</span>
                 </div>
@@ -152,7 +152,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">1.</span> Responsible Party
+                  <span className="text-[#FFFF00]">1.</span> Responsible Party
                 </h3>
                 <p>
                   This Privacy Policy applies to all personal information collected and processed by{' '}
@@ -163,7 +163,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">2.</span> Information We Collect
+                  <span className="text-[#FFFF00]">2.</span> Information We Collect
                 </h3>
                 <p>When you browse our website or place an order for takeaway collection or direct delivery, we may collect:</p>
                 <ul className="list-disc pl-4 sm:pl-5 space-y-1.5 text-zinc-400">
@@ -177,7 +177,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
                     <strong className="text-zinc-200">Order Information:</strong> Items selected (steam-grilled burgers, strips, wings, hand-cut tjips, basting selections), dietary requirements, and order history.
                   </li>
                   <li>
-                    <strong className="text-zinc-200">Payment Information:</strong> Transaction status and reference numbers. Payments are securely processed via certified South African payment providers (Paystack, PayFast, Yoco, Ozow / Instant EFT, and card speedpoints). <em className="text-[#FFD100]">We never store your credit card numbers, CVVs, or banking credentials.</em>
+                    <strong className="text-zinc-200">Payment Information:</strong> Transaction status and reference numbers. Payments are securely processed via certified South African payment providers (Paystack, PayFast, Yoco, Ozow / Instant EFT, and card speedpoints). <em className="text-[#FFFF00]">We never store your credit card numbers, CVVs, or banking credentials.</em>
                   </li>
                   <li>
                     <strong className="text-zinc-200">Feedback &amp; Enquiries:</strong> Your name, email address, visit date, star rating, and message when you submit our &ldquo;Kiff or Kak?&rdquo; feedback form, contact form, or functions enquiry.
@@ -187,7 +187,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">3.</span> Purpose of Processing
+                  <span className="text-[#FFFF00]">3.</span> Purpose of Processing
                 </h3>
                 <p>We process your personal information strictly for legitimate business and hospitality purposes:</p>
                 <ul className="list-disc pl-4 sm:pl-5 space-y-1.5 text-zinc-400">
@@ -200,11 +200,11 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">4.</span> Sharing of Information
+                  <span className="text-[#FFFF00]">4.</span> Sharing of Information
                 </h3>
                 <p>
                   We treat your personal data with absolute confidentiality. We{' '}
-                  <strong className="text-[#FFD100]">never sell, rent, or trade</strong> your personal information to third parties. Information is only shared with:
+                  <strong className="text-[#FFFF00]">never sell, rent, or trade</strong> your personal information to third parties. Information is only shared with:
                 </p>
                 <ul className="list-disc pl-4 sm:pl-5 space-y-1.5 text-zinc-400">
                   <li>
@@ -221,7 +221,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">5.</span> Data Security &amp; Cross-Border Transfers
+                  <span className="text-[#FFFF00]">5.</span> Data Security &amp; Cross-Border Transfers
                 </h3>
                 <p>
                   We implement industry-standard technical and operational safeguards to protect your data against loss, unauthorized access, or misuse. All website transmissions are encrypted end-to-end via Secure Sockets Layer (SSL/HTTPS). Some technical service providers (such as our website host Cloudflare, cloud database Firebase, and transactional email service) may process or store data outside South Africa, subject to the safeguards required by Section 72 of POPIA.
@@ -230,7 +230,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">6.</span> Your Rights Under POPIA
+                  <span className="text-[#FFFF00]">6.</span> Your Rights Under POPIA
                 </h3>
                 <p>As a data subject in South Africa, you have the right to:</p>
                 <ul className="list-disc pl-4 sm:pl-5 space-y-1.5 text-zinc-400">
@@ -243,7 +243,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2.5 p-3.5 sm:p-4 rounded-2xl bg-zinc-900 border border-white/5">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#FFD100] shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#FFFF00] shrink-0" />
                   <span>7. Contact Our Information Officer</span>
                 </h3>
                 <p className="text-xs text-zinc-400">
@@ -252,15 +252,15 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
                 <div className="space-y-1.5 text-xs text-zinc-300 pt-1 font-medium">
                   <div><strong className="text-white">Afro's Chicken Shop (Hillcrest)</strong> — Information Officer</div>
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-[#FFD100] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#FFFF00] shrink-0" />
                     <span>Shop 5, The Junction, 5 Inanda Road, Hillcrest, 3650, KZN</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-[#FFD100] shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-[#FFFF00] shrink-0" />
                     <span>WhatsApp / Tel: 078 905 7975</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Mail className="w-3.5 h-3.5 text-[#FFD100] shrink-0" />
+                    <Mail className="w-3.5 h-3.5 text-[#FFFF00] shrink-0" />
                     <span className="break-all">Email: info@afroschicken-hillcrest.co.za</span>
                   </div>
                 </div>
@@ -273,8 +273,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
           {/* ─────────────────────────────────────────────────────────────────── */}
           {activeTab === 'terms' && (
             <div className="space-y-4 sm:space-y-6">
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-zinc-900 border border-[#FFD100]/20 space-y-1.5">
-                <div className="text-xs font-black text-[#FFD100] uppercase tracking-wider flex items-center gap-1.5">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-zinc-900 border border-[#FFFF00]/20 space-y-1.5">
+                <div className="text-xs font-black text-[#FFFF00] uppercase tracking-wider flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>Consumer Terms &amp; Conditions</span>
                 </div>
@@ -289,7 +289,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">1.</span> Agreement to Terms
+                  <span className="text-[#FFFF00]">1.</span> Agreement to Terms
                 </h3>
                 <p>
                   By accessing our website or placing an order with{' '}
@@ -300,7 +300,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">2.</span> Order Placement &amp; Preparation
+                  <span className="text-[#FFFF00]">2.</span> Order Placement &amp; Preparation
                 </h3>
                 <ul className="list-disc pl-4 sm:pl-5 space-y-1.5 text-zinc-400">
                   <li>
@@ -314,7 +314,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">3.</span> Pricing &amp; Currency
+                  <span className="text-[#FFFF00]">3.</span> Pricing &amp; Currency
                 </h3>
                 <ul className="list-disc pl-4 sm:pl-5 space-y-1.5 text-zinc-400">
                   <li>All prices displayed are in South African Rands (ZAR) and inclusive of Value Added Tax (VAT).</li>
@@ -326,7 +326,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">4.</span> Collection &amp; Delivery Terms
+                  <span className="text-[#FFFF00]">4.</span> Collection &amp; Delivery Terms
                 </h3>
                 <ul className="list-disc pl-4 sm:pl-5 space-y-1.5 text-zinc-400">
                   <li>
@@ -343,7 +343,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">5.</span> Food Quality, Promotions &amp; Allergen Advisory
+                  <span className="text-[#FFFF00]">5.</span> Food Quality, Promotions &amp; Allergen Advisory
                 </h3>
                 <p>
                   We are passionate about fresh, uncomplicated food made well. Our meals feature fresh never-frozen chicken, real potato tjips, and signature sauces.
@@ -356,13 +356,13 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">6.</span> Quality Guarantee &amp; Customer Care
+                  <span className="text-[#FFFF00]">6.</span> Quality Guarantee &amp; Customer Care
                 </h3>
                 <p>
                   In compliance with the Consumer Protection Act (CPA), we stand behind the quality of every meal. If your meal is incorrect or does not meet quality expectations:
                 </p>
                 <ul className="list-disc pl-4 sm:pl-5 space-y-1.5 text-zinc-400">
-                  <li>Contact us via WhatsApp or phone at <strong className="text-[#FFD100]">078 905 7975</strong> within 2 hours of receiving your order.</li>
+                  <li>Contact us via WhatsApp or phone at <strong className="text-[#FFFF00]">078 905 7975</strong> within 2 hours of receiving your order.</li>
                   <li>Provide your order number and a quick description of the issue.</li>
                   <li>Our management team will promptly replace the item or process an appropriate credit/refund.</li>
                 </ul>
@@ -370,7 +370,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">7.</span> Forms, Intellectual Property &amp; Acceptable Use
+                  <span className="text-[#FFFF00]">7.</span> Forms, Intellectual Property &amp; Acceptable Use
                 </h3>
                 <ul className="list-disc pl-4 sm:pl-5 space-y-1.5 text-zinc-400">
                   <li>
@@ -387,7 +387,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">8.</span> Governing Law
+                  <span className="text-[#FFFF00]">8.</span> Governing Law
                 </h3>
                 <p>
                   These Terms of Use are governed by and construed in accordance with the laws of the Republic of South Africa. Any disputes will be subject to the jurisdiction of the South African courts.
@@ -401,8 +401,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
           {/* ─────────────────────────────────────────────────────────────────── */}
           {activeTab === 'paia' && (
             <div className="space-y-4 sm:space-y-6">
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-zinc-900 border border-[#FFD100]/20 space-y-1.5">
-                <div className="text-xs font-black text-[#FFD100] uppercase tracking-wider flex items-center gap-1.5">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-zinc-900 border border-[#FFFF00]/20 space-y-1.5">
+                <div className="text-xs font-black text-[#FFFF00] uppercase tracking-wider flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>PAIA Section 51 Manual</span>
                 </div>
@@ -417,7 +417,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">1.</span> Information Officer &amp; Shop Details
+                  <span className="text-[#FFFF00]">1.</span> Information Officer &amp; Shop Details
                 </h3>
                 <div className="p-3.5 rounded-xl bg-zinc-900 border border-white/5 space-y-1.5 text-xs text-zinc-300">
                   <div><strong className="text-white">Trading As:</strong> Afro&apos;s Chicken Shop (Hillcrest)</div>
@@ -429,18 +429,18 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">2.</span> Information Regulator&apos;s Guide
+                  <span className="text-[#FFFF00]">2.</span> Information Regulator&apos;s Guide
                 </h3>
                 <p>
                   The Information Regulator of South Africa has published a guide in all official languages explaining how to
                   exercise your rights under PAIA and POPIA. It is available at{' '}
-                  <strong className="text-[#FFD100]">inforegulator.org.za</strong> and can be inspected at our shop upon request.
+                  <strong className="text-[#FFFF00]">inforegulator.org.za</strong> and can be inspected at our shop upon request.
                 </p>
               </section>
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">3.</span> Records Available Without Formal Request
+                  <span className="text-[#FFFF00]">3.</span> Records Available Without Formal Request
                 </h3>
                 <p>
                   Information published on this website — including our Hillcrest menu, prices, trading hours, location, Terms of
@@ -450,7 +450,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">4.</span> Records Held Under South African Legislation
+                  <span className="text-[#FFFF00]">4.</span> Records Held Under South African Legislation
                 </h3>
                 <ul className="list-disc pl-4 sm:pl-5 space-y-1 text-zinc-400">
                   <li>Basic Conditions of Employment Act, 1997 &amp; Labour Relations Act, 1995</li>
@@ -464,7 +464,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">5.</span> Categories of Records Held
+                  <span className="text-[#FFFF00]">5.</span> Categories of Records Held
                 </h3>
                 <ul className="list-disc pl-4 sm:pl-5 space-y-1.5 text-zinc-400">
                   <li><strong className="text-zinc-200">Company &amp; Financial Records:</strong> Statutory registers, accounting, tax, VAT, and banking records.</li>
@@ -476,11 +476,11 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">6.</span> How to Request Access &amp; Fees
+                  <span className="text-[#FFFF00]">6.</span> How to Request Access &amp; Fees
                 </h3>
                 <p>
                   To request access to a record, complete prescribed <strong className="text-white">Form 2</strong> of the PAIA
-                  Regulations (available from <strong className="text-[#FFD100]">inforegulator.org.za</strong>) and email it to{' '}
+                  Regulations (available from <strong className="text-[#FFFF00]">inforegulator.org.za</strong>) and email it to{' '}
                   <strong className="text-white">info@afroschicken-hillcrest.co.za</strong>. We will respond within{' '}
                   <strong className="text-white">30 days</strong> of receiving a complete request. No request fee is payable when
                   requesting your own personal information; prescribed access fees may apply to other requests.
@@ -494,8 +494,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
           {/* ─────────────────────────────────────────────────────────────────── */}
           {activeTab === 'refunds' && (
             <div className="space-y-4 sm:space-y-6">
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-zinc-900 border border-[#FFD100]/20 space-y-1.5">
-                <div className="text-xs font-black text-[#FFD100] uppercase tracking-wider flex items-center gap-1.5">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-zinc-900 border border-[#FFFF00]/20 space-y-1.5">
+                <div className="text-xs font-black text-[#FFFF00] uppercase tracking-wider flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>Consumer Protection Act (CPA) &amp; PayFast Compliant</span>
                 </div>
@@ -509,7 +509,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">1.</span> Fresh Food &amp; Perishable Goods Nature
+                  <span className="text-[#FFFF00]">1.</span> Fresh Food &amp; Perishable Goods Nature
                 </h3>
                 <p>
                   At Afro's Chicken Shop (Hillcrest), every meal is prepared fresh to order using steam-grilled never-frozen chicken, real hand-cut potato tjips, and signature lemon &amp; fire bastings. Because our menu consists of freshly cooked, perishable food items intended for immediate consumption, standard statutory cooling-off periods under Section 44 of the Electronic Communications and Transactions Act (ECTA) do not apply to customized prepared meals. However, we strictly honor your statutory consumer rights under the South African Consumer Protection Act (No. 68 of 2008).
@@ -518,7 +518,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">2.</span> Order Cancellation Policy
+                  <span className="text-[#FFFF00]">2.</span> Order Cancellation Policy
                 </h3>
                 <div className="space-y-3">
                   <div className="p-3.5 rounded-xl bg-zinc-900 border border-white/5 space-y-1.5">
@@ -527,7 +527,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
                       Before Kitchen Preparation Commences
                     </div>
                     <p className="text-xs text-zinc-300">
-                      You may cancel your order free of charge within <strong className="text-white">5 minutes</strong> of placing it, or at any time before our kitchen team has accepted and commenced grilling or preparing your meal. If cancelled before preparation begins, you will receive a <strong className="text-[#FFD100]">100% full refund</strong> back to your original payment method.
+                      You may cancel your order free of charge within <strong className="text-white">5 minutes</strong> of placing it, or at any time before our kitchen team has accepted and commenced grilling or preparing your meal. If cancelled before preparation begins, you will receive a <strong className="text-[#FFFF00]">100% full refund</strong> back to your original payment method.
                     </p>
                   </div>
 
@@ -545,7 +545,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">3.</span> Order Accuracy &amp; Quality Guarantee
+                  <span className="text-[#FFFF00]">3.</span> Order Accuracy &amp; Quality Guarantee
                 </h3>
                 <p>
                   We stand 100% behind the quality of our food. If your order falls short of our standards in any of the following circumstances, we will promptly make it right:
@@ -556,13 +556,13 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
                   <li><strong className="text-zinc-100">Quality or Food Safety Issues:</strong> In the rare event that food is undercooked, damaged during transit, or fails our freshness standards.</li>
                 </ul>
                 <p className="text-zinc-400 pt-1">
-                  Please notify our store team within <strong className="text-white">2 hours</strong> of receiving your order (or collection) by calling <strong className="text-[#FFD100]">078 905 7975</strong> or messaging our WhatsApp dispatch at <strong className="text-[#FFD100]">+27 78 905 7975</strong> with your Order ID and a photo of the affected item.
+                  Please notify our store team within <strong className="text-white">2 hours</strong> of receiving your order (or collection) by calling <strong className="text-[#FFFF00]">078 905 7975</strong> or messaging our WhatsApp dispatch at <strong className="text-[#FFFF00]">+27 78 905 7975</strong> with your Order ID and a photo of the affected item.
                 </p>
               </section>
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">4.</span> Resolution &amp; Remedy Options
+                  <span className="text-[#FFFF00]">4.</span> Resolution &amp; Remedy Options
                 </h3>
                 <p>
                   Upon validating an order accuracy or food quality issue, customer satisfaction is our top priority. In accordance with the Consumer Protection Act, we offer:
@@ -576,7 +576,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">5.</span> Refund Processing via PayFast
+                  <span className="text-[#FFFF00]">5.</span> Refund Processing via PayFast
                 </h3>
                 <p>
                   All online payments (Visa, Mastercard, Instant EFT, Debit Card, and digital wallets) are securely processed by our authorized South African payment gateway partner, <strong className="text-white">PayFast (Pty) Ltd</strong>.
@@ -590,7 +590,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">6.</span> Non-Refundable Circumstances
+                  <span className="text-[#FFFF00]">6.</span> Non-Refundable Circumstances
                 </h3>
                 <p>
                   Refunds cannot be issued under the following circumstances:
@@ -604,7 +604,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
 
               <section className="space-y-2">
                 <h3 className="text-xs sm:text-sm font-black text-white uppercase tracking-wide flex items-center gap-2">
-                  <span className="text-[#FFD100]">7.</span> Contact Information for Cancellations &amp; Refunds
+                  <span className="text-[#FFFF00]">7.</span> Contact Information for Cancellations &amp; Refunds
                 </h3>
                 <p>
                   To request a cancellation, report an order issue, or follow up on a refund, please contact our management team:
@@ -631,7 +631,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
           <button
             type="button"
             onClick={onClose}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#FFD100] hover:bg-[#ffe14d] text-black font-black font-black-grotesque text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer text-center shrink-0"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#FFFF00] hover:bg-[#ffe14d] text-black font-black font-black-grotesque text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer text-center shrink-0"
           >
             I Understand &amp; Close
           </button>

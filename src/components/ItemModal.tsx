@@ -292,7 +292,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                 <label className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-zinc-800">
                   CHOOSE GRILLED OR CRISPY PANKO
                 </label>
-                <span className="text-[11px] font-bold text-[#FFD100] uppercase">Included</span>
+                <span className="text-[11px] font-bold text-[#FFFF00] uppercase">Included</span>
               </div>
 
               <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
@@ -305,7 +305,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                       onClick={() => setSelectedPrep(style)}
                       className={`py-2.5 sm:py-3 px-2 sm:px-3 rounded-xl border text-center transition-all cursor-pointer font-black whitespace-nowrap flex items-center justify-center min-h-[46px] sm:min-h-[50px] ${
                         isSelected
-                          ? 'bg-[#FFD100] border-2 border-black text-black shadow-xs'
+                          ? 'bg-[#FFFF00] border-2 border-black text-black shadow-xs'
                           : 'bg-zinc-100 hover:bg-zinc-200/70 border-zinc-300 text-black'
                       }`}
                     >
@@ -322,10 +322,10 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
             <div className="space-y-3 pt-2 border-t border-zinc-200">
               <div className="flex items-center justify-between">
                 <label className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-zinc-800 flex items-center gap-1.5">
-                  <Flame className="w-4 h-4 text-[#FFD100]" />
+                  <Flame className="w-4 h-4 text-[#FFFF00]" />
                   <span>Choose Your Basting Flavour</span>
                 </label>
-                <span className="text-[11px] font-bold text-[#FFD100] uppercase">Required</span>
+                <span className="text-[11px] font-bold text-[#FFFF00] uppercase">Required</span>
               </div>
 
               <div className="flex flex-col gap-2">
@@ -338,7 +338,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                       onClick={() => setSelectedFlavour(f.id)}
                       className={`py-2 px-3 sm:py-2.5 sm:px-3.5 rounded-xl border text-left transition-all flex items-center justify-between cursor-pointer ${
                         isSelected
-                          ? 'bg-[#FFD100]/25 border-2 border-black text-black font-black shadow-xs'
+                          ? 'bg-[#FFFF00]/25 border-2 border-black text-black font-black shadow-xs'
                           : 'bg-zinc-100 hover:bg-zinc-200/70 border-zinc-300 text-zinc-900 font-bold'
                       }`}
                     >
@@ -361,7 +361,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                       <div
                         className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ml-2 ${
                           isSelected
-                            ? 'border-black bg-[#FFD100] text-black font-black'
+                            ? 'border-black bg-[#FFFF00] text-black font-black'
                             : 'border-zinc-400 bg-white'
                         }`}
                       >
@@ -381,7 +381,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                 <label className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-zinc-800">
                   🍟 Choose Your Side
                 </label>
-                <span className="text-[11px] font-bold text-[#FFD100] uppercase">Included</span>
+                <span className="text-[11px] font-bold text-[#FFFF00] uppercase">Included</span>
               </div>
 
               <div className={`grid gap-2 sm:gap-2.5 ${availableSides.length >= 3 ? 'grid-cols-3' : availableSides.length === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
@@ -394,7 +394,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                       onClick={() => setSelectedSide(side)}
                       className={`py-2.5 sm:py-3 px-2 sm:px-3 rounded-xl border text-center transition-all cursor-pointer font-black whitespace-nowrap flex items-center justify-center min-h-[46px] sm:min-h-[50px] ${
                         isSelected
-                          ? 'bg-[#FFD100] border-2 border-black text-black shadow-xs'
+                          ? 'bg-[#FFFF00] border-2 border-black text-black shadow-xs'
                           : 'bg-zinc-100 hover:bg-zinc-200/70 border-zinc-300 text-black'
                       }`}
                     >
@@ -410,7 +410,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
           <div className="space-y-3 pt-2 border-t border-zinc-200">
             <div className="flex items-center justify-between">
               <label className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-black flex items-center gap-2">
-                <span className="w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-md border border-black bg-[#FFD100] flex items-center justify-center shrink-0">
+                <span className="w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-md border border-black bg-[#FFFF00] flex items-center justify-center shrink-0">
                   <Plus className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-black stroke-[3]" />
                 </span>
                 <span>Delicious Optional Extras (Optional)</span>
@@ -428,7 +428,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                     onClick={() => toggleExtra(extra)}
                     className={`w-full py-2.5 px-3 sm:py-3 sm:px-3.5 rounded-xl border text-left transition-all flex items-center justify-between cursor-pointer ${
                       isSelected
-                        ? 'bg-[#FFD100]/20 border-2 border-black text-black font-black shadow-2xs'
+                        ? 'bg-[#FFFF00]/20 border-2 border-black text-black font-black shadow-2xs'
                         : 'bg-zinc-100 hover:bg-zinc-200/70 border-zinc-300 text-black font-bold'
                     }`}
                   >
@@ -437,7 +437,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                       <span className="text-sm sm:text-[15px] font-black text-black">+R{extra.price.toFixed(2)}</span>
                       <div
                         className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${
-                          isSelected ? 'border-black bg-[#FFD100] text-black font-black' : 'border-zinc-300 bg-white'
+                          isSelected ? 'border-black bg-[#FFFF00] text-black font-black' : 'border-zinc-300 bg-white'
                         }`}
                       >
                         {isSelected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
@@ -451,7 +451,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
               <div
                 className={`py-2.5 px-3 sm:py-3 sm:px-3.5 rounded-xl border transition-all ${
                   isExtraSauceSelected
-                    ? 'bg-[#FFD100]/20 border-2 border-black text-black font-black shadow-2xs'
+                    ? 'bg-[#FFFF00]/20 border-2 border-black text-black font-black shadow-2xs'
                     : 'bg-zinc-100 hover:bg-zinc-200/70 border-zinc-300 text-black font-bold'
                 }`}
               >
@@ -466,7 +466,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                     <span className="text-sm sm:text-[15px] font-black text-black">+R8.00</span>
                     <div
                       className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${
-                        isExtraSauceSelected ? 'border-black bg-[#FFD100] text-black font-black' : 'border-zinc-300 bg-white'
+                        isExtraSauceSelected ? 'border-black bg-[#FFFF00] text-black font-black' : 'border-zinc-300 bg-white'
                       }`}
                     >
                       {isExtraSauceSelected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
@@ -504,7 +504,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                     onClick={() => toggleExtra(extra)}
                     className={`w-full py-2.5 px-3 sm:py-3 sm:px-3.5 rounded-xl border text-left transition-all flex items-center justify-between cursor-pointer ${
                       isSelected
-                        ? 'bg-[#FFD100]/20 border-2 border-black text-black font-black shadow-2xs'
+                        ? 'bg-[#FFFF00]/20 border-2 border-black text-black font-black shadow-2xs'
                         : 'bg-zinc-100 hover:bg-zinc-200/70 border-zinc-300 text-black font-bold'
                     }`}
                   >
@@ -513,7 +513,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                       <span className="text-sm sm:text-[15px] font-black text-black">+R{extra.price.toFixed(2)}</span>
                       <div
                         className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${
-                          isSelected ? 'border-black bg-[#FFD100] text-black font-black' : 'border-zinc-300 bg-white'
+                          isSelected ? 'border-black bg-[#FFFF00] text-black font-black' : 'border-zinc-300 bg-white'
                         }`}
                       >
                         {isSelected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
@@ -539,7 +539,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                   <div
                     className={`rounded-2xl border transition-all overflow-hidden ${
                       hasSelectedDrinks
-                        ? 'border-2 border-black bg-[#FFD100]/15'
+                        ? 'border-2 border-black bg-[#FFFF00]/15'
                         : 'border-zinc-300 bg-zinc-100 hover:bg-zinc-200/70'
                     }`}
                   >
@@ -554,7 +554,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                           <div className="text-xs font-black text-black flex items-center gap-1.5 flex-wrap">
                             <span>Add drink</span>
                             {hasSelectedDrinks && (
-                              <span className="px-1.5 py-0.2 rounded-full bg-[#FFD100] text-black font-black text-[10px]">
+                              <span className="px-1.5 py-0.2 rounded-full bg-[#FFFF00] text-black font-black text-[10px]">
                                 {selectedDrinkItems.length} selected
                               </span>
                             )}
@@ -575,7 +575,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                         </span>
                         <div
                           className={`p-1 rounded-md bg-zinc-200 text-black transition-transform ${
-                            isDrinksExpanded ? 'rotate-180 bg-black text-[#FFD100]' : ''
+                            isDrinksExpanded ? 'rotate-180 bg-black text-[#FFFF00]' : ''
                           }`}
                         >
                           <ChevronDown className="w-3.5 h-3.5" />
@@ -594,7 +594,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                             onClick={() => setDrinkCategoryFilter('all')}
                             className={`px-2.5 py-1 rounded-lg transition-colors shrink-0 cursor-pointer ${
                               drinkCategoryFilter === 'all'
-                                ? 'bg-black text-[#FFD100] font-black'
+                                ? 'bg-black text-[#FFFF00] font-black'
                                 : 'bg-zinc-100 text-zinc-700 hover:text-black font-bold'
                             }`}
                           >
@@ -605,7 +605,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                             onClick={() => setDrinkCategoryFilter('water')}
                             className={`px-2.5 py-1 rounded-lg transition-colors shrink-0 cursor-pointer ${
                               drinkCategoryFilter === 'water'
-                                ? 'bg-black text-[#FFD100] font-black'
+                                ? 'bg-black text-[#FFFF00] font-black'
                                 : 'bg-zinc-100 text-zinc-700 hover:text-black font-bold'
                             }`}
                           >
@@ -616,7 +616,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                             onClick={() => setDrinkCategoryFilter('buddies')}
                             className={`px-2.5 py-1 rounded-lg transition-colors shrink-0 cursor-pointer ${
                               drinkCategoryFilter === 'buddies'
-                                ? 'bg-black text-[#FFD100] font-black'
+                                ? 'bg-black text-[#FFFF00] font-black'
                                 : 'bg-zinc-100 text-zinc-700 hover:text-black font-bold'
                             }`}
                           >
@@ -627,7 +627,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                             onClick={() => setDrinkCategoryFilter('juices')}
                             className={`px-2.5 py-1 rounded-lg transition-colors shrink-0 cursor-pointer ${
                               drinkCategoryFilter === 'juices'
-                                ? 'bg-black text-[#FFD100] font-black'
+                                ? 'bg-black text-[#FFFF00] font-black'
                                 : 'bg-zinc-100 text-zinc-700 hover:text-black font-bold'
                             }`}
                           >
@@ -672,7 +672,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                                     onClick={() => toggleExtra({ name: drink.name, price: drink.price })}
                                     className={`w-full p-2.5 rounded-xl border text-left transition-all flex items-center justify-between cursor-pointer ${
                                       isSelected
-                                        ? 'bg-[#FFD100]/25 border-2 border-black text-black font-black'
+                                        ? 'bg-[#FFFF00]/25 border-2 border-black text-black font-black'
                                         : 'bg-zinc-100 hover:bg-zinc-200/70 border-zinc-300 text-black'
                                     }`}
                                   >
@@ -689,7 +689,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                                       <div
                                         className={`w-4 h-4 rounded-md border flex items-center justify-center transition-colors ${
                                           isSelected
-                                            ? 'border-black bg-[#FFD100] text-black font-black'
+                                            ? 'border-black bg-[#FFFF00] text-black font-black'
                                             : 'border-zinc-300 bg-white'
                                         }`}
                                       >
@@ -718,7 +718,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g. Extra sauce, no garnish, chips extra crispy..."
               rows={2}
-              className="w-full px-3 py-2 rounded-xl bg-zinc-100 border border-zinc-300 text-xs text-black placeholder-zinc-500 focus:outline-none focus:border-[#FFD100]"
+              className="w-full px-3 py-2 rounded-xl bg-zinc-100 border border-zinc-300 text-xs text-black placeholder-zinc-500 focus:outline-none focus:border-[#FFFF00]"
             />
           </div>
 
@@ -766,7 +766,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onSelectItem, onClos
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="flex-1 py-3 px-5 rounded-xl bg-[#FFD100] hover:bg-[#ffe14d] text-black font-black text-sm tracking-wide shadow-lg shadow-[#FFD100]/25 transition-all hover:scale-[1.02] flex items-center justify-between cursor-pointer"
+                  className="flex-1 py-3 px-5 rounded-xl bg-[#FFFF00] hover:bg-[#ffe14d] text-black font-black text-sm tracking-wide shadow-lg shadow-[#FFFF00]/25 transition-all hover:scale-[1.02] flex items-center justify-between cursor-pointer"
                 >
                   <span>ADD TO ORDER</span>
                   <span>R{totalPrice.toFixed(2)}</span>

@@ -40,9 +40,9 @@ export const FestiveHoursModal: React.FC = () => {
       aria-modal="true"
       aria-labelledby="festive-hours-title"
     >
-      <div className="relative w-full max-w-md rounded-3xl bg-[#111115] border-2 border-[#FFD100] shadow-2xl overflow-hidden text-white">
+      <div className="relative w-full max-w-md rounded-3xl bg-[#111115] border-2 border-[#FFFF00] shadow-2xl overflow-hidden text-white">
         {/* Top Accent Strip */}
-        <div className="h-2 w-full bg-[#FFD100]" />
+        <div className="h-2 w-full bg-[#FFFF00]" />
 
         {/* Close X Button */}
         <button
@@ -59,9 +59,9 @@ export const FestiveHoursModal: React.FC = () => {
           <img
             src="/assets/afros/logos/afros-logo-round-yellow-bg-300x300.png"
             alt="Afro's Chicken Shop Hillcrest"
-            className="w-16 h-16 rounded-full mx-auto mb-3 shadow-lg border-2 border-[#FFD100]"
+            className="w-16 h-16 rounded-full mx-auto mb-3 shadow-lg border-2 border-[#FFFF00]"
           />
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFD100]/15 border border-[#FFD100]/40 text-[#FFD100] text-[11px] font-black uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFF00]/15 border border-[#FFFF00]/40 text-[#FFFF00] text-[11px] font-black uppercase tracking-wider mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Festive Season Notice</span>
           </div>
@@ -77,10 +77,10 @@ export const FestiveHoursModal: React.FC = () => {
         <div className="p-5 sm:p-6 space-y-2.5">
           <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10">
             <span className="text-sm font-bold text-zinc-200 flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#FFD100]" />
+              <Calendar className="w-4 h-4 text-[#FFFF00]" />
               24 December
             </span>
-            <span className="px-2.5 py-1 rounded-lg bg-[#FFD100]/15 border border-[#FFD100]/40 text-[#FFD100] text-xs font-black">
+            <span className="px-2.5 py-1 rounded-lg bg-[#FFFF00]/15 border border-[#FFFF00]/40 text-[#FFFF00] text-xs font-black">
               8:00am – 5:00pm
             </span>
           </div>
@@ -107,10 +107,10 @@ export const FestiveHoursModal: React.FC = () => {
 
           <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10">
             <span className="text-sm font-bold text-zinc-200 flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#FFD100]" />
+              <Calendar className="w-4 h-4 text-[#FFFF00]" />
               31 December
             </span>
-            <span className="px-2.5 py-1 rounded-lg bg-[#FFD100]/15 border border-[#FFD100]/40 text-[#FFD100] text-xs font-black">
+            <span className="px-2.5 py-1 rounded-lg bg-[#FFFF00]/15 border border-[#FFFF00]/40 text-[#FFFF00] text-xs font-black">
               8:00am – 5:00pm
             </span>
           </div>
@@ -126,8 +126,8 @@ export const FestiveHoursModal: React.FC = () => {
           </div>
 
           {/* Flexible Hours Note */}
-          <div className="mt-3 p-3.5 rounded-xl bg-amber-500/10 border border-[#FFD100]/30 text-left space-y-1">
-            <div className="flex items-center gap-1.5 text-xs font-black text-[#FFD100] uppercase tracking-wide">
+          <div className="mt-3 p-3.5 rounded-xl bg-amber-500/10 border border-[#FFFF00]/30 text-left space-y-1">
+            <div className="flex items-center gap-1.5 text-xs font-black text-[#FFFF00] uppercase tracking-wide">
               <Clock className="w-3.5 h-3.5" />
               <span>27 – 30 December Note</span>
             </div>
@@ -143,7 +143,7 @@ export const FestiveHoursModal: React.FC = () => {
           <button
             type="button"
             onClick={handleClose}
-            className="w-full mt-2 py-3.5 px-5 rounded-2xl bg-[#FFD100] hover:bg-[#ffe14d] text-black font-black text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-[0.98] cursor-pointer"
+            className="w-full mt-2 py-3.5 px-5 rounded-2xl bg-[#FFFF00] hover:bg-[#ffe14d] text-black font-black text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-[0.98] cursor-pointer"
           >
             Got It — Continue to Menu
           </button>

@@ -45,7 +45,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenCheckout }) => {
         {/* Drawer Header */}
         <div className="p-4 sm:p-5 border-b border-zinc-200 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[#FFD100]/15 text-[#FFD100]">
+            <div className="p-2 rounded-xl bg-[#FFFF00]/15 text-[#FFFF00]">
               <ShoppingBag className="w-5 h-5" />
             </div>
             <div>
@@ -59,7 +59,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenCheckout }) => {
           <button
             type="button"
             onClick={() => setIsCartOpen(false)}
-            className="py-1.5 px-3 rounded-xl bg-[#FFD100] hover:bg-[#e6bd00] border-2 border-black text-black transition-all text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-xs"
+            className="py-1.5 px-3 rounded-xl bg-[#FFFF00] hover:bg-[#e6bd00] border-2 border-black text-black transition-all text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-xs"
             aria-label="Add More Items"
             title="Return to menu to add more items"
           >
@@ -79,7 +79,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenCheckout }) => {
                 !operatingHours.collection.isOpen
                   ? 'bg-zinc-200/70 text-zinc-400 cursor-not-allowed'
                   : orderMode === 'collection'
-                  ? 'bg-[#FFD100] text-black font-black border-2 border-black shadow-xs cursor-pointer'
+                  ? 'bg-[#FFFF00] text-black font-black border-2 border-black shadow-xs cursor-pointer'
                   : 'text-zinc-600 hover:text-black font-bold cursor-pointer'
               }`}
             >
@@ -102,7 +102,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenCheckout }) => {
                 !operatingHours.delivery.isOpen
                   ? 'bg-zinc-200/70 text-zinc-400 cursor-not-allowed'
                   : orderMode === 'delivery'
-                  ? 'bg-[#FFD100] text-black font-black border-2 border-black shadow-xs cursor-pointer'
+                  ? 'bg-[#FFFF00] text-black font-black border-2 border-black shadow-xs cursor-pointer'
                   : 'text-zinc-600 hover:text-black font-bold cursor-pointer'
               }`}
             >
@@ -141,7 +141,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenCheckout }) => {
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 bg-white">
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-6 text-zinc-500">
-              <div className="w-16 h-16 rounded-full bg-[#FFD100] border-2 border-black flex items-center justify-center mb-3 shadow-md">
+              <div className="w-16 h-16 rounded-full bg-[#FFFF00] border-2 border-black flex items-center justify-center mb-3 shadow-md">
                 <span className="text-2xl">🔥</span>
               </div>
               <h3 className="text-base font-black text-black">Your basket is empty</h3>
@@ -204,7 +204,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenCheckout }) => {
                       </div>
                     )}
                     {item.customization?.flavour && (
-                      <div className="capitalize text-black font-black bg-[#FFD100]/40 px-1.5 py-0.5 rounded inline-block text-[10px] mr-1">
+                      <div className="capitalize text-black font-black bg-[#FFFF00]/40 px-1.5 py-0.5 rounded inline-block text-[10px] mr-1">
                         Flavour: {item.customization.flavour}
                       </div>
                     )}
@@ -290,7 +290,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenCheckout }) => {
                             onClick={() => setTip(isSelected ? 0 : tipAmount)}
                             className={`px-2.5 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${
                               isSelected
-                                ? 'bg-[#FFD100] text-black border-2 border-black shadow-xs'
+                                ? 'bg-[#FFFF00] text-black border-2 border-black shadow-xs'
                                 : 'bg-white text-zinc-700 hover:text-black hover:bg-zinc-200 border border-zinc-300'
                             }`}
                             title={isSelected ? 'Click to remove tip' : `Add ${pct}% tip (R${tipAmount.toFixed(2)})`}
@@ -311,7 +311,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenCheckout }) => {
               )}
               <div className="flex justify-between items-center text-sm sm:text-base font-black text-black pt-2.5 border-t border-zinc-200">
                 <span className="uppercase tracking-wider">Total Due</span>
-                <span className="text-lg font-black text-black bg-[#FFD100] px-3 py-1 rounded-xl border border-black/10">
+                <span className="text-lg font-black text-black bg-[#FFFF00] px-3 py-1 rounded-xl border border-black/10">
                   R{grandTotal.toFixed(2)}
                 </span>
               </div>
@@ -362,7 +362,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onOpenCheckout }) => {
                   className={`w-full py-4 px-5 rounded-2xl font-black text-sm sm:text-base tracking-wide shadow-md transition-all flex items-center justify-center gap-2 border-2 ${
                     isDisabled
                       ? 'bg-zinc-200 text-zinc-500 border-zinc-300 cursor-not-allowed select-none'
-                      : 'bg-[#FFD100] hover:bg-[#e6bd00] text-black border-black cursor-pointer hover:shadow-lg'
+                      : 'bg-[#FFFF00] hover:bg-[#e6bd00] text-black border-black cursor-pointer hover:shadow-lg'
                   }`}
                 >
                   <span>{buttonLabel}</span>

@@ -363,14 +363,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
             <h2 className="text-lg sm:text-xl font-black text-black flex items-center gap-2">
               {orderMode === 'delivery' ? (
                 <>
-                  <span className="p-1 rounded-lg bg-[#FFD100] text-black shrink-0">
+                  <span className="p-1 rounded-lg bg-[#FFFF00] text-black shrink-0">
                     <DeliveryMotorbikeIcon className="w-5 h-5 text-black shrink-0" />
                   </span>
                   <span>Delivery Checkout</span>
                 </>
               ) : (
                 <>
-                  <span className="p-1 rounded-lg bg-[#FFD100] text-black shrink-0">
+                  <span className="p-1 rounded-lg bg-[#FFFF00] text-black shrink-0">
                     <ShoppingBag className="w-5 h-5 text-black shrink-0" />
                   </span>
                   <span>Collection Checkout</span>
@@ -413,7 +413,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
           {/* Customer Details */}
           <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#FFD100] text-black text-xs font-black flex items-center justify-center shrink-0 border border-black/10">
+              <span className="w-6 h-6 rounded-full bg-[#FFFF00] text-black text-xs font-black flex items-center justify-center shrink-0 border border-black/10">
                 1
               </span>
               <h3 className="text-xs sm:text-sm font-black uppercase tracking-wide text-black">
@@ -475,7 +475,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
             <div className="space-y-3 pt-4 border-t border-zinc-200">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-[#FFD100] text-black text-xs font-black flex items-center justify-center shrink-0 border border-black/10">
+                  <span className="w-6 h-6 rounded-full bg-[#FFFF00] text-black text-xs font-black flex items-center justify-center shrink-0 border border-black/10">
                     2
                   </span>
                   <h3 className="text-xs sm:text-sm font-black uppercase tracking-wide text-black flex items-center gap-1.5">
@@ -570,14 +570,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
           <div className="space-y-3 pt-4 border-t border-zinc-200">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-[#FFD100] text-black text-xs font-black flex items-center justify-center shrink-0 border border-black/10">
+                <span className="w-6 h-6 rounded-full bg-[#FFFF00] text-black text-xs font-black flex items-center justify-center shrink-0 border border-black/10">
                   <Clock className="w-3.5 h-3.5" />
                 </span>
                 <label className="text-xs sm:text-sm font-black uppercase tracking-wide text-black">
                   Preparation Timing
                 </label>
               </div>
-              <span className="text-xs font-black text-black bg-[#FFD100]/40 px-2.5 py-1 rounded-full border border-black/10">
+              <span className="text-xs font-black text-black bg-[#FFFF00]/40 px-2.5 py-1 rounded-full border border-black/10">
                 {orderMode === 'collection' ? '⚡ Ready in ~15–20 mins' : '⚡ Delivery in ~30–45 mins'}
               </span>
             </div>
@@ -602,7 +602,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
                       !slotAvailable
                         ? 'bg-zinc-100 border-zinc-200 text-zinc-400 cursor-not-allowed opacity-60'
                         : isSelected
-                        ? 'bg-[#FFD100] border-2 border-black text-black font-black shadow-xs cursor-pointer'
+                        ? 'bg-[#FFFF00] border-2 border-black text-black font-black shadow-xs cursor-pointer'
                         : 'bg-zinc-100 hover:bg-zinc-200/70 border-zinc-300 text-zinc-900 font-bold cursor-pointer'
                     }`}
                   >
@@ -632,7 +632,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
           <div className="space-y-3 pt-4 border-t border-zinc-200">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-[#FFD100] text-black text-xs font-black flex items-center justify-center shrink-0 border border-black/10">
+                <span className="w-6 h-6 rounded-full bg-[#FFFF00] text-black text-xs font-black flex items-center justify-center shrink-0 border border-black/10">
                   <CreditCard className="w-3.5 h-3.5" />
                 </span>
                 <h3 className="text-xs sm:text-sm font-black uppercase tracking-wide text-black">
@@ -648,7 +648,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
                 onClick={() => setPaymentMethod('cod')}
                 className={`w-full p-3.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between shadow-xs ${
                   paymentMethod === 'cod'
-                    ? 'bg-[#FFD100]/25 border-2 border-black text-black font-black'
+                    ? 'bg-[#FFFF00]/25 border-2 border-black text-black font-black'
                     : 'border-zinc-300 bg-zinc-100 hover:bg-zinc-200/70 text-zinc-900 font-bold'
                 }`}
               >
@@ -656,7 +656,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
                   <div
                     className={`p-2 rounded-lg shrink-0 ${
                       paymentMethod === 'cod'
-                        ? 'bg-black text-[#FFD100]'
+                        ? 'bg-black text-[#FFFF00]'
                         : 'bg-white text-zinc-700 border border-zinc-200'
                     }`}
                   >
@@ -681,7 +681,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
                       : 'border-zinc-400 bg-white'
                   }`}
                 >
-                  {paymentMethod === 'cod' && <div className="w-1.5 h-1.5 rounded-full bg-[#FFD100]" />}
+                  {paymentMethod === 'cod' && <div className="w-1.5 h-1.5 rounded-full bg-[#FFFF00]" />}
                 </div>
               </button>
 
@@ -691,7 +691,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
                 onClick={() => setPaymentMethod('paystack')}
                 className={`w-full p-3.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between shadow-xs ${
                   paymentMethod === 'paystack'
-                    ? 'bg-[#FFD100]/25 border-2 border-black text-black font-black'
+                    ? 'bg-[#FFFF00]/25 border-2 border-black text-black font-black'
                     : 'border-zinc-300 bg-zinc-100 hover:bg-zinc-200/70 text-zinc-900 font-bold'
                 }`}
               >
@@ -699,7 +699,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
                   <div
                     className={`p-2 rounded-lg shrink-0 ${
                       paymentMethod === 'paystack'
-                        ? 'bg-black text-[#FFD100]'
+                        ? 'bg-black text-[#FFFF00]'
                         : 'bg-white text-zinc-700 border border-zinc-200'
                     }`}
                   >
@@ -724,7 +724,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
                       : 'border-zinc-400 bg-white'
                   }`}
                 >
-                  {paymentMethod === 'paystack' && <div className="w-1.5 h-1.5 rounded-full bg-[#FFD100]" />}
+                  {paymentMethod === 'paystack' && <div className="w-1.5 h-1.5 rounded-full bg-[#FFFF00]" />}
                 </div>
               </button>
 
@@ -734,7 +734,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
                 onClick={() => setPaymentMethod('ozow')}
                 className={`w-full p-3.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between shadow-xs ${
                   paymentMethod === 'ozow'
-                    ? 'bg-[#FFD100]/25 border-2 border-black text-black font-black'
+                    ? 'bg-[#FFFF00]/25 border-2 border-black text-black font-black'
                     : 'border-zinc-300 bg-zinc-100 hover:bg-zinc-200/70 text-zinc-900 font-bold'
                 }`}
               >
@@ -742,7 +742,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
                   <div
                     className={`p-2 rounded-lg shrink-0 ${
                       paymentMethod === 'ozow'
-                        ? 'bg-black text-[#FFD100]'
+                        ? 'bg-black text-[#FFFF00]'
                         : 'bg-white text-zinc-700 border border-zinc-200'
                     }`}
                   >
@@ -767,7 +767,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
                       : 'border-zinc-400 bg-white'
                   }`}
                 >
-                  {paymentMethod === 'ozow' && <div className="w-1.5 h-1.5 rounded-full bg-[#FFD100]" />}
+                  {paymentMethod === 'ozow' && <div className="w-1.5 h-1.5 rounded-full bg-[#FFFF00]" />}
                 </div>
               </button>
             </div>
@@ -798,7 +798,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
                           onClick={() => setTip(isSelected ? 0 : tipAmount)}
                           className={`px-2.5 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer ${
                             isSelected
-                              ? 'bg-[#FFD100] text-black border-2 border-black shadow-xs'
+                              ? 'bg-[#FFFF00] text-black border-2 border-black shadow-xs'
                               : 'bg-white text-zinc-700 hover:text-black hover:bg-zinc-200 border border-zinc-300'
                           }`}
                           title={isSelected ? 'Click to remove tip' : `Add ${pct}% tip (R${tipAmount.toFixed(2)})`}
@@ -819,7 +819,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
             )}
             <div className="flex justify-between items-center text-sm font-black text-black pt-2.5 border-t border-zinc-300">
               <span className="uppercase tracking-wider">Total Bill</span>
-              <span className="text-lg font-black text-black bg-[#FFD100] px-3 py-1 rounded-xl border border-black/10">
+              <span className="text-lg font-black text-black bg-[#FFFF00] px-3 py-1 rounded-xl border border-black/10">
                 R{grandTotal.toFixed(2)}
               </span>
             </div>
@@ -858,7 +858,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
                           setOrderMode('collection');
                           setPreferredTime('ASAP');
                         }}
-                        className="w-full py-4 px-5 rounded-2xl bg-[#FFD100] hover:bg-[#e6bd00] text-black font-black text-sm uppercase tracking-wide border-2 border-black cursor-pointer shadow-md"
+                        className="w-full py-4 px-5 rounded-2xl bg-[#FFFF00] hover:bg-[#e6bd00] text-black font-black text-sm uppercase tracking-wide border-2 border-black cursor-pointer shadow-md"
                       >
                         SWITCH TO STORE COLLECTION (OPEN UNTIL 19:45)
                       </button>
@@ -899,7 +899,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose, o
                 <button
                   type="submit"
                   disabled={isProcessing}
-                  className="w-full py-4 px-5 rounded-2xl bg-[#FFD100] hover:bg-[#e6bd00] text-black font-black text-sm sm:text-base tracking-wide shadow-md hover:shadow-lg transition-all flex items-center justify-between cursor-pointer border-2 border-black disabled:opacity-50"
+                  className="w-full py-4 px-5 rounded-2xl bg-[#FFFF00] hover:bg-[#e6bd00] text-black font-black text-sm sm:text-base tracking-wide shadow-md hover:shadow-lg transition-all flex items-center justify-between cursor-pointer border-2 border-black disabled:opacity-50"
                 >
                   <span>
                     {isProcessing

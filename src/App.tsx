@@ -452,7 +452,7 @@ const MainContent: React.FC = () => {
   }, [activeCategory, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-white text-zinc-900 flex flex-col font-sans selection:bg-[#FFD100] selection:text-black pb-16 lg:pb-0 w-full max-w-full overflow-x-clip relative">
+    <div className="min-h-screen bg-white text-zinc-900 flex flex-col font-sans selection:bg-[#FFFF00] selection:text-black pb-16 lg:pb-0 w-full max-w-full overflow-x-clip relative">
       
       {/* PayFast Sandbox Notice Banner (After Return from Gateway) */}
       {payfastNotice && (
@@ -953,9 +953,9 @@ const MainContent: React.FC = () => {
   {/* Elegant Sold Out Item Toast Notification */}
   {soldOutToast && (
     <div className="fixed top-20 sm:top-24 left-1/2 -translate-x-1/2 z-50 animate-bounce px-4 max-w-md w-full pointer-events-none">
-      <div className="bg-[#14141c]/95 border-2 border-[#FFD100]/60 text-white rounded-2xl p-3 sm:p-3.5 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 pointer-events-auto">
+      <div className="bg-[#14141c]/95 border-2 border-[#FFFF00]/60 text-white rounded-2xl p-3 sm:p-3.5 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 pointer-events-auto">
         <div className="flex items-center gap-2.5 min-w-0">
-          <AlertCircle className="w-4 h-4 text-[#FFD100] shrink-0" />
+          <AlertCircle className="w-4 h-4 text-[#FFFF00] shrink-0" />
           <span className="text-xs font-bold text-zinc-200 truncate">
             <strong className="text-white">{soldOutToast}</strong> is currently sold out today.
           </span>
@@ -1000,7 +1000,7 @@ const MainContent: React.FC = () => {
               setTrackedOrderId(activeOrder.orderId);
               handleNavigate('track');
             }}
-            className="w-full p-3 sm:p-3.5 rounded-2xl bg-white/95 border-2 border-[#FFD100] shadow-2xl flex items-center justify-between gap-3 text-zinc-950 backdrop-blur-md cursor-pointer hover:border-amber-400 transition-colors"
+            className="w-full p-3 sm:p-3.5 rounded-2xl bg-white/95 border-2 border-[#FFFF00] shadow-2xl flex items-center justify-between gap-3 text-zinc-950 backdrop-blur-md cursor-pointer hover:border-amber-400 transition-colors"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="flex h-3 w-3 rounded-full bg-amber-500 animate-ping shrink-0" />
@@ -1020,7 +1020,7 @@ const MainContent: React.FC = () => {
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <div className="px-3 py-1.5 rounded-xl bg-[#FFD100] hover:bg-[#ffe14d] text-zinc-950 font-black text-xs shadow-md">
+              <div className="px-3 py-1.5 rounded-xl bg-[#FFFF00] hover:bg-[#ffe14d] text-zinc-950 font-black text-xs shadow-md">
                 Track ➔
               </div>
               <button

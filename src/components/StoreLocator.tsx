@@ -50,7 +50,7 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose }) => {
                 }}
                 className={`p-4 rounded-2xl border transition-all flex items-start justify-between gap-3 ${
                   isSelected
-                    ? 'bg-[#FFD100]/20 border-black ring-1 ring-black'
+                    ? 'bg-[#FFFF00]/20 border-black ring-1 ring-black'
                     : isActive
                     ? 'bg-zinc-50 hover:bg-zinc-100 border-zinc-200 cursor-pointer'
                     : 'bg-zinc-50/50 border-zinc-200 opacity-60'
@@ -80,7 +80,7 @@ export const StoreModal: React.FC<StoreModalProps> = ({ isOpen, onClose }) => {
                 </div>
 
                 {isSelected && (
-                  <div className="w-6 h-6 rounded-full bg-black text-[#FFD100] flex items-center justify-center shrink-0">
+                  <div className="w-6 h-6 rounded-full bg-black text-[#FFFF00] flex items-center justify-center shrink-0">
                     <Check className="w-3.5 h-3.5 stroke-[3]" />
                   </div>
                 )}
@@ -102,7 +102,7 @@ export const StoreLocatorSection: React.FC = () => {
         
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-black text-[#FFD100] text-xs font-black uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-black text-[#FFFF00] text-xs font-black uppercase tracking-wider mb-2">
             <MapPin className="w-3.5 h-3.5" />
             <span>Store Location & Directions</span>
           </div>
@@ -120,7 +120,7 @@ export const StoreLocatorSection: React.FC = () => {
           {/* Left: Flagship Store Details Card */}
           <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-zinc-100 border border-zinc-200 shadow-sm flex flex-col justify-between space-y-6">
             <div>
-              <div className="inline-block px-3 py-1 bg-[#FFD100] text-black text-xs font-black uppercase mb-3">
+              <div className="inline-block px-3 py-1 bg-[#FFFF00] text-black text-xs font-black uppercase mb-3">
                 HILLCREST STORE • NOW OPEN
               </div>
 
@@ -168,7 +168,7 @@ export const StoreLocatorSection: React.FC = () => {
                 href={flagship.googleMapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="py-3 px-4 rounded-xl bg-[#FFD100] text-black font-black hover:bg-[#ffe14d] text-xs flex items-center justify-center gap-1.5 shadow-sm transition-transform hover:scale-105"
+                className="py-3 px-4 rounded-xl bg-[#FFFF00] text-black font-black hover:bg-[#ffe14d] text-xs flex items-center justify-center gap-1.5 shadow-sm transition-transform hover:scale-105"
               >
                 <Navigation className="w-4 h-4" />
                 <span>Get Directions</span>
@@ -212,7 +212,7 @@ export const StoreLocatorSection: React.FC = () => {
                 className="absolute bottom-4 left-4 p-3 rounded-2xl bg-white/95 hover:bg-white backdrop-blur-md border border-zinc-200 text-xs text-black flex items-center gap-3 shadow-md z-10 transition-transform hover:scale-105 group"
                 title="Open Afro's Chicken Shop (Hillcrest) on Google Maps"
               >
-                <span className="w-3 h-3 rounded-full bg-[#FFD100] border border-black animate-ping shrink-0" />
+                <span className="w-3 h-3 rounded-full bg-[#FFFF00] border border-black animate-ping shrink-0" />
                 <div>
                   <div className="font-extrabold text-black flex items-center gap-1.5">
                     <span>Shop 5, The Junction</span>
