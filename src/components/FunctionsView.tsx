@@ -165,14 +165,14 @@ export const FunctionsView: React.FC<FunctionsViewProps> = () => {
       {/* ── 2. SPLIT FEATURE BLOCK: GAZEBO SET-UP + WE BRING THE GEES (Exact .block .split) ── */}
       <section className="bg-white py-[56px] px-[20px] md:py-[72px] md:px-[40px] xl:py-[96px] xl:px-[64px]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-[48px] xl:gap-[96px] items-center">
-          <div className="relative aspect-[4/3] rounded-[6px] overflow-hidden bg-[#E3E3E3]">
+          <div className="relative rounded-[6px] overflow-hidden border-2 border-black bg-[#F3F4F4]">
             <img
-              src={getCdnUrl('/assets/afros/functions/functions-hero.webp')}
+              src={getCdnUrl('/assets/afros/functions/F5.webp')}
               onError={(e) => {
-                (e.target as HTMLImageElement).src = '/assets/afros/functions/F1.webp';
+                (e.target as HTMLImageElement).src = '/assets/afros/functions/F5.webp';
               }}
-              alt="Afro's Hillcrest flame-grilled catering & gazebo set-up"
-              className="w-full h-full object-cover"
+              alt="We Do Functions at Afro's Hillcrest"
+              className="w-full h-auto object-contain block"
             />
             <span className="absolute left-0 top-[24px] bg-black text-[#FFFF00] py-[10px] px-[24px] rounded-r-[6px] text-[11px] sm:text-[12px] font-normal uppercase tracking-[0.25em] leading-[1.2]">
               HILLCREST GAZEBO SET-UP
@@ -321,19 +321,6 @@ export const FunctionsView: React.FC<FunctionsViewProps> = () => {
               </div>
             </article>
           ))}
-        </div>
-
-        {/* Hillcrest F5 Poster Feature */}
-        <div className="mt-[32px] xl:mt-[48px] max-w-3xl mx-auto rounded-[6px] overflow-hidden border-2 border-black bg-[#F3F4F4]">
-          <img
-            src={getCdnUrl('/assets/afros/functions/F5.webp')}
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = '/assets/afros/functions/F5.webp';
-            }}
-            alt="We Do Functions at Afro's Hillcrest"
-            loading="lazy"
-            className="w-full h-auto object-contain block mx-auto"
-          />
         </div>
       </section>
 
