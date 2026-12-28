@@ -242,11 +242,8 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate }) => {
 
           <div className="relative aspect-[4/3] rounded-[6px] overflow-hidden bg-[#E3E3E3]">
             <img
-              src={getCdnUrl('/assets/afros/team/our-team-hero.webp')}
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = '/assets/afros/official/images/feature/about-staff.jpg';
-              }}
-              alt="Afro's Chicken Shop Hillcrest Team"
+              src="/assets/afros/official/images/feature/about-quality-burger.jpg"
+              alt="Afro's Chicken Shop Hillcrest Flame-Grilled Bacon & Avo Burger and Hand-Cut Tjips"
               loading="lazy"
               className="w-full h-full object-cover"
             />
