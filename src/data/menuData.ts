@@ -278,6 +278,7 @@ export const MENU_ITEMS: MenuItem[] = [
     hasFlavourChoice: true,
     hasPreparationChoice: true,
   },
+  /* Temporarily hidden from menu per client request (easy to restore later)
   {
     id: 'afros-classic-wrap-salad',
     categoryId: 'wraps',
@@ -289,6 +290,7 @@ export const MENU_ITEMS: MenuItem[] = [
     hasFlavourChoice: true,
     hasPreparationChoice: true,
   },
+  */
   {
     id: 'afros-classic-wrap',
     categoryId: 'wraps',
